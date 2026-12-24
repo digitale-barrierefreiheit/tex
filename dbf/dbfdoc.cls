@@ -21,7 +21,7 @@
 %% by hand. Everything that only decorates is an artifact, which screen readers skip.
 
 \NeedsTeXFormat{LaTeX2e}[2025-11-01]
-\ProvidesExplClass {dbfdoc} {2026-12-24} {0.1.0} {Documents of Digitale Barrierefreiheit e.V.}
+\ProvidesExplClass {dbfdoc} {2026-12-25} {0.1.1} {Documents of Digitale Barrierefreiheit e.V.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% 1  Beginning

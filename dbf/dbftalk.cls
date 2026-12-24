@@ -25,7 +25,7 @@
 %% decides how it looks: with \image, for example, the text takes the left half.
 
 \NeedsTeXFormat{LaTeX2e}[2025-11-01]
-\ProvidesExplClass {dbftalk} {2026-12-24} {0.1.0} {Presentations of Digitale Barrierefreiheit e.V.}
+\ProvidesExplClass {dbftalk} {2026-12-25} {0.1.1} {Presentations of Digitale Barrierefreiheit e.V.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% 1  Beginning

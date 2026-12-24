@@ -591,8 +591,12 @@ Alle Titelseiten bekommen ihren Text aus \command{documentinfo}. Für \code{pict
 \maketitle[style=official]
 \maketitle[style=compact]
 
-Hier geht der Text gleich unter dem Titel weiter. Diese Form passt zu Merkblättern, Einladungen und
-Protokollen von wenigen Seiten.
+\begin{lead}
+  Diese Form passt zu Merkblättern, Einladungen und Protokollen von wenigen Seiten.
+\end{lead}
+
+Der Text geht gleich unter dem Titel weiter. Den Vorspann darüber schreibst du in die Umgebung
+\code{lead}. Sie passt auch unter die Überschrift eines Abschnitts.
 
 Solche Dokumente brauchen keine Kapitel. Ist die erste Überschrift ein Abschnitt, zählt die Vorlage
 die Abschnitte 1, 2, 3. Für Screenreader sind sie dann die oberste Ebene. In einer Satzung heißen
