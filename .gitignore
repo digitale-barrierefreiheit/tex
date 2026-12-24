@@ -25,4 +25,7 @@ fonts/
 manual/pictures/sample-talk.pdf
 sample/pictures/preview.pdf
 
+# The template as one file, made for a release with git archive
+dbf-latex.zip
+
 .DS_Store
