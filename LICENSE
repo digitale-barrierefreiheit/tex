@@ -1,3 +1,25 @@
+LaTeX template of Digitale Barrierefreiheit e.V.
+https://github.com/digitale-barrierefreiheit/tex
+
+The MIT License below covers the code - the classes with their Lua functions
+and tokens, the scripts, the starter files and the code samples in the
+documents - and the association's own symbols, among them the symbol "Wichtig".
+It does not cover:
+
+- The logo, the word mark, the name "Digitale Barrierefreiheit e.V." and the
+  motifs taken from the logo, in the folders dbf/assets/logo/ and
+  dbf/assets/motifs/ and wherever else they appear. All rights reserved. No use
+  may look as if it came from the association or as if the association endorsed
+  it.
+- The texts and images of the samples and of the manual, and the file README.md.
+  They are under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+- The typeface Literata and the symbols from Tabler Icons. They keep their
+  licences: dbf/literata/OFL.txt and LICENSES/tabler-icons.txt.
+
+The section "Licence" of README.md says what belongs to each of these parts.
+
+--------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 Digitale Barrierefreiheit e.V.

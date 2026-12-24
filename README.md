@@ -4,7 +4,7 @@
 
 ![Four pages of a document and four slides of a talk in dark blue, white and yellow, with pictures, a table, a chart and large numbers](sample/pictures/preview.png)
 
-There are two classes: `dbfdoc` for annual reports, guides, statutes, minutes and leaflets, and `dbftalk` for presentations. Both tell you when something is missing that people need, for example the alternative text of a picture.
+There are two classes: `dbfdoc` for annual reports, guides, statutes, minutes and leaflets, and `dbftalk` for presentations, in both looks of the design system: with the ring of the logo or, as a variant, line by line with its dots and stripes. Both classes tell you when something is missing that people need, for example the alternative text of a picture.
 
 ## Download
 
@@ -84,9 +84,10 @@ Have you found an error? Please open an [issue](https://github.com/digitale-barr
 
 ## Licence
 
-The licences are those of the design system (its decisions D-057 and D-063). The association decided on 2026-12-24 that they apply here, too.
+The licences are those of the design system (its decisions D-057, D-063 and D-097), which explains them in German on the page [Lizenzen](https://design.digitale-barrierefreiheit.org/lizenzen). The association decided on 2026-12-24 that they apply here, too.
 
-- **Code: [MIT](LICENSE).** The classes with their Lua functions and tokens, the scripts, the starter files and the code samples in the documents.
+- **Code and the association's own symbols: [MIT](LICENSE).** The classes with their Lua functions and tokens, the scripts, the starter files and the code samples in the documents, and in `dbf/assets/icons/` the symbols that the association has drawn itself.
 - **Texts and images: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).** The samples, the manual, their drawings and this file.
-- **Excluded: the brand.** The logo, the name "Digitale Barrierefreiheit e.V." and the motifs taken from the logo, with everything in `dbf/assets/logo/` and `dbf/assets/motifs/`. The association keeps all rights. If you make something that is not from the association, leave them out.
+- **Excluded: the brand.** The logo, the name "Digitale Barrierefreiheit e.V." and the motifs taken from the logo, with everything in `dbf/assets/logo/` and `dbf/assets/motifs/`. The association keeps all rights: ask before you use them for anything but the association's own work. If you make something that is not from the association, leave them out.
+- **Nobody else speaks for the association.** The licences cover code, symbols, texts and images. None of them allows you to appear under the association's name, to speak or act in it – such as writing letters, signing contracts or asking for money, data or signatures –, or to say that the association has checked or recommends your work: ask before. Never claim that it has said something that it has not. Without asking you may name the association, report about it, quote it word for word with the source, and say that you use its template.
 - **Material of others keeps its licence:** Literata (SIL Open Font License, `dbf/literata/OFL.txt`) and the symbols from Tabler Icons (MIT, `LICENSES/tabler-icons.txt`). Facit is not part of this repository.

@@ -1,10 +1,10 @@
-%% pages.sty – small pages for the drawings of the manual
+%% pages.sty – small pages and slides for the drawings of the manual
 %% SPDX-License-Identifier: MIT
 %%
 %% A page has the size of A4. Everything in it is measured in the millimetres of the real page, and
-%% most of the numbers are those of the class.
+%% most of the numbers are those of the class. A slide is a page of a talk.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{pages}[2026-12-24 Small pages for the drawings of the manual]
+\ProvidesPackage{pages}[2026-12-25 Small pages and slides for the drawings of the manual]
 \RequirePackage[outlines]{drawing}
 
 % \begin{page}{x}{y}{scale}{colour} … \end{page}: what lies beyond the edge is cut off
@@ -49,4 +49,14 @@
     \fill[dbf-ornament] (175,{1.5*#1}) circle[radius={.95*#1}];
   \end{scope}
 }
+% \slide[talk]{x}{y}{page}{command}: a slide of a talk and the command that makes it. latexmk builds
+% the talks before the drawings, because their names come first in the alphabet.
+\newcommand\slide[5][sample-talk]{%
+  \fill[white] (#2,#3) rectangle +(46.6,26.2125);
+  \node[anchor=north west] at (#2,#3)
+    {\includegraphics[page=#4, width=46.6mm]{#1.pdf}};
+  \draw[dbf-blue-300, line width=.2mm] (#2,#3) rectangle +(46.6,26.2125);
+  \node[dbf-text, anchor=base] at (#2+23.3,#3+31) {\ttfamily\letters{9.5}#5};%
+}
+\newcommand\command[1]{\char`\\#1}
 \endinput

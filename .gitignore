@@ -21,7 +21,8 @@ fonts/
 *.toc
 *-luamml-mathml.html
 
-# Only steps on the way to manual/pictures/slides.pdf and sample/pictures/preview.png
+# Only steps on the way to lines.pdf and slides.pdf in manual/pictures and to sample/pictures/preview.png
+manual/pictures/lines-talk.pdf
 manual/pictures/sample-talk.pdf
 sample/pictures/preview.pdf
 

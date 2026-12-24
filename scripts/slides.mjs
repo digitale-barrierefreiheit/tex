@@ -11,6 +11,7 @@ import { pathToFileURL } from 'node:url'
 
 const folder = pathToFileURL(resolve(process.argv[2] ?? '../design-system', 'scripts/slides') + '/')
 const { MEASURES } = await import(new URL('layouts.mjs', folder))
+const { LINES } = await import(new URL('lines.mjs', folder))
 const { RIGHT, sets, steps } = await import(new URL('kit.mjs', folder))
 
-console.log(JSON.stringify({ measures: { ...MEASURES, right: RIGHT }, sets, steps }))
+console.log(JSON.stringify({ measures: { ...MEASURES, right: RIGHT, lines: LINES }, sets, steps }))

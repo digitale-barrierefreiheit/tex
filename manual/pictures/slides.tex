@@ -1,19 +1,9 @@
 % slides.tex – twelve slides of the sample talk, each with the command that makes it
 % SPDX-License-Identifier: CC-BY-4.0
 %
-% The slides are pages of sample-talk.pdf. In this folder, latexmk builds that file first.
+% The slides are pages of sample-talk.pdf.
 \documentclass{article}
-\usepackage[outlines]{drawing}
-
-% \slide{x}{y}{page}{command}
-\newcommand\slide[4]{%
-  \fill[white] (#1,#2) rectangle +(46.6,26.2125);
-  \node[anchor=north west] at (#1,#2)
-    {\includegraphics[page=#3, width=46.6mm]{sample-talk.pdf}};
-  \draw[dbf-blue-300, line width=.2mm] (#1,#2) rectangle +(46.6,26.2125);
-  \node[dbf-text, anchor=base] at (#1+23.3,#2+31) {\ttfamily\letters{9.5}#4};%
-}
-\newcommand\command[1]{\char`\\#1}
+\usepackage{pages}
 
 \begin{document}
 \begin{drawing}{162.8}{148.6}

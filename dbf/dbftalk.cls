@@ -25,7 +25,7 @@
 %% decides how it looks: with \image, for example, the text takes the left half.
 
 \NeedsTeXFormat{LaTeX2e}[2025-11-01]
-\ProvidesExplClass {dbftalk} {2026-12-25} {0.1.1} {Presentations of Digitale Barrierefreiheit e.V.}
+\ProvidesExplClass {dbftalk} {2026-12-25} {0.2.0} {Presentations of Digitale Barrierefreiheit e.V.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% 1  Beginning
@@ -47,11 +47,18 @@
 
 % Dark slides are for people in the audience who need them, and for dark rooms where white dazzles. A
 % talk is light or dark from its first slide to its last.
+%
+% The title slide, a new part and a quotation show the ring of the logo. In the look "lines" the dots and
+% stripes of the logo take its place, line by line. All other slides are the same in both looks.
 \bool_new:N \l_dbf_dark_bool
+\tl_new:N \l_dbf_look_tl
 \keys_define:nn { dbftalk }
   {
     dark .bool_set:N = \l_dbf_dark_bool ,
     dark .usage:n = load ,
+    look .choices:nn = { ring , lines } { \tl_set_eq:NN \l_dbf_look_tl \l_keys_choice_tl } ,
+    look .initial:n = ring ,
+    look .usage:n = load ,
   }
 \ProcessKeyOptions [ dbftalk ]
 
@@ -116,17 +123,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \dim_set:Nn \l_dbf_base_dim { \dbf_slide:n { size.body } }
-\dim_set:Nn \l_dbf_line_dim { 1.5\l_dbf_base_dim }
+\dim_set:Nn \l_dbf_line_dim { \dbf_slide:n { line.body } \l_dbf_base_dim }
 \cs_new:Npn \dbf_paragraph_skip: { 8bp }
 
-% Sizes and line heights are those of a browser, which puts the letters in the middle of their line.
-% Inter is 1.21 em high, of which 0.96875 em are above the baseline. \l_dbf_first_height_dim tells Lua
-% where the first line of the next paragraph has to stand.
+% Sizes and line heights have their names from the design system. They are those of a browser, which puts
+% the letters in the middle of their line. Inter is 1.21 em high, of which 0.96875 em are above the baseline.
+% \l_dbf_first_height_dim tells Lua where the first line of the next paragraph has to stand.
 \cs_new:Npn \dbf_baseline:nn #1#2 % size, line height
-  { \fp_to_dim:n { ( #1 ) * ( ( ( #2 ) - 1.21 ) / 2 + .96875 ) } }
+  { \fp_to_dim:n { \dbf_slide:n { size.#1 } * ( ( \dbf_slide:n { line.#2 } - 1.21 ) / 2 + .96875 ) } }
+\cs_new:Npn \dbf_leading:nn #1#2 { \fp_to_dim:n { \dbf_slide:n { size.#1 } * \dbf_slide:n { line.#2 } } }
 \cs_new_protected:Npn \dbf_type:nn #1#2
   {
-    \fontsize { \dim_eval:n {#1} } { \fp_to_dim:n { ( #1 ) * ( #2 ) } } \selectfont
+    \fontsize { \dim_eval:n { \dbf_slide:n { size.#1 } } } { \dbf_leading:nn {#1} {#2} } \selectfont
     \dim_set:Nn \l_dbf_first_height_dim { \dbf_baseline:nn {#1} {#2} }
   }
 
@@ -170,16 +178,16 @@
     \cs_set_protected:Npe #1
       {
         \exp_not:n { \@setfontsize #1 }
-          { \dim_eval:n { \dbf_slide:n { size.#2 } } } { \fp_to_dim:n { \dbf_slide:n { size.#2 } * #3 } }
+          { \dim_eval:n { \dbf_slide:n { size.#2 } } } { \dbf_leading:nn {#2} {#3} }
         \exp_not:N \dbf_display_skips:
       }
   }
-\dbf_set_size:Nnn \normalsize { body } { 1.5 }
-\dbf_set_size:Nnn \small { label } { 1.5 }
-\tl_map_inline:nn { \footnotesize \scriptsize \tiny } { \dbf_set_size:Nnn #1 { small } { 1.3 } }
-\tl_map_inline:nn { \large \Large } { \dbf_set_size:Nnn #1 { title } { 1.12 } }
-\tl_map_inline:nn { \LARGE \huge } { \dbf_set_size:Nnn #1 { large } { 1.08 } }
-\dbf_set_size:Nnn \Huge { huge } { 1.02 }
+\dbf_set_size:Nnn \normalsize { body } { body }
+\dbf_set_size:Nnn \small { label } { body }
+\tl_map_inline:nn { \footnotesize \scriptsize \tiny } { \dbf_set_size:Nnn #1 { small } { source } }
+\tl_map_inline:nn { \large \Large } { \dbf_set_size:Nnn #1 { title } { title } }
+\tl_map_inline:nn { \LARGE \huge } { \dbf_set_size:Nnn #1 { large } { statement } }
+\dbf_set_size:Nnn \Huge { huge } { talk }
 \normalsize
 \color { dbf-text }
 
@@ -250,7 +258,10 @@
 % The first of several sizes in which some words need at most a given number of lines.
 \msg_new:nnnn { dbftalk } { too-long }
   { The~words~"#1"~need~more~than~#2~lines. }
-  { Shorten~them.~The~class~has~taken~the~smallest~size~already~that~people~in~the~last~row~can~read. }
+  {
+    Shorten~them,~or~type~a~hyphen~into~a~very~long~word.~The~class~has~taken~the~smallest~size~already~that~
+    people~in~the~last~row~can~read.
+  }
 \cs_new_protected:Npn \dbf_large_type:nnn #1#2#3 % pairs of a size and a number of lines, line height, words
   {
     \SuspendTagging { \dbf_large_type:nnn }
@@ -264,32 +275,51 @@
     \ResumeTagging { \dbf_large_type:nnn }
     \bool_if:NF \g_dbf_fits_bool
       {
-        \msg_warning:nnne { dbftalk } { too-long } {#3}
+        \dbf_plain_text:n {#3}
+        \msg_warning:nnVe { dbftalk } { too-long } \l_dbf_plain_tl
           { \exp_last_unbraced:Ne \use_ii:nn { \clist_item:nn {#1} { -1 } } }
       }
   }
+\dim_new:N \g_dbf_large_dim   % the size that the class has taken
 \cs_new_protected:Npn \dbf_large_type_try:nnnn #1#2#3#4 % size, number of lines, line height, words
   {
-    \dbf_type:nn { \dbf_slide:n { size.#1 } } {#3}
+    \dbf_type:nn {#1} {#3}
+    \dim_gset:Nn \g_dbf_large_dim { \dbf_slide:n { size.#1 } }
     \dbf_try:nn { \hsize } {#4}
     \int_compare:nNnT \g_dbf_trial_lines_int > {#2} { \bool_gset_false:N \g_dbf_fits_bool }
   }
 
 % A title in large type that ends at a lower edge and grows upwards.
 \dim_new:N \g_dbf_below_dim   % from the last baseline to the end of its line
-\cs_new_protected:Npn \dbf_words_above:nnnnnn #1#2#3#4#5#6 % x, lower edge, sizes, line height, tag, words
+\cs_new_protected:Npn \dbf_keep_below: { \dim_gset:Nn \g_dbf_below_dim { \baselineskip - \l_dbf_first_height_dim } }
+\cs_new_protected:Npn \dbf_words_above:nnnnnnn #1#2#3#4#5#6#7
+    % x, width, lower edge, sizes, line height, tag, words
   {
-    \dbf_box_set:Nnn \l_dbf_words_box { \dbf_slide:n { right } - #1 }
+    \dbf_box_set:Nnn \l_dbf_words_box {#2}
       {
         \skip_zero:N \parskip
         \dbfheadingfont \color { dbf-heading }
-        \dbf_large_type:nnn {#3} {#4} {#6}
-        \dbf_title:nn {#5} {#6}
-        \dim_gset:Nn \g_dbf_below_dim { \baselineskip - \l_dbf_first_height_dim }
+        \dbf_large_type:nnn {#4} {#5} {#7}
+        \dbf_title:nn {#6} {#7}
+        \dbf_keep_below:
       }
-    \dbf_place:nnn {#1} { #2 - \g_dbf_below_dim - \box_ht:N \l_dbf_words_box } { \box_use_drop:N \l_dbf_words_box }
+    \dbf_place:nnn {#1} { #3 - \g_dbf_below_dim - \box_ht:N \l_dbf_words_box } { \box_use_drop:N \l_dbf_words_box }
   }
-\cs_generate_variant:Nn \dbf_words_above:nnnnnn { nnnnnV }
+\cs_generate_variant:Nn \dbf_words_above:nnnnnnn { nnnnnnV }
+
+% Words beside a stripe: the middle of their lines is the middle of the stripe.
+\cs_new:Npn \dbf_beside_top:n #1 { #1 - ( \g_dbf_below_dim + \box_ht:N \l_dbf_words_box ) / 2 }
+\cs_new_protected:Npn \dbf_words_beside:nnnnnn #1#2#3#4#5#6 % x, middle, width, size, line height, words
+  {
+    \dbf_box_set:Nnn \l_dbf_words_box {#3}
+      {
+        \skip_zero:N \parskip
+        \dbf_type:nn {#4} {#5}
+        \dbf_keep_below:
+        #6
+      }
+    \dbf_place:nnn {#1} { \dbf_beside_top:n {#2} } { \box_use_drop:N \l_dbf_words_box }
+  }
 
 % Drawings behind the words, measured from the top left corner like the words. They are artifacts.
 \cs_new_protected:Npn \dbf_draw:nnn #1#2#3 % x, y of the upper edge, drawing
@@ -299,11 +329,30 @@
     \dbf_draw:nnn
       { \dbf_slide:n { rings.#1.cx } - \dbf_slide:n { rings.#1.d } / 2 }
       { \dbf_slide:n { rings.#1.cy } - \dbf_slide:n { rings.#1.d } / 2 }
-      { \dbf_ring:nn { \dbf_slide:n { rings.#1.d } } { dbf-stage-\clist_item:nn {#2} { \l_dbf_segment_int } } }
+      { \dbf_ring:nn { \dbf_slide:n { rings.#1.d } } { dbf-stage-\clist_item:en {#2} { \l_dbf_segment_int } } }
   }
 % A stripe that runs in from the left edge of the slide and ends round.
 \cs_new_protected:Npn \dbf_draw_stripe:nnnnn #1#2#3#4#5 % colour, x, y, width, height
   { \color {#1} \dbf_draw:nnn {#2} {#3} { \reflectbox { \dbf_stripe:nn {#4} {#5} } } }
+% The same on navy, beside words.
+\cs_new_protected:Npn \dbf_draw_stage_stripe:nnnn #1#2#3#4 % name of its colour, width, height, middle
+  {
+    \dbf_draw_stripe:nnnnn { dbf-stage-#1 } { -\l_dbf_overrun_dim } { #4 - ( #3 ) / 2 }
+      { #2 + \l_dbf_overrun_dim } {#3}
+  }
+% The dots and stripes of the logo, like the lines of a list. The files count the stripes from the upper one.
+\cs_new_protected:Npn \dbf_draw_dots_and_stripes:
+  {
+    \dbf_draw_piece:nn { dots } { dots }
+    \int_step_inline:nn { 3 }
+      { \dbf_draw_piece:nn { \clist_item:en { \dbf_slide:n { lines.motif.fills } } {##1} } { stripe-##1 } }
+  }
+\cs_new_protected:Npn \dbf_draw_piece:nn #1#2 % name of its colour, file
+  {
+    \color { dbf-stage-#1 }
+    \dbf_background_picture:nnnn { \dbf_slide:n { lines.motif.x } } { \dbf_slide:n { lines.motif.y } }
+      { width = \dbf_slide:n { lines.motif.w } } { motifs/#2 }
+  }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% 6  Slides
@@ -438,17 +487,17 @@
   }
 \cs_new_protected:Npn \dbf_slide_number:
   {
-    \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.footer } } { 200bp }
-      { \dbf_slide:n { size.small } } { 1.21 }
+    \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.footer } } { 200bp } { small } { single }
       { \color { dbf-text-muted } \dbf_tagged:nn { tag = P } { \dbf_slide_count: } }
   }
 \cs_new_protected:Npn \dbf_slide_foot:
   {
     \dbf_slide_number:
     \SuspendTagging { \dbf_slide_foot: }
-    \hbox_set:Nn \l_tmpa_box { \dbf_type:nn { \dbf_slide:n { size.small } } { 1.21 } \dbf_slide_count: }
+    \hbox_set:Nn \l_tmpa_box { \dbf_type:nn { small } { single } \dbf_slide_count: }
     \ResumeTagging { \dbf_slide_foot: }
-    \exp_args:Ne \dbf_draw_association:n { \dim_max:nn { 104bp } { \box_wd:N \l_tmpa_box + 14bp } }
+    \exp_args:Ne \dbf_draw_association:n
+      { \dim_max:nn { \dbf_slide:n { footer } } { \box_wd:N \l_tmpa_box + 14bp } }
   }
 \cs_new_protected:Npn \dbf_draw_association:n #1 % distance from the left margin
   {
@@ -457,14 +506,17 @@
         \put
           (
             \dim_eval:n { \dbf_text_left: + #1 } ,
-            \dim_eval:n { -\dbf_slide:n { places.footer } - \dbf_baseline:nn { \dbf_slide:n { size.small } } { 1.21 } }
+            \dim_eval:n { -\dbf_slide:n { places.footer } - \dbf_baseline:nn { small } { single } }
           )
           {
-            \normalfont \dbf_type:nn { \dbf_slide:n { size.small } } { 1.21 }
+            \normalfont \dbf_type:nn { small } { single }
             \color { dbf-text-muted } \c_dbf_association_tl
           }
       }
   }
+
+% In a place for one line, a line break in a name is a space.
+\cs_new_protected:Npn \dbf_one_line: { \cs_set_protected:Npn \\ { \unskip \space \ignorespaces } }
 
 % The part of the talk above the title, with a short stripe from the edge of the slide.
 \msg_new:nnnn { dbftalk } { long-part }
@@ -479,10 +531,10 @@
             \dbf_draw_stripe:nnnnn { dbf-ornament } { -\l_dbf_overrun_dim } { \dbf_slide:n { stripe.y } }
               { \dbf_slide:n { stripe.w } + \l_dbf_overrun_dim } { \dbf_slide:n { stripe.h } }
           }
-        \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.part } } {#1}
-          { \dbf_slide:n { size.small } } { 1.21 }
+        \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.part } } {#1} { small } { single }
           {
             \color { dbf-text-muted }
+            \dbf_one_line:
             \dbf_tagged:nn { tag = P } { \l_dbf_part_tl }
             \int_gset:Nn \g_dbf_lines_int { \prevgraf }
           }
@@ -509,7 +561,7 @@
         \dbf_box_set:Nnn \l_dbf_words_box {#1}
           {
             \skip_zero:N \parskip
-            \dbf_type:nn { \dbf_slide:n { size.small } } { 1.3 }
+            \dbf_type:nn { small } { source }
             \color { dbf-text-muted }
             \seq_map_inline:Nn \g_dbf_source_seq { \dbf_tagged:nn { tag = P } {##1} }
           }
@@ -539,8 +591,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % The width of the words: the whole slide, or what a picture or an interpreter leaves.
-\dim_const:Nn \c_dbf_beside_picture_dim { .5\l_dbf_page_width_dim - 90bp }
-\dim_const:Nn \c_dbf_beside_interpreter_dim { \dbf_slide:n { interpreter.x } - 70bp }
+\dim_const:Nn \c_dbf_beside_picture_dim { \dbf_slide:n { widths.besidePicture } }
+\dim_const:Nn \c_dbf_beside_interpreter_dim { \dbf_slide:n { widths.besideInterpreter } }
 \dim_new:N \l_dbf_text_width_dim
 \dim_new:N \l_dbf_text_top_dim
 \bool_new:N \l_dbf_picture_bool   % the slide has a picture
@@ -648,7 +700,7 @@
     \dbf_if_stray_token:nT {#1} { \msg_error:nne { dbftalk } { no-slide-title } { \theframe } }
     \dbf_register_content:n {#1}
     \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.title } } { \l_dbf_text_width_dim }
-      { \dbf_slide:n { size.title } } { 1.12 }
+      { title } { title }
       { \dbfheadingfont \color { dbf-heading } \dbf_title:nn { H2 } {#1} }
     \int_compare:nNnT \g_dbf_lines_int > \l_dbf_title_lines_int
       {
@@ -670,7 +722,7 @@
         #1 \par
         \unskip   % the space below a table or code at the end
       }
-    \dim_set:Nn \l_tmpa_dim { \dbf_baseline:nn { \l_dbf_base_dim } { 1.5 } }
+    \dim_set:Nn \l_tmpa_dim { \dbf_baseline:nn { body } { body } }
     \dim_set:Nn \l_tmpa_dim
       {
         \l_dbf_text_top_dim
@@ -705,7 +757,7 @@
           \dbf_register_content:n { #2 ~ #3 }
           \tag_struct_begin:n { tag = H2 }
           \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.figure } } { \c_dbf_width_dim }
-            { \dbf_slide:n { size.figure } } { 1 }
+            { figure } { number }
             {
               \tagpdfparaOff
               \color { dbf-heading }
@@ -714,7 +766,7 @@
             }
           \dbf_draw_steps:
           \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.sentence } } { \c_dbf_width_dim }
-            { \dbf_slide:n { size.title } } { 1.12 }
+            { title } { title }
             {
               \dbfheadingfont \color { dbf-heading }
               \dbf_balance:nn { \hsize } {#3}
@@ -1038,7 +1090,7 @@
           \SuspendTagging { \dbf_side_size: }
           \bool_set_false:N \l_dbf_ties_bool
           \int_set:Nn \l_dbf_heading_hyphen_int { 10000 }
-          \exp_args:Nnno \dbf_large_type_try:nnnn { large } { 3 } { 1.24 } { \use_ii:nn ##1 }
+          \exp_args:Nnno \dbf_large_type_try:nnnn { large } { 3 } { example } { \use_ii:nn ##1 }
           \ResumeTagging { \dbf_side_size: }
         \group_end:
         \bool_if:NF \g_dbf_fits_bool { \tl_set:Nn \l_dbf_side_size_tl { title } }
@@ -1050,12 +1102,12 @@
     \dbf_box_set:Nnn \l_tmpa_box { \l_dbf_side_width_dim } { \dbf_side_name:n {#1} }
     \ResumeTagging { \dbf_side_measure:nn }
     \dim_set:Nn \l_dbf_side_name_dim
-      { \dim_max:nn { \l_dbf_side_name_dim } { \g_dbf_lines_int \dimexpr 1.3\l_dbf_base_dim \relax } }
+      { \dim_max:nn { \l_dbf_side_name_dim } { \dbf_leading:nn { body } { source } * \g_dbf_lines_int } }
   }
 \cs_new_protected:Npn \dbf_side_name:n #1
   {
     \skip_zero:N \parskip
-    \dbf_type:nn { \l_dbf_base_dim } { 1.3 }
+    \dbf_type:nn { body } { source }
     \bfseries \color { dbf-heading }
     \dbf_tagged:nn { tag = H3 } {#1}
     \int_gset:Nn \g_dbf_lines_int { \prevgraf }
@@ -1067,14 +1119,21 @@
         \dbf_box_paragraphs:n { \l_dbf_side_width_dim }
         \dbf_artifact:n { \color { dbf-border-control } \hrule height 2bp depth 0pt }
         \nointerlineskip
-        \vbox_to_zero:n { \kern 16bp \vbox_top:n { \kern 0pt \dbf_side_name:n {#1} } \vss }
+        \vbox_to_zero:n
+          {
+            \kern \dim_eval:n { \dbf_slide:n { sides.name } - 2bp }
+            \vbox_top:n { \kern 0pt \dbf_side_name:n {#1} }
+            \vss
+          }
         \nointerlineskip
-        \kern \dim_eval:n { 16bp + \l_dbf_side_name_dim + 17.6bp }
+        % The design system gives the place of the example below a heading of one line.
+        \kern \dim_eval:n
+          { \dbf_slide:n { sides.example } - 2bp - \dbf_leading:nn { body } { source } + \l_dbf_side_name_dim }
         \vbox_top:n
           {
             \kern 0pt
             \skip_zero:N \parskip
-            \dbf_type:nn { \dbf_slide:n { size.\l_dbf_side_size_tl } } { 1.24 }
+            \dbf_type:nn { \l_dbf_side_size_tl } { example }
             \color { dbf-text }
             \noindent #2 \par
           }
@@ -1114,13 +1173,13 @@
       \tl_replace_all:Nnn \l_dbf_columns_tl { r } { > { \dbf_equal_figures: } r }
       \dbf_table_rows:n {#3}
       \dbf_table_body:
-      \dbf_type:nn { \dbf_slide:n { size.label } } { 1.25 }
+      \dbf_type:nn { label } { label }
       \dim_zero:N \l_dbf_first_height_dim
       \dim_set:Nn \tabcolsep { 12bp }
       \dim_zero:N \extrarowheight
       \cs_set_nopar:Npn \arraystretch { 1 }
       % Between two lines there are 33 points: one for the line above, 32 for the words.
-      \dim_set:Nn \l_tmpa_dim { \dbf_baseline:nn { \dbf_slide:n { size.label } } { 1.25 } + 1bp }
+      \dim_set:Nn \l_tmpa_dim { \dbf_baseline:nn { label } { label } + 1bp }
       \hbox_set:Nn \strutbox
         { \vrule width 0pt height \l_tmpa_dim depth \dim_eval:n { \dbf_slide:n { table.row } - 1bp - \l_tmpa_dim } }
       \dbf_table_headers:
@@ -1307,8 +1366,9 @@
       }
     \dbf_put_block:N \l_dbf_words_box
   }
-\dim_const:Nn \c_dbf_bar_left_dim { 308bp }   % where the bars begin, from the left margin
-\cs_new_protected:Npn \dbf_chart_font: { \dbf_type:nn { \dbf_slide:n { size.label } } { 1.25 } }
+\dim_const:Nn \c_dbf_bar_left_dim { \dbf_slide:n { chart.bars } }   % where the bars begin, from the left margin
+\dim_const:Nn \c_dbf_bar_name_dim { \c_dbf_bar_left_dim - 12bp }     % room for the names beside them
+\cs_new_protected:Npn \dbf_chart_font: { \dbf_type:nn { label } { label } }
 \cs_new_protected:Npn \dbf_chart_value:nn #1#2 % star, value
   { \IfBooleanTF {#1} { { \bfseries \color { dbf-heading } #2 } } { #2 } }
 \cs_new_protected:Npn \dbf_chart_unit:
@@ -1321,8 +1381,10 @@
       {
         \fp_set:Nn \l_dbf_chart_unit_fp
           {
+            % As long as in the design system, where the bar for 100 % leaves room for its value.
             min ( \l_dbf_chart_unit_fp ,
-              \dim_to_decimal_in_bp:n { ( \linewidth - \c_dbf_bar_left_dim ) * 520 / 556 } / \l_dbf_chart_max_fp )
+              ( \linewidth - \c_dbf_bar_left_dim ) / ( \c_dbf_width_dim - \c_dbf_bar_left_dim )
+              * 100 * \dim_to_decimal_in_bp:n { \dbf_slide:n { chart.percent } } / \l_dbf_chart_max_fp )
           }
       }
   }
@@ -1344,20 +1406,20 @@
   {
     \dbf_chart_number:n {#4}
     \hbox_set:Nn \l_tmpa_box { \dbf_chart_font: #3 }
-    \dim_compare:nNnT { \box_wd:N \l_tmpa_box } > { 296bp }
+    \dim_compare:nNnT { \box_wd:N \l_tmpa_box } > { \c_dbf_bar_name_dim }
       { \msg_warning:nnn { dbftalk } { chart-names } {#3} }
     \nointerlineskip
     \hbox:n
       {
-        \vrule width 0pt height \dbf_baseline:nn { \dbf_slide:n { size.label } } { 1.25 }
-          depth \dim_eval:n { 38bp - \dbf_baseline:nn { \dbf_slide:n { size.label } } { 1.25 } }
-        \hbox_to_wd:nn { 296bp } { \hss \box_use_drop:N \l_tmpa_box }
-        \hskip \dim_eval:n { \c_dbf_bar_left_dim - 296bp }
+        \vrule width 0pt height \dbf_baseline:nn { label } { label }
+          depth \dim_eval:n { \dbf_slide:n { chart.row } - \dbf_baseline:nn { label } { label } }
+        \hbox_to_wd:nn { \c_dbf_bar_name_dim } { \hss \box_use_drop:N \l_tmpa_box }
+        \hskip \dim_eval:n { \c_dbf_bar_left_dim - \c_dbf_bar_name_dim }
         {
           \color { \IfBooleanTF {#1} { dbf-heading } {#2} }
-          \dim_set:Nn \l_tmpa_dim { \dbf_baseline:nn { \dbf_slide:n { size.label } } { 1.25 } - 2bp }
+          \dim_set:Nn \l_tmpa_dim { \dbf_baseline:nn { label } { label } - 2bp }
           \vrule width \fp_eval:n { round ( \l_dbf_chart_unit_fp * \l_dbf_chart_number_tl , 3 ) } bp
-            height \l_tmpa_dim depth \dim_eval:n { 25bp - \l_tmpa_dim }
+            height \l_tmpa_dim depth \dim_eval:n { \dbf_slide:n { chart.bar } - \l_tmpa_dim }
         }
         \hskip 10bp
         \dbf_chart_font: \dbf_chart_value:nn {#1} {#4}
@@ -1448,38 +1510,65 @@
 
 % --- The title slide
 
-% The title stands in the opening of a large ring and grows upwards. Who speaks, the occasion and the
-% address of the slides stand beside the ring.
 \RenewDocumentCommand \maketitle { O { } }
   {
     \group_begin:
       \dbf_slide_keys:n {#1}
       \dbf_new_stage:n
         {
-          \dbf_background:n
-            { \dbf_draw_ring:nn { title } { quiet , quiet , quiet , voice , voice , quiet , quiet , quiet , ornament } }
           \dbf_register_opening:V \g_dbf_doc_title_tl
-          \dbf_words_above:nnnnnV { \dbf_slide:n { begin.title } } { \dbf_slide:n { places.talkEnd } }
-            { { huge } { 2 } , { large } { 3 } } { 1.02 } { H1 } \g_dbf_doc_title_tl
-          \tl_if_empty:NF \g_dbf_doc_subtitle_tl
-            {
-              \dbf_words:nnnnnn { \dbf_slide:n { begin.title } } { \dbf_slide:n { places.subtitle } }
-                { \dbf_slide:n { right } - \dbf_slide:n { begin.title } } { \l_dbf_base_dim } { 1.21 }
-                { \color { dbf-text-muted } \dbf_tagged:nn { tag = P } { \g_dbf_doc_subtitle_tl } }
-            }
-          \dbf_title_person:
-          \dbf_words:nnnnnn { \dbf_slide:n { begin.beside } } { \dbf_slide:n { places.association } }
-            { \dbf_slide:n { right } - \dbf_slide:n { begin.beside } } { \dbf_slide:n { size.label } } { 1.25 }
-            { \bfseries \dbf_tagged:nn { tag = P } { \c_dbf_association_tl } }
+          \use:c { dbf_opening_ \l_dbf_look_tl : }
         }
     \group_end:
   }
-\cs_new_protected:Npn \dbf_title_person:
+% The ring: the title stands in the opening of a large one. Who speaks, the occasion and the address of the
+% slides stand beside it, and above them the name of the association. The logo would be a second ring.
+\cs_new_protected:Npn \dbf_opening_ring:
   {
-    \dbf_box_set:Nnn \l_dbf_words_box { \dbf_slide:n { right } - \dbf_slide:n { begin.beside } }
+    \dbf_background:n { \dbf_draw_ring:nn { title } { \dbf_slide:n { rings.title.fills } } }
+    \dbf_opening_title:nnnn { places } { \dbf_slide:n { begin.title } }
+      { \dbf_slide:n { right } - \dbf_slide:n { begin.title } }
+      { \dbf_slide:n { right } - \dbf_slide:n { begin.title } }
+    \dbf_opening_person:nnn { places } { \dbf_slide:n { begin.beside } }
+      { \dbf_slide:n { right } - \dbf_slide:n { begin.beside } }
+    \dbf_words:nnnnnn { \dbf_slide:n { begin.beside } } { \dbf_slide:n { places.association } }
+      { \dbf_slide:n { right } - \dbf_slide:n { begin.beside } } { label } { label }
+      { \bfseries \dbf_tagged:nn { tag = P } { \c_dbf_association_tl } }
+  }
+% Line by line: all words begin at the margin, and the title ends before the dots. The stripes run out of
+% the slide. The logo names the association, for screen readers with its alternative text.
+\cs_new_protected:Npn \dbf_opening_lines:
+  {
+    \dbf_background:n { \dbf_draw_dots_and_stripes: }
+    \dbf_opening_title:nnnn { lines.places } { \dbf_text_left: }
+      { \dbf_slide:n { lines.widths.title } } { \dbf_slide:n { lines.widths.subtitle } }
+    \dbf_opening_person:nnn { lines.places } { \dbf_text_left: } { \dbf_slide:n { lines.widths.person } }
+    \dbf_place:nnn { \dbf_slide:n { lines.logo.x } } { \dbf_slide:n { lines.logo.y } }
+      {
+        \hbox:n
+          {
+            \includegraphics [ alt = { \dbflogoname } , width = \dbf_slide:n { lines.logo.w } ]
+              { \c_dbf_folder_tl assets/logo/logo-wordmark-dark }
+          }
+      }
+  }
+% The title grows upwards from its lower edge.
+\cs_new_protected:Npn \dbf_opening_title:nnnn #1#2#3#4 % places of this look, x, widths of title and subtitle
+  {
+    \dbf_words_above:nnnnnnV {#2} {#3} { \dbf_slide:n { #1.talkEnd } }
+      { { huge } { 2 } , { large } { 3 } } { talk } { H1 } \g_dbf_doc_title_tl
+    \tl_if_empty:NF \g_dbf_doc_subtitle_tl
+      {
+        \dbf_words:nnnnnn {#2} { \dbf_slide:n { #1.subtitle } } {#4} { body } { single }
+          { \color { dbf-text-muted } \dbf_tagged:nn { tag = P } { \g_dbf_doc_subtitle_tl } }
+      }
+  }
+\cs_new_protected:Npn \dbf_opening_person:nnn #1#2#3 % places of this look, x, width
+  {
+    \dbf_box_set:Nnn \l_dbf_words_box {#3}
       {
         \skip_zero:N \parskip
-        \dbf_type:nn { \dbf_slide:n { size.label } } { 1.25 }
+        \dbf_type:nn { label } { label }
         \color { dbf-text }
         \tl_if_eq:NNF \g_dbf_doc_author_tl \c_dbf_association_tl
           { { \bfseries \dbf_tagged:nn { tag = P } { \g_dbf_doc_author_tl } } }
@@ -1498,9 +1587,9 @@
           }
         \dbf_slides_address:
       }
-    \dbf_place:nnn { \dbf_slide:n { begin.beside } }
+    \dbf_place:nnn {#2}
       {
-        \dim_min:nn { \dbf_slide:n { places.person } }
+        \dim_min:nn { \dbf_slide:n { #1.person } }
           { \dbf_slide:n { captions } - \box_ht_plus_dp:N \l_dbf_words_box }
       }
       { \box_use_drop:N \l_dbf_words_box }
@@ -1508,18 +1597,22 @@
 
 % --- A new part
 
-% \section[short name]{Wo Barrieren stehen}: the ring counts the parts of the talk, and the number in it
-% says the same in words. The short name stands above the titles of the slides that follow.
+% \section[short name]{Wo Barrieren stehen}: a slide of its own shows how far the talk is. The short name
+% stands above the titles of the slides that follow.
 \msg_new:nnnn { dbftalk } { starred-part }
   { Every~part~of~a~talk~has~a~number,~so~\token_to_str:N \section * ~does~not~exist. }
   { Leave~out~the~star,~or~write~a~frame~without~a~part. }
 \msg_new:nnnn { dbftalk } { one-part }
   { The~talk~has~only~one~part. }
-  { Divide~it~into~two~to~four~parts,~or~leave~out~\token_to_str:N \section . }
+  { Divide~it~into~at~least~two~parts,~or~leave~out~\token_to_str:N \section . }
 \msg_new:nnnn { dbftalk } { no-level }
   { A~talk~has~parts~and~slides,~but~no~#1. }
   { The~title~of~a~slide~says~what~it~is~about.~Give~it~a~frame~instead. }
 \property_new:nnnn { dbf/parts } { now } { 0 } { \int_use:N \c@section }
+\tl_new:N \l_dbf_name_tl
+\tl_new:N \l_dbf_short_name_tl
+\property_new:nnnn { dbf/name } { now } { } { \exp_not:V \l_dbf_name_tl }
+\property_new:nnnn { dbf/short-name } { now } { } { \exp_not:V \l_dbf_short_name_tl }
 \AddToHook { enddocument/afterlastpage } [ dbftalk ]
   {
     \property_record:nn { dbf/talk } { dbf/parts }
@@ -1533,6 +1626,9 @@
     \dbf_talk_section:w [ bookmark = { } ] {#3}   % counts, and opens the structure of the part
     \tl_gset:Ne \g_dbf_part_tl { \exp_not:n { \dbftalkpartname {} ~ } \thesection : ~ \exp_not:n {#2} }
     \group_begin:
+      \tl_set:Nn \l_dbf_name_tl {#3}
+      \tl_set:Nn \l_dbf_short_name_tl {#2}
+      \exp_args:Ne \property_record:nn { dbf/part/\thesection } { dbf/name , dbf/short-name }
       \dbf_slide_keys:n { }
       \dbf_new_stage:n { \dbf_part_slide:n {#3} }
     \group_end:
@@ -1542,39 +1638,45 @@
 \RenewDocumentCommand \subsubsection { s O { } m }
   { \msg_error:nne { dbftalk } { no-level } { \token_to_str:N \subsubsection } }
 \int_new:N \l_dbf_parts_int
-\clist_new:N \l_dbf_ring_clist
 \cs_new_protected:Npn \dbf_part_slide:n #1
   {
     \int_set:Nn \l_dbf_parts_int { \int_max:nn { \c@section } { \property_ref:nn { dbf/talk } { dbf/parts } } }
+    \dbf_register_opening:V \g_dbf_part_tl
+    \use:c { dbf_part_ \l_dbf_look_tl :n } {#1}
+    \dbf_slide_number:
+  }
+
+% The ring counts the parts of the talk, and the number in it says the same in words.
+\clist_new:N \l_dbf_ring_clist
+\cs_new_protected:Npn \dbf_part_ring:n #1
+  {
     \dbf_count_ring:
     \exp_args:Ne \dbf_background:n { \exp_not:n { \dbf_draw_ring:nn { section } } { \l_dbf_ring_clist } }
-    \dbf_register_opening:V \g_dbf_part_tl
     \dbf_box_set:Nnn \l_dbf_words_box { \dbf_slide:n { right } - \dbf_slide:n { begin.words } }
       {
         \skip_zero:N \parskip
         \dbfheadingfont \color { dbf-heading }
-        \dbf_large_type:nnn { { large } { 2 } } { 1.02 } {#1}
+        \dbf_large_type:nnn { { large } { 2 } } { talk } {#1}
         \dbf_title:nn { H1 } {#1}
       }
     \dbf_place:nnn { \dbf_slide:n { begin.words } } { \dbf_slide:n { places.sectionBaseline } - \box_ht:N \l_dbf_words_box }
       { \box_use_drop:N \l_dbf_words_box }
     \tag_struct_begin:n { tag = P }
     \tagpdfparaOff
-    \dbf_words:nnnnnn { 160bp }
-      { \dbf_slide:n { places.sectionBaseline } - \dbf_baseline:nn { \dbf_slide:n { size.number } } { 1 } }
-      { 180bp } { \dbf_slide:n { size.number } } { 1 }
+    \dbf_words:nnnnnn { \dbf_slide:n { counter.words } }
+      { \dbf_slide:n { places.sectionBaseline } - \dbf_baseline:nn { number } { number } }
+      { 180bp } { number } { number }
       {
         \dbf_number_font: \color { dbf-heading } \dbf_align_lines:
         \noindent \dbf_mc:n { \thesection \dbf_spoken_space: }
       }
-    \dbf_words:nnnnnn { 160bp } { 292bp } { 180bp } { \l_dbf_base_dim } { 1.21 }
+    \dbf_words:nnnnnn { \dbf_slide:n { counter.words } } { \dbf_slide:n { counter.y } } { 180bp } { body } { single }
       {
         \color { dbf-text-muted }
         \noindent \dbf_mc:n { \dbftalkofname {} ~ \int_use:N \l_dbf_parts_int {} ~ \dbftalkpartsname }
       }
     \tagpdfparaOn
     \tag_struct_end:
-    \dbf_slide_number:
   }
 % The colours of the nine segments, from the upper end of the ring: parts that are over, the one that
 % begins, and those to come. The last part ends in the yellow of the logo. The design system has shares for
@@ -1602,10 +1704,173 @@
       }
   }
 
+% Line by line, all parts of the talk stand on the slide, each with its number beside a stripe that runs in
+% from the left edge: above the part that begins what is over, below it what follows. That part has the
+% largest letters and the largest stripe, so nobody has to tell the colours apart. Its number and its name
+% are the title, so screen readers say them first, then the other parts and then the number of the slide.
+\dim_new:N \l_dbf_middle_dim
+\seq_new:N \l_dbf_middles_seq
+\cs_new_protected:Npn \dbf_part_lines:n #1
+  {
+    \tl_if_empty:eTF { \dbf_part_token:n { steps } }
+      { \dbf_part_alone:n {#1} }
+      {
+        \dbf_part_middles:
+        \int_step_inline:nn { \l_dbf_parts_int } { \dbf_part_stripe:n {##1} }
+        \dbf_part_now:n {#1}
+        \tag_struct_begin:n { tag = L , attribute-class = enumerate }
+        \int_step_inline:nn { \l_dbf_parts_int }
+          { \int_compare:nNnF {##1} = \c@section { \dbf_part_other:n {##1} } }
+        \tag_struct_end:
+      }
+  }
+% What the design system says for this number of parts: two to six.
+\cs_new:Npn \dbf_part_token:n #1 { \dbf_slide:n { lines.#1.\int_use:N \l_dbf_parts_int } }
+\cs_new:Npn \dbf_part_kind:n #1 { \int_compare:nNnTF {#1} = \c@section { now } { other } }
+\cs_new:Npn \dbf_part_height:n #1 % of the stripe of a part
+  { \int_compare:nNnTF {#1} = \c@section { \dbf_part_token:n { heights } } { \dbf_slide:n { lines.stripes.other.h } } }
+\cs_new:Npn \dbf_part_middle:n #1 { \seq_item:Nn \l_dbf_middles_seq {#1} + \l_dbf_middle_dim }
+
+% The stripes stand equally far apart, a little further beside the part that begins, and the list stands in
+% the middle of its place.
+\cs_new_protected:Npn \dbf_part_middles:
+  {
+    \dim_zero:N \l_dbf_middle_dim
+    \seq_clear:N \l_dbf_middles_seq
+    \int_step_inline:nn { \l_dbf_parts_int }
+      {
+        \int_compare:nNnT {##1} > { 1 }
+          { \dim_add:Nn \l_dbf_middle_dim { \dbf_part_token:n { steps } } }
+        \bool_lazy_and:nnT
+          { \int_compare_p:nNn {##1} > { 1 } }
+          { \int_compare_p:n { \c@section <= ##1 <= \c@section + 1 } }
+          { \dim_add:Nn \l_dbf_middle_dim { \dbf_slide:n { lines.more } } }
+        \seq_put_right:Ne \l_dbf_middles_seq { \dim_use:N \l_dbf_middle_dim }
+      }
+    \dim_set:Nn \l_dbf_middle_dim
+      {
+        \dbf_slide:n { lines.places.list }
+        - ( \l_dbf_middle_dim + \dbf_part_height:n { \l_dbf_parts_int } / 2 - \dbf_part_height:n { 1 } / 2 ) / 2
+      }
+  }
+\cs_new_protected:Npn \dbf_part_stripe:n #1
+  {
+    \exp_args:Ne \dbf_background:n
+      {
+        \exp_not:N \dbf_draw_stage_stripe:nnnn
+          {
+            \int_compare:nNnTF {#1} < \c@section { done }
+              { \int_compare:nNnTF {#1} = \c@section { ornament } { quiet } }
+          }
+          { \dbf_slide:n { lines.stripes.\dbf_part_kind:n {#1}.w } }
+          { \dbf_part_height:n {#1} }
+          { \dim_eval:n { \dbf_part_middle:n {#1} } }
+      }
+  }
+
+% All names begin on one edge, also the second line of a long one.
+\box_new:N \l_dbf_number_box
+\tl_new:N \l_dbf_part_size_tl
+\cs_new:Npn \dbf_part_line: { \str_if_eq:VnTF \l_dbf_part_size_tl { title } { title } { talk } }
+\cs_new:Npn \dbf_part_name_left: { \dbf_slide:n { lines.begin } + \dbf_part_token:n { numbers } }
+\cs_new_protected:Npn \dbf_part_now:n #1
+  {
+    \tl_set:Ne \l_dbf_part_size_tl { \dbf_part_token:n { names } }
+    \tag_struct_begin:n { tag = H1 }
+    \dbf_box_set:Nnn \l_dbf_number_box { \dbf_part_token:n { numbers } }
+      {
+        \tagpdfparaOff
+        \skip_zero:N \parskip
+        \dbf_type:nn { \l_dbf_part_size_tl } { \dbf_part_line: }
+        \dbfheadingfont \color { dbf-heading } \dbf_align_lines:
+        \noindent \dbf_mc:n { \thesection \dbf_spoken_space: }
+      }
+    \dbf_box_set:Nnn \l_dbf_words_box { \dbf_slide:n { right } - ( \dbf_part_name_left: ) }
+      {
+        \skip_zero:N \parskip
+        \dbfheadingfont \color { dbf-heading }
+        \dbf_large_type:nnn { { \l_dbf_part_size_tl } { 2 } } { \dbf_part_line: } {#1}
+        \dbf_keep_below:
+        \dbf_balance:nn { \hsize } {#1}
+        \dbf_title_lines:n {#1}
+      }
+    \tag_struct_end:
+    \dim_set:Nn \l_tmpa_dim { \dbf_beside_top:n { \dbf_part_middle:n { \c@section } } }
+    \dbf_place:nnn { \dbf_slide:n { lines.begin } } { \l_tmpa_dim } { \box_use_drop:N \l_dbf_number_box }
+    \dbf_place:nnn { \dbf_part_name_left: } { \l_tmpa_dim } { \box_use_drop:N \l_dbf_words_box }
+  }
+
+% The names of all parts are known from the last run. A long one stands in the list in its short form.
+\msg_new:nnnn { dbftalk } { long-name }
+  { The~name~"#1"~needs~more~than~one~line~in~the~list~of~parts. }
+  { Give~the~part~a~short~name:~\token_to_str:N \section [short]\c_left_brace_str long\c_right_brace_str }
+\seq_new:N \g_dbf_long_names_seq   % the numbers of the parts whose names the class has warned about
+\cs_new_protected:Npn \dbf_part_other:n #1
+  {
+    \tl_set:Ne \l_dbf_name_tl { \property_ref:nn { dbf/part/#1 } { dbf/name } }
+    \dbf_part_name_fits:F
+      {
+        \tl_set:Ne \l_dbf_name_tl { \property_ref:nn { dbf/part/#1 } { dbf/short-name } }
+        \dbf_part_name_fits:F
+          {
+            \seq_if_in:NnF \g_dbf_long_names_seq {#1}
+              {
+                \seq_gput_right:Nn \g_dbf_long_names_seq {#1}
+                \dbf_plain_text:n { \l_dbf_name_tl }
+                \msg_warning:nnV { dbftalk } { long-name } \l_dbf_plain_tl
+              }
+          }
+      }
+    \tag_struct_begin:n { tag = LI }
+    \dbf_words_beside:nnnnnn { \dbf_slide:n { lines.begin } } { \dbf_part_middle:n {#1} }
+      { \dbf_part_token:n { numbers } } { body } { title }
+      { \color { dbf-text-muted } \dbf_align_lines: \dbf_tagged:nn { tag = Lbl } { #1 \dbf_spoken_space: } }
+    \dbf_words_beside:nnnnnn { \dbf_part_name_left: } { \dbf_part_middle:n {#1} }
+      { \dbf_slide:n { right } - ( \dbf_part_name_left: ) } { body } { title }
+      {
+        \color { dbf-text-muted } \dbf_align_lines: \dbf_one_line:
+        \dbf_tagged:nn { tag = LBody } { \l_dbf_name_tl }
+      }
+    \tag_struct_end:
+  }
+\prg_new_protected_conditional:Npnn \dbf_part_name_fits: { F }
+  {
+    \group_begin:
+      \SuspendTagging { \dbf_part_name_fits:F }
+      \hbox_set:Nn \l_tmpa_box { \dbf_type:nn { body } { title } \dbf_one_line: \l_dbf_name_tl }
+      \ResumeTagging { \dbf_part_name_fits:F }
+      \dim_compare:nNnTF { \box_wd:N \l_tmpa_box } > { \dbf_slide:n { right } - ( \dbf_part_name_left: ) }
+        { \group_end: \prg_return_false: }
+        { \group_end: \prg_return_true: }
+  }
+
+% With more than six parts, only the one that begins has room, and below it stands how many there are.
+\cs_new_protected:Npn \dbf_part_alone:n #1
+  {
+    \exp_args:Ne \dbf_background:n
+      {
+        \exp_not:N \dbf_draw_stage_stripe:nnnn { ornament } { \dbf_slide:n { lines.stripes.now.w } }
+          { \dbf_slide:n { lines.stripes.now.h } } { \dbf_slide:n { lines.places.list } }
+      }
+    \dbf_words_beside:nnnnnn { \dbf_slide:n { lines.begin } } { \dbf_slide:n { lines.places.list } }
+      { \dbf_slide:n { right } - \dbf_slide:n { lines.begin } } { large } { talk }
+      {
+        \dbfheadingfont \color { dbf-heading }
+        \dbf_large_type:nnn { { large } { 2 } } { talk } {#1}
+        \dbf_title:nn { H1 } {#1}
+      }
+    \dbf_words:nnnnnn { \dbf_slide:n { lines.begin } } { \dbf_slide:n { lines.places.count } }
+      { \dbf_slide:n { right } - \dbf_slide:n { lines.begin } } { body } { single }
+      {
+        \color { dbf-text-muted }
+        \dbf_tagged:nn { tag = P }
+          { \dbftalkpartname {} ~ \thesection {} ~ \dbftalkofname {} ~ \int_use:N \l_dbf_parts_int }
+      }
+  }
+
 % --- A quotation
 
-% \begin{pullquote}{who said it} „…“ \end{pullquote}: a slide of its own. With its foot, the ring becomes
-% the speech bubble of the logo, because somebody else speaks here.
+% \begin{pullquote}{who said it} „…“ \end{pullquote}: a slide of its own.
 \NewDocumentEnvironment { pullquote } { O { } m +b }
   {
     \group_begin:
@@ -1613,28 +1878,52 @@
       \dbf_slide_keys:n {#1}
       \dbf_new_stage:n
         {
-          \dbf_background:n
-            {
-              \dbf_draw_ring:nn { quotation } { quiet , quiet , quiet , voice , voice , quiet , quiet , quiet , quiet }
-              \color { dbf-stage-voice }
-              \dbf_background_picture:nnnn
-                { \dbf_slide:n { rings.quotation.cx } - \dbf_slide:n { rings.quotation.d } / 2 }
-                { \dbf_slide:n { rings.quotation.cy } - \dbf_slide:n { rings.quotation.d } / 2 }
-                { width = \dbf_slide:n { rings.quotation.d } } { motifs/ring-foot }
-            }
           \dbf_register_content:n {#3}
-          \tag_struct_begin:n { tag = BlockQuote }
-          \dbf_words_above:nnnnnn { \dbf_slide:n { begin.quotation } } { \dbf_slide:n { places.quotationEnd } }
-            { { huge } { 2 } , { large } { 3 } } { 1.04 } { H2 } {#3}
-          \tag_struct_end:
-          \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.source } } { \c_dbf_width_dim }
-            { \l_dbf_base_dim } { 1.21 }
-            { \bfseries \color { dbf-text } \dbf_tagged:nn { tag = P } {#2} }
+          \use:c { dbf_quotation_ \l_dbf_look_tl :nn } {#2} {#3}
           \dbf_slide_foot:
         }
     \group_end:
   }
   { }
+% With its foot, the ring becomes the speech bubble of the logo, because somebody else speaks here.
+\cs_new_protected:Npn \dbf_quotation_ring:nn #1#2 % who said it, words
+  {
+    \dbf_background:n
+      {
+        \dbf_draw_ring:nn { quotation } { \dbf_slide:n { rings.quotation.fills } }
+        \color { dbf-stage-\dbf_slide:n { rings.quotation.foot } }
+        \dbf_background_picture:nnnn
+          { \dbf_slide:n { rings.quotation.cx } - \dbf_slide:n { rings.quotation.d } / 2 }
+          { \dbf_slide:n { rings.quotation.cy } - \dbf_slide:n { rings.quotation.d } / 2 }
+          { width = \dbf_slide:n { rings.quotation.d } } { motifs/ring-foot }
+      }
+    \tag_struct_begin:n { tag = BlockQuote }
+    \dbf_words_above:nnnnnnn { \dbf_slide:n { begin.quotation } }
+      { \dbf_slide:n { right } - \dbf_slide:n { begin.quotation } } { \dbf_slide:n { places.quotationEnd } }
+      { { huge } { 2 } , { large } { 3 } } { quotation } { H2 } {#2}
+    \tag_struct_end:
+    \dbf_words:nnnnnn { \dbf_text_left: } { \dbf_slide:n { places.source } } { \c_dbf_width_dim } { body } { single }
+      { \bfseries \color { dbf-text } \dbf_tagged:nn { tag = P } {#1} }
+  }
+% Line by line, the quotation takes the whole width: its first mark stands at the margin. A stripe leads to
+% the line that says where it comes from.
+\cs_new_protected:Npn \dbf_quotation_lines:nn #1#2
+  {
+    \dbf_background:n
+      {
+        \dbf_draw_stage_stripe:nnnn { ornament } { \dbf_slide:n { lines.stripes.origin.w } }
+          { \dbf_slide:n { lines.stripes.origin.h } } { \dbf_slide:n { lines.places.origin } }
+      }
+    \tag_struct_begin:n { tag = BlockQuote }
+    \dbf_words_above:nnnnnnn { \dbf_text_left: + \dbf_slide:n { hang.quotation } \g_dbf_large_dim }
+      { \c_dbf_width_dim - \fp_to_dim:n { \dbf_slide:n { hang.quotation } * \dbf_slide:n { size.huge } } }
+      { \dbf_slide:n { lines.places.quotationEnd } }
+      { { huge } { 3 } , { large } { 4 } } { quotation } { H2 } {#2}
+    \tag_struct_end:
+    \dbf_words_beside:nnnnnn { \dbf_slide:n { lines.begin } } { \dbf_slide:n { lines.places.origin } }
+      { \dbf_slide:n { right } - \dbf_slide:n { lines.begin } } { body } { single }
+      { \bfseries \color { dbf-text } \dbf_tagged:nn { tag = P } {#1} }
+  }
 
 % --- The closing slide
 
@@ -1654,15 +1943,15 @@
                 { width = \dbf_slide:n { logo.w } } { logo/logo-dark }
             }
           \dbf_register_opening:n {#2}
-          \dbf_words:nnnnnn { \dbf_slide:n { begin.words } } { 88bp }
-            { \dbf_slide:n { right } - \dbf_slide:n { begin.words } } { \dbf_slide:n { size.large } } { 1.08 }
+          \dbf_words:nnnnnn { \dbf_slide:n { begin.words } } { \dbf_slide:n { closing.statement } }
+            { \dbf_slide:n { right } - \dbf_slide:n { begin.words } } { large } { statement }
             {
               \dbfheadingfont \color { dbf-heading }
-              \dbf_large_type:nnn { { large } { 3 } } { 1.08 } {#2}
+              \dbf_large_type:nnn { { large } { 3 } } { statement } {#2}
               \dbf_title:nn { H1 } {#2}
             }
-          \dbf_words:nnnnnn { \dbf_slide:n { begin.words } } { 296bp }
-            { \dbf_slide:n { right } - \dbf_slide:n { begin.words } } { \l_dbf_base_dim } { 1.3 }
+          \dbf_words:nnnnnn { \dbf_slide:n { begin.words } } { \dbf_slide:n { closing.association } }
+            { \dbf_slide:n { right } - \dbf_slide:n { begin.words } } { body } { source }
             {
               \color { dbf-text }
               { \bfseries \dbf_tagged:nn { tag = P } { \c_dbf_association_tl } }
@@ -1671,8 +1960,8 @@
               \tl_if_empty:NF \g_dbf_doc_email_tl
                 { \dbf_tagged:nn { tag = P } { \dbf_short_link:nN { mailto: } \g_dbf_doc_email_tl } }
             }
-          \dbf_words:nnnnnn { \dbf_slide:n { begin.words } } { 428bp }
-            { \dbf_slide:n { right } - \dbf_slide:n { begin.words } } { \dbf_slide:n { size.label } } { 1.3 }
+          \dbf_words:nnnnnn { \dbf_slide:n { begin.words } } { \dbf_slide:n { closing.slides } }
+            { \dbf_slide:n { right } - \dbf_slide:n { begin.words } } { label } { source }
             { \color { dbf-text } \dbf_slides_address: }
         }
     \group_end:

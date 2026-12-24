@@ -31,12 +31,12 @@
   \item[Publisher] Digitale Barrierefreiheit e.V., Hintere Cramergasse~3, 90478~Nürnberg, Germany,
     \href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}
   \item[Register] \foreign{de}{Amtsgericht Nürnberg}, \identifier{VR~203143}
-  \item[Last updated] December 2026, classes dbfdoc~0.1 and dbftalk~0.1
+  \item[Last updated] December 2026, classes dbfdoc~0.2 and dbftalk~0.2
   \item[Languages] This manual is also available in German: \code{manual/handbuch.pdf}
   \item[Typefaces] Facit from Adobe Fonts, Inter, JetBrains Mono and New Computer Modern
   \item[Licence] Texts and pictures are under the licence Creative Commons Attribution~4.0
     International (CC~BY~4.0), the code samples under the MIT licence. The logo, the name and the
-    motifs of the association are excluded.
+    motifs of the association are excluded (\autoref{sec:rights}).
   \item[Accessibility] This PDF follows PDF/UA-1, the standard for accessible PDF files. If you come
     across a barrier all the same, please write to us.
 \end{imprint}
@@ -1689,8 +1689,8 @@ for this, give a short version in square brackets:
 \section[What helps]{What helps against barriers}
 \end{verbatim}
 
-Use two to four parts. With more than four, only the number in the ring shows where you are. A short
-talk needs no parts.
+Use two to four parts. With more than four, only the number in the ring shows where you are. So
+there is a variant for five or six parts (\autoref{sec:lines}). A short talk needs no parts.
 
 \subsection{Closing slide}
 
@@ -1850,6 +1850,44 @@ its year. For a quotation, the first pair of braces says who it comes from. On s
 quotation marks yourself. With \code{\textbackslash\textbackslash}, you decide where the line
 breaks.
 
+\section{The variant “line by line”}
+\label{sec:lines}
+
+The title slide, a new part and a quotation normally show a ring. In the variant “line by line”
+(\foreign{de}{„Zeile für Zeile“}), dots and stripes from our logo take its place. You choose the
+variant at the start of the file:
+
+\begin{verbatim}
+\documentclass[look=lines]{dbftalk}
+\end{verbatim}
+
+You write everything else as usual. \autoref{fig:lines} shows the three slides that change.
+
+\image[
+  wide,
+  alt     = {Three slides: title with dots and stripes, list of six parts, quotation},
+  caption = {Title slide, new part and quotation in the variant “line by line”},
+  short   = {Slides in the variant “line by line”},
+  label   = fig:lines
+]{pictures/lines}
+
+Use the variant if one of these points applies:
+
+\begin{itemize}
+  \item Your talk has five or six parts.
+  \item At every new part, everyone is to see what is over and what is still to come.
+  \item Our logo has to be on the title slide, for example because an organiser asks for it.
+  \item You show a long quotation.
+\end{itemize}
+
+Stay with the ring if your talk is short and has no parts. The same goes if your audience is to read
+little at a new part, or if the title of the talk contains a word of more than about 17~letters. If
+there are reasons for both, use the ring.
+
+In the list, every name should fit on one line. If it is too long, its short version from the square
+brackets appears there. With more than six parts, the slide shows only the part that begins and, for
+example, “Part~7 of~9” below it. In this case, it is better to combine some parts.
+
 \section{How much fits on a slide}
 
 The type on a slide is large enough for the last row. So the template does not make it smaller when
@@ -1863,8 +1901,15 @@ an i.
   label   = tab:room
 ]{lX}
   Slide & Room \\
+  \groupheading{Slides with the ring} \\
   Title slide & 2~lines of 15 characters, in smaller type 3~lines of 23 \\
   New part & 2~lines of 17 characters \\
+  Quotation & 2~lines of 13 characters, in smaller type 3~lines of 20 \\
+  \groupheading{The same slides in the variant “line by line”} \\
+  Title slide & 2~lines of 12 characters, in smaller type 3~lines of 17 \\
+  New part & Names of 42 characters \\
+  Quotation & 3~lines of 17 characters, in smaller type 4~lines of 28 \\
+  \groupheading{All other slides} \\
   Title of a slide & 2~lines, about 75 characters in all \\
   Text or list & 5~lines of 55 characters \\
   Terms & 4~terms of 12 characters and explanations of 38 \\
@@ -1872,7 +1917,6 @@ an i.
   With sign language & Title: 2~lines of 25 characters, also 4~terms and explanations of 20 \\
   Chart & 6~bars, names of 24 characters \\
   Key figure & Number: 5~characters and one word, sentence: 2~lines of 37 characters \\
-  Quotation & 2~lines of 13 characters, in smaller type 3~lines of 20 \\
   Comparison & On each side 3~lines of 13 characters, in smaller type of 18 \\
   Closing slide & 3~lines of 17 characters \\
   Source & One line of 80 characters, beside a picture of 35 \\
@@ -2194,6 +2238,7 @@ closely at this colour in the proof. For black and grey, the line says \screente
 instead.
 
 \section{Rights in typefaces, logo and pictures}
+\label{sec:rights}
 
 You may pass on a PDF that contains the typeface Facit. You never pass on the files of the typeface
 (\autoref{sec:facit}). Inter, Literata and JetBrains Mono have free licences.
@@ -2202,6 +2247,13 @@ You may use the code of the template under the MIT licence, the sample document 
 CC~BY~4.0. The name, the logo and the motifs are excluded from this: you may use them only for
 documents of the association. If you write something for others with the template, you need title
 pages of your own without the logo.
+
+Only the association speaks for the association. None of these licences allows you to write letters,
+sign contracts or ask for money, data or signatures in our name. Do not say either that we have
+checked or recommend your work. Ask us first:
+\href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}. What you
+may do without permission is in the design system under
+\href{https://design.digitale-barrierefreiheit.org/lizenzen}{\foreign{de}{Lizenzen} (in German)}.
 
 For every picture, you have to know who made it and what you may do with it. Name this person in
 \code{source} or \code{credit}. If people can be recognised, ask them first whether you may publish
@@ -2351,7 +2403,7 @@ in a document. \autoref{tab:talk-messages} lists the messages that appear only f
   \screentext{There is a slide inside the slide ….} & \command{section}, \command{keyfigure},
     \command{closing} and \code{pullquote} are slides of their own. Write them after
     \code{\textbackslash end\{frame\}}. \\
-  \screentext{The talk has only one part.} & This is only a warning. Use two to four parts, or
+  \screentext{The talk has only one part.} & This is only a warning. Use at least two parts, or
     delete \command{section}. \\
   \screentext{Every part of a talk has a number, so \textbackslash section* does not exist.} &
     Delete the star. \\
@@ -2365,11 +2417,13 @@ in a document. \autoref{tab:talk-messages} lists the messages that appear only f
     (\autoref{tab:room}). \\
   \screentext{The words "…" above the title need more than one line.} & Give the part a short
     version: \code{\textbackslash section[short]\{long\}} \\
+  \screentext{The name "…" needs more than one line in the list of parts.} & Here, too, give the
+    part a short version. \\
   \groupheading{Text} \\
   \screentext{The slide "…" is too full, by … points.} & Shorten the text, or turn it into two
     slides. \\
-  \screentext{The words "…" need more than … lines.} & Shorten them. The type must not get any
-    smaller here. \\
+  \screentext{The words "…" need more than … lines.} & Shorten them, or write a hyphen into a very
+    long word. The type must not get any smaller here. \\
   \screentext{The number "…" is wider than the slide, so it has become smaller.} & Round the number.
     Write “6.2 million”, for example. \\
   \screentext{Code needs a frame with a star.} & Use the environment \code{frame*} for slides with
@@ -2620,7 +2674,7 @@ A small change can have an effect in a completely different place. So check ever
   \item Make the sample document, the sample talk, both files in the folder \code{starter} and both
     manuals. LaTeX reports no errors and no warnings.
   \item Look at every page, also in the editions \code{clear}, \code{large} and \code{easy}, and at
-    every slide with \code{dark}, too.
+    every slide with \code{dark} and with \code{look=lines}, too.
   \item Check every PDF with veraPDF (\autoref{sec:verapdf}).
   \item If you have changed something in the file for the print shop, have a PDF with
     \code{print=cmyk} checked by a print shop. veraPDF does not support PDF/X-4.
@@ -3023,10 +3077,15 @@ For the bars in charts, there are \code{dbf-chart-1} to \code{dbf-chart-7}. With
 \section{Talks}
 \label{sec:ref-talks}
 
-The class \code{dbftalk} has only one option: \code{dark} makes all slides dark. The commands from
-\autoref{tab:ref-text} also work on slides, except \command{footnote}. Of the lists, you can use
-\code{itemize}, \code{enumerate} and \code{description}. \autoref{tab:ref-talk} shows what is new or
-different in talks, \autoref{tab:ref-talk-keys} the keys for it.
+The class \code{dbftalk} has two options. \code{dark} makes all slides dark, and \code{look=lines}
+chooses the variant “line by line” (\autoref{sec:lines}). The default is \code{look=ring}. You may
+combine both options.
+
+The commands from \autoref{tab:ref-text} also work on slides, except \command{footnote}. Of the
+lists, you can use \code{itemize}, \code{enumerate} and \code{description}.
+
+\autoref{tab:ref-talk} shows what is new or different in talks, \autoref{tab:ref-talk-keys} the keys
+for it.
 
 \begin{datatable}[
   long,

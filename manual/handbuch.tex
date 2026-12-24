@@ -31,13 +31,13 @@
   \item[Herausgeber] Digitale Barrierefreiheit e.V., Hintere Cramergasse~3, 90478~Nürnberg,
     \href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}
   \item[Register] Amtsgericht Nürnberg, \identifier{VR~203143}
-  \item[Stand] Dezember 2026, Klassen dbfdoc~0.1 und dbftalk~0.1
+  \item[Stand] Dezember 2026, Klassen dbfdoc~0.2 und dbftalk~0.2
   \item[Sprachen] Dieses Handbuch gibt es auch auf Englisch: \code{manual/manual.pdf}
   \item[Schriften] Facit aus Adobe Fonts, Inter, \en{JetBrains Mono} und
     \en{New Computer Modern}
   \item[Lizenz] Texte und Bilder stehen unter der Lizenz \en{Creative Commons}
     Namensnennung~4.0 International (\en{CC~BY}~4.0), die Codebeispiele unter der MIT-Lizenz.
-    Ausgenommen sind Logo, Name und Motive des Vereins.
+    Ausgenommen sind Logo, Name und Motive des Vereins (\autoref{sec:rights}).
   \item[Barrierefreiheit] Dieses PDF folgt PDF/UA-1, der Norm für barrierefreie
     PDF-Dateien. Stößt du trotzdem auf eine Barriere, schreib uns bitte.
 \end{imprint}
@@ -1717,8 +1717,9 @@ gibst du in eckigen Klammern eine kurze Fassung an:
 \section[Was hilft]{Was gegen Barrieren hilft}
 \end{verbatim}
 
-Nimm zwei bis vier Teile. Bei mehr als vier zeigt nur noch die Zahl im Ring, wo du bist. Ein kurzer
-Vortrag braucht keine Teile.
+Nimm zwei bis vier Teile. Bei mehr als vier zeigt nur noch die Zahl im Ring, wo du bist. Für fünf
+oder sechs Teile gibt es deshalb eine Variante (\autoref{sec:lines}). Ein kurzer Vortrag braucht
+keine Teile.
 
 \subsection{Schlussfolie}
 
@@ -1876,6 +1877,44 @@ Bei der Kennzahl kommt zuerst die Zahl, dann der Satz dazu und zuletzt die Quell
 Zitat steht in der ersten Klammer, von wem es stammt. Die Anführungszeichen tippst du auf Folien
 selbst. Mit \code{\textbackslash\textbackslash} legst du fest, wo die Zeile umbricht.
 
+\section{Die Variante „Zeile für Zeile“}
+\label{sec:lines}
+
+Auf der Titelfolie, bei einem neuen Teil und beim Zitat steht normalerweise ein Ring. In der
+Variante „Zeile für Zeile“ stehen dort stattdessen Punkte und Streifen aus unserem Logo. Du wählst
+die Variante am Anfang der Datei:
+
+\begin{verbatim}
+\documentclass[look=lines]{dbftalk}
+\end{verbatim}
+
+Alles andere schreibst du wie gewohnt. \autoref{fig:lines} zeigt die drei Folien, die sich ändern.
+
+\image[
+  wide,
+  alt     = {Drei Folien: Titel mit Punkten und Streifen, Liste mit sechs Teilen, Zitat},
+  caption = {Titelfolie, neuer Teil und Zitat in der Variante „Zeile für Zeile“},
+  short   = {Folien in der Variante „Zeile für Zeile“},
+  label   = fig:lines
+]{pictures/lines}
+
+Nimm die Variante, wenn einer dieser Punkte zutrifft:
+
+\begin{itemize}
+  \item Dein Vortrag hat fünf oder sechs Teile.
+  \item Alle sollen bei jedem neuen Teil sehen, was vorbei ist und was noch kommt.
+  \item Auf der Titelfolie muss unser Logo stehen, zum Beispiel weil ein Veranstalter es verlangt.
+  \item Du zeigst ein langes Zitat.
+\end{itemize}
+
+Bleib beim Ring, wenn dein Vortrag kurz ist und keine Teile hat. Das gilt auch, wenn dein Publikum
+bei einem neuen Teil wenig lesen soll oder wenn der Titel des Vortrags ein Wort mit mehr als etwa
+17~Buchstaben enthält. Spricht etwas für beides, nimm den Ring.
+
+In der Liste passt jeder Name am besten in eine Zeile. Ist er dafür zu lang, erscheint dort die
+kurze Fassung aus den eckigen Klammern. Bei mehr als sechs Teilen steht auf der Folie nur der Teil,
+der beginnt, und darunter zum Beispiel „Teil~7 von~9“. Fass dann lieber einige Teile zusammen.
+
 \section{Wie viel auf eine Folie passt}
 
 Die Schrift auf einer Folie ist groß genug für die letzte Reihe. Deshalb verkleinert die Vorlage sie
@@ -1888,8 +1927,15 @@ Nur Titelfolie, Zitat und Vergleich haben für längere Texte eine zweite, klein
   label   = tab:room
 ]{lX}
   Folie & Platz \\
+  \groupheading{Folien mit dem Ring} \\
   Titelfolie & 2~Zeilen mit 15 Zeichen, in kleinerer Schrift 3~Zeilen mit 23 \\
   Neuer Teil & 2~Zeilen mit 17 Zeichen \\
+  Zitat & 2~Zeilen mit 13 Zeichen, in kleinerer Schrift 3~Zeilen mit 20 \\
+  \groupheading{Dieselben Folien in der Variante „Zeile für Zeile“} \\
+  Titelfolie & 2~Zeilen mit 12 Zeichen, in kleinerer Schrift 3~Zeilen mit 17 \\
+  Neuer Teil & Namen mit 42 Zeichen \\
+  Zitat & 3~Zeilen mit 17 Zeichen, in kleinerer Schrift 4~Zeilen mit 28 \\
+  \groupheading{Alle anderen Folien} \\
   Titel einer Folie & 2~Zeilen, zusammen etwa 75 Zeichen \\
   Text oder Liste & 5~Zeilen mit 55 Zeichen \\
   Begriffe & 4~Begriffe mit 12 und Erklärungen mit 38 Zeichen \\
@@ -1898,7 +1944,6 @@ Nur Titelfolie, Zitat und Vergleich haben für längere Texte eine zweite, klein
     20 \\
   Diagramm & 6~Balken, Namen mit 24 Zeichen \\
   Kennzahl & Zahl: 5~Zeichen und ein Wort, Satz: 2~Zeilen mit 37 Zeichen \\
-  Zitat & 2~Zeilen mit 13 Zeichen, in kleinerer Schrift 3~Zeilen mit 20 \\
   Vergleich & Auf jeder Seite 3~Zeilen mit 13 Zeichen, in kleinerer Schrift mit 18 \\
   Schlussfolie & 3~Zeilen mit 17 Zeichen \\
   Quelle & Eine Zeile mit 80 Zeichen, neben einem Bild mit 35 \\
@@ -2229,6 +2274,7 @@ dir diese Farbe im Probedruck genau an. Bei Schwarz und Grau steht dort \screent
 also „nur Schwarz“.
 
 \section{Rechte an Schriften, Logo und Bildern}
+\label{sec:rights}
 
 Ein PDF, in dem die Schrift Facit steckt, darfst du weitergeben. Die Dateien der Schrift selbst
 gibst du nie weiter (\autoref{sec:facit}). Inter, Literata und \en{JetBrains Mono} haben freie
@@ -2238,6 +2284,13 @@ Den Code der Vorlage darfst du unter der MIT-Lizenz verwenden, Musterdokument un
 \en{CC~BY}~4.0. Davon ausgenommen sind Name, Logo und Motive: Du darfst sie nur für Dokumente des
 Vereins verwenden. Schreibst du mit der Vorlage etwas für andere, brauchst du eigene Titelseiten
 ohne Logo.
+
+Im Namen des Vereins spricht nur der Verein. Keine dieser Lizenzen erlaubt dir, unter unserem Namen
+Briefe zu schreiben, Verträge zu schließen oder um Geld, Daten oder Unterschriften zu bitten. Sag
+auch nicht, dass wir deine Arbeit geprüft haben oder empfehlen. Frag uns vorher:
+\href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}. Was du
+ohne Erlaubnis darfst, steht im Design-System unter
+\href{https://design.digitale-barrierefreiheit.org/lizenzen}{Lizenzen}.
 
 Bei jedem Bild musst du wissen, von wem es ist und was du damit tun darfst. Nenne die Person in
 \code{source} oder \code{credit}. Sind Menschen zu erkennen, frag sie vorher, ob du das Bild
@@ -2385,7 +2438,7 @@ einem Dokument. \autoref{tab:talk-messages} nennt, was es nur bei Vorträgen gib
   \screentext{There is a slide inside the slide ….} & \command{section}, \command{keyfigure},
     \command{closing} und \code{pullquote} sind eigene Folien. Schreib sie hinter
     \code{\textbackslash end\{frame\}}. \\
-  \screentext{The talk has only one part.} & Das ist nur eine Warnung. Nimm zwei bis vier Teile,
+  \screentext{The talk has only one part.} & Das ist nur eine Warnung. Nimm mindestens zwei Teile,
     oder lösch \command{section}. \\
   \screentext{Every part of a talk has a number, so \textbackslash section* does not exist.} & Lösch
     den Stern. \\
@@ -2400,11 +2453,13 @@ einem Dokument. \autoref{tab:talk-messages} nennt, was es nur bei Vorträgen gib
     (\autoref{tab:room}). \\
   \screentext{The words "…" above the title need more than one line.} & Gib dem Teil eine kurze
     Fassung: \code{\textbackslash section[kurz]\{lang\}} \\
+  \screentext{The name "…" needs more than one line in the list of parts.} & Auch dafür gibst du dem
+    Teil eine kurze Fassung. \\
   \groupheading{Text} \\
   \screentext{The slide "…" is too full, by … points.} & Kürze den Text, oder mach zwei Folien
     daraus. \\
-  \screentext{The words "…" need more than … lines.} & Kürze sie. Kleiner darf die Schrift hier
-    nicht werden. \\
+  \screentext{The words "…" need more than … lines.} & Kürze sie, oder schreib in ein sehr langes
+    Wort einen Bindestrich. Kleiner darf die Schrift hier nicht werden. \\
   \screentext{The number "…" is wider than the slide, so it has become smaller.} & Runde die Zahl.
     Schreib zum Beispiel „6,2 Millionen“. \\
   \screentext{Code needs a frame with a star.} & Nimm für Folien mit \code{verbatim} die Umgebung
@@ -2663,7 +2718,7 @@ Eine kleine Änderung kann an einer ganz anderen Stelle wirken. Prüfe deshalb j
   \item Erzeuge Musterdokument, Mustervortrag, beide Dateien im Ordner \code{starter} und beide
     Handbücher. LaTeX meldet keine Fehler und keine Warnungen.
   \item Sieh dir jede Seite an, auch in den Ausgaben \code{clear}, \code{large} und \code{easy}, und
-    jede Folie auch mit \code{dark}.
+    jede Folie auch mit \code{dark} und mit \code{look=lines}.
   \item Prüfe jedes PDF mit veraPDF (\autoref{sec:verapdf}).
   \item Hast du etwas an der Datei für die Druckerei geändert, lass ein PDF mit \code{print=cmyk}
     von einer Druckerei prüfen. veraPDF kennt PDF/X-4 nicht.
@@ -3070,10 +3125,15 @@ Für die Balken in Diagrammen gibt es \code{dbf-chart-1} bis \code{dbf-chart-7}.
 \section{Vorträge}
 \label{sec:ref-talks}
 
-Die Klasse \code{dbftalk} hat eine einzige Option: \code{dark} macht alle Folien dunkel. Auf Folien
-gelten auch die Befehle aus \autoref{tab:ref-text}, außer \command{footnote}. Von den Listen kannst
-du \code{itemize}, \code{enumerate} und \code{description} verwenden. \autoref{tab:ref-talk} zeigt,
-was in Vorträgen dazukommt oder anders ist, \autoref{tab:ref-talk-keys} die Schlüssel dafür.
+Die Klasse \code{dbftalk} hat zwei Optionen. \code{dark} macht alle Folien dunkel, und
+\code{look=lines} wählt die Variante „Zeile für Zeile“ (\autoref{sec:lines}). Die Vorgabe ist
+\code{look=ring}. Beide Optionen darfst du verbinden.
+
+Auf Folien gelten auch die Befehle aus \autoref{tab:ref-text}, außer \command{footnote}. Von den
+Listen kannst du \code{itemize}, \code{enumerate} und \code{description} verwenden.
+
+\autoref{tab:ref-talk} zeigt, was in Vorträgen dazukommt oder anders ist,
+\autoref{tab:ref-talk-keys} die Schlüssel dafür.
 
 \begin{datatable}[
   long,

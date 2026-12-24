@@ -1,0 +1,16 @@
+% lines.tex – the three slides that look different "line by line", each with its command
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% The slides are pages of lines-talk.pdf.
+\documentclass{article}
+\usepackage{pages}
+
+\begin{document}
+\begin{drawing}{162.8}{41.8}
+  \fill[dbf-surface-calm] (-5,-5) rectangle (170,50);
+
+  \slide[lines-talk]{5.6}{5.6}{1}{\command{maketitle}}
+  \slide[lines-talk]{58.1}{5.6}{4}{\command{section}}
+  \slide[lines-talk]{110.6}{5.6}{5}{pullquote}
+\end{drawing}
+\end{document}

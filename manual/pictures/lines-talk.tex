@@ -1,0 +1,39 @@
+% lines-talk.tex – a talk "line by line" with shapes instead of letters, for the drawing lines.tex
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% The words are those of the design system. Programs that read a PDF aloud would say the words of
+% all slides. As shapes, they are silent.
+\AddToHook{shipout}
+  {\directlua{dofile(kpse.find_file("outlines.lua", "tex"))(\the\ShipoutBox)}}
+
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass[look=lines]{dbftalk}
+
+\documentinfo{
+  title    = {Inklusion beginnt online},
+  subtitle = {Wofür wir stehen},
+  author   = {Vorname Nachname},
+  occasion = {Anlass},
+  date     = {Datum},
+  slides   = {https://example.org/vortrag},
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Worum es geht}
+\section{Für wen das Gesetz gilt}
+\section{Was es verlangt}
+
+\begin{pullquote}{Bayerische Verfassung, Artikel 118a}
+  „Menschen mit Behinderungen \\ dürfen nicht \\ benachteiligt werden.“
+\end{pullquote}
+
+\section{Welche Ausnahmen es gibt}
+\section{Ab wann es gilt}
+\section{Wer prüft, ob sich alle daran halten}
+
+\end{document}
