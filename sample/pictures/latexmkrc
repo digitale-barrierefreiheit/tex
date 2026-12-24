@@ -1,0 +1,4 @@
+# Builds the drawings of the sample: run latexmk in this folder.
+ensure_path('TEXINPUTS', '../../dbf//', '.');
+$pdf_mode = 4;   # LuaLaTeX
+@default_files = ('*.tex');

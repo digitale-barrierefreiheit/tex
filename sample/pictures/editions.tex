@@ -1,0 +1,80 @@
+% editions.tex – one text in three forms: on paper, in large print and read aloud on a phone
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% All three things have the same scale, 11 : 20. The text is the self-portrayal of the association.
+% Nobody has to read it three times, so its letters are shapes: programs that read the page aloud
+% leave them out.
+\documentclass{article}
+\usepackage[outlines]{drawing}
+
+% A block of text: x, y, width, size, leading, colour, text
+\newcommand\textblock[7]{%
+  \node[#6, anchor=north west, text width=#3mm, align=flush left] at (#1,#2)
+    {\fontsize{#4bp}{#5bp}\selectfont #7\par};
+}
+\newcommand\firsttext{Digitale Barrierefreiheit e.V. ist ein gemeinnütziger Verein mit Sitz in
+  Nürnberg. Wir wurden im Januar 2025 gegründet.}
+% The argument stands between "in" and the next word: a space or the end of the line
+\newcommand\secondtext[1]{Wir setzen uns dafür ein, dass digitale Angebote im deutschsprachigen Raum
+  barrierefrei werden: in#1Behörden, Unternehmen, Bildung, Kultur und Kommunikation.}
+
+\begin{document}
+\begin{drawing}{240}{170}
+  \fill[dbf-blue-800] (-5,-5) rectangle (245,175);
+
+  % The page in the normal size
+  \begin{scope}[shift={(20,21)}, rotate=-9]
+    \fill[dbf-blue-950] (2,3) rectangle +(115,163);
+    \fill[white] (0,0) rectangle +(115,163);
+    \fill[dbf-ornament] (29,19.2) rectangle +(8,1.1);
+    \node[dbf-text, anchor=base west] at (39.5,20.7) {\bfseries\letters{5.2}ÜBER UNS};
+    \node[dbf-heading, anchor=base west] at (29,33) {\bfseries\letters{22}Wer wir sind};
+    \textblock{29}{38}{67}{6.4}{9.2}{dbf-text}{\firsttext}
+    \textblock{29}{46.1}{67}{6.4}{9.2}{dbf-text}{\secondtext{ }}
+    \node[dbf-heading, anchor=base west] at (29,68) {\bfseries\letters{12}Dafür tun wir vier Dinge};
+    \foreach \y/\name/\words in {
+        72.5/Aufklären/{Wir machen digitale Barrieren sichtbar – mit Veranstaltungen,
+          Publikationen und öffentlichen Aktionen.},
+        87.5/Vernetzen/{Wir bringen Menschen und Organisationen zusammen, die sich für digitale
+          Inklusion einsetzen.},
+        102.5/Beraten/{Wir unterstützen Verwaltungen, Bildungseinrichtungen und Initiativen,
+          unabhängig und gemeinnützig.},
+        117.5/Verändern/{Wir machen Barrierefreiheit dort zum Thema, wo sie bisher übersehen
+          wurde.}} {
+      \draw[dbf-border, line width=.2mm, line cap=butt] (29,\y) -- +(67,0);
+      \textblock{29}{\y+2.4}{19}{6.4}{9.2}{dbf-text}{\bfseries\name}
+      \textblock{49}{\y+2.4}{47}{6.4}{9.2}{dbf-text}{\words}
+    }
+  \end{scope}
+
+  % The page in large print
+  \begin{scope}[shift={(112,-32)}, rotate=5]
+    \fill[dbf-blue-950] (2,3) rectangle +(115,163);
+    \fill[white] (0,0) rectangle +(115,163);
+    \node[dbf-heading, anchor=base west] at (13.5,58) {\bfseries\letters{25}Wer wir sind};
+    \textblock{13.5}{66}{90}{12.6}{18.9}{dbf-text}{\firsttext}
+    % The line ends before the phone, so that its upper edge does not cut a word lengthwise.
+    \textblock{13.5}{96}{90}{12.6}{18.9}{dbf-text}{\secondtext{\\}}
+  \end{scope}
+
+  % The phone reads aloud: the sentence that is being spoken is marked.
+  \begin{scope}[shift={(186,70)}, rotate=-7]
+    \screenfont
+    \fill[dbf-blue-950, rounded corners=6mm] (1.5,2.5) rectangle +(43,90);
+    \fill[dbf-brand-anthracite, rounded corners=6mm] (0,0) rectangle +(43,90);
+    \fill[white, rounded corners=4.2mm] (1.9,1.9) rectangle +(39.2,86.2);
+    \fill[dbf-brand-anthracite, rounded corners=.8mm] (15.5,4.4) rectangle +(12,1.6);
+    \node[dbf-heading, anchor=base west] at (5.6,16.5) {\bfseries\letters{11.5}Wer wir sind};
+    \fill[dbf-accent, rounded corners=.8mm] (4.4,20.1) rectangle (39.6,36.1);
+    \textblock{5.6}{21.3}{33}{7.2}{10.4}{dbf-text}{Digitale Barrierefreiheit e.V. ist ein
+      gemeinnütziger Verein mit Sitz in Nürnberg.}
+    \textblock{5.6}{40}{33}{7.2}{10.4}{dbf-text}{Wir wurden im Januar 2025 gegründet.}
+    \textblock{5.6}{50}{33}{7.2}{10.4}{dbf-text}{Wir setzen uns dafür ein, dass digitale Angebote im
+      deutschsprachigen Raum}
+    % The button for a pause
+    \draw[dbf-border, line width=.2mm, line cap=butt] (1.9,67.5) -- +(39.2,0);
+    \fill[dbf-action] (21.5,77.4) circle[radius=5.4];
+    \fill[white] (19.2,74.7) rectangle +(1.6,5.4) (22.2,74.7) rectangle +(1.6,5.4);
+  \end{scope}
+\end{drawing}
+\end{document}

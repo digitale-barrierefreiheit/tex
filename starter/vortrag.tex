@@ -1,0 +1,72 @@
+% vortrag.tex – der Anfang für einen neuen Vortrag
+%
+% Leg eine Kopie dieses Ordners neben den Ordner „dbf“, und ersetze alle Platzhalter. Das PDF
+% entsteht mit dem Befehl „latexmk vortrag“. Den Code aller Folien zeigt sample/mustervortrag.tex.
+
+% Dieser Befehl schaltet die Barrierefreiheit ein. Er bleibt ganz oben stehen.
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+
+% Für dunkle Folien: \documentclass[dark]{dbftalk}
+\documentclass{dbftalk}
+
+% Bei „slides“ steht die Adresse, unter der deine Folien liegen. Gibt es keine, lass die Klammern
+% leer.
+\documentinfo{
+  title       = {Titel des Vortrags},
+  subtitle    = {Unterzeile},
+  author      = {Vorname Nachname},
+  occasion    = {Anlass},
+  date        = {Tag. Monat Jahr},
+  slides      = {https://example.org/vortrag},
+  description = {Worum es geht, in einem Satz für die Eigenschaften der PDF-Datei},
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Name des ersten Teils}
+
+\begin{frame}{Dieser Titel ist ein ganzer Satz und sagt, was die Folie zeigt}
+  \begin{itemize}
+    \item Stichwörter statt ganzer Sätze
+    \item Höchstens fünf Zeilen
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Begriffe und Erklärungen stehen in zwei Spalten}
+  \begin{description}
+    \item[Begriff] seine Erklärung
+    \item[Noch einer] seine Erklärung
+  \end{description}
+\end{frame}
+
+% Für ein Bild legst du die Datei in einen neuen Ordner „pictures“ und löschst die Prozentzeichen:
+% \begin{frame}{Dieser Titel sagt, was man auf dem Bild erkennt}
+%   \image[
+%     alt    = {Was das Bild an dieser Stelle mitteilt, in höchstens 120 Zeichen},
+%     source = {Foto: Vorname Nachname}
+%   ]{pictures/dateiname}
+% \end{frame}
+
+\section{Name des zweiten Teils}
+
+% Hinter dem Stern steht der Balken, um den es im Titel geht. Die Folie mit allen Werten kommt von
+% selbst dazu, hinter der letzten.
+\begin{frame}{Dieser Titel nennt das Ergebnis des Diagramms}
+  \begin{barchart}[
+    alt      = {Was das Diagramm zeigt, in höchstens 100 Zeichen.},
+    measured = {Was gemessen wurde},
+    source   = {Quelle: Name und Jahr}
+  ]{Name}{Wert}
+    \chartbar*{Erster Balken}{80\,\%}
+    \chartbar{Zweiter Balken}{45\,\%}
+    \chartbar{Dritter Balken}{20\,\%}
+  \end{barchart}
+\end{frame}
+
+\closing{Dieser Satz soll allen in Erinnerung bleiben}
+
+\end{document}

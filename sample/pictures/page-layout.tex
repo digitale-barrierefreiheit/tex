@@ -1,0 +1,57 @@
+% page-layout.tex – the page of the normal edition with its measures, 3 : 10
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass{article}
+\usepackage{drawing}
+
+\newcommand\bars[2]{% left end, list of y/width: lines of text
+  \foreach \y/\width in {#2} {\fill[dbf-blue-muted-200] (#1,\y) rectangle +(\width,.8);}
+}
+% A heading and its number in the margin: right end of the number, y, height, their widths
+\newcommand\heading[5]{%
+  \fill[dbf-heading] (#1,#2) rectangle +(-#4,#3) (#1+1.3,#2) rectangle +(#5,#3);
+}
+% A measure below a page: left end, right end, words
+\newcommand\measure[4]{%
+  \draw[dbf-text, line width=.25mm, line cap=butt] (#1,#3-1.2) -- +(0,2.4) (#2,#3-1.2) -- +(0,2.4) (#1,#3) -- (#2,#3);
+  \node[dbf-text, anchor=base] at ({(#1+#2)/2},#3+5) {\letters{9.5}#4\,mm};
+}
+\newcommand\sheet[1]{%
+  \fill[dbf-blue-200] (#1+1,7.5) rectangle +(63,89.1);
+  \fill[white] (#1,6) rectangle +(63,89.1);
+}
+
+\begin{document}
+\begin{drawing}{162.8}{108}
+  \fill[dbf-surface-calm] (-5,-5) rectangle (170,113);
+
+  % Left: text only. The text starts 53 mm from the edge, that is 15.9 mm here.
+  \sheet{10}
+  \fill[dbf-blue-75] (25.9,15.9) rectangle +(38.94,64.8);
+  \heading{24.6}{19}{2}{1.6}{21}
+  \bars{25.9}{25/37.5, 26.76/38.5, 28.52/36, 30.28/21,
+    32.92/38, 34.68/36.5, 36.44/38.6, 38.2/37, 39.96/12}
+  \heading{24.6}{46.7}{1.5}{2.8}{17}
+  \bars{25.9}{50.6/38, 52.36/35.8, 54.12/38.4, 55.88/37, 57.64/28,
+    60.28/36.4, 62.04/38.7, 63.8/37.2, 65.56/38, 67.32/16,
+    69.96/37.8, 71.72/36, 73.48/38.2, 75.24/37.4, 77/31}
+  \fill[dbf-text] (24.6,84.3) rectangle +(-1.1,1.1);
+  \fill[dbf-blue-muted-200] (25.9,84.5) rectangle +(15,.7);
+  \measure{10}{25.9}{99.6}{53}
+  \measure{25.9}{64.84}{99.6}{130}
+  \measure{64.84}{73}{99.6}{27}
+
+  % Right: a wide picture reaches into the margin, 20 mm from the edge.
+  \sheet{89.8}
+  \fill[dbf-blue-muted-200] (105.7,11) rectangle +(11,.7);
+  \bars{105.7}{15.9/38, 17.66/36.5, 19.42/38.6, 21.18/20}
+  \fill[dbf-blue-200] (95.8,26) rectangle +(48.84,29);
+  \bars{105.7}{57.2/19, 63/38.4, 64.76/36.4, 66.52/38.7, 68.28/37.2, 70.04/38, 71.8/16,
+    74.44/37.8, 76.2/36, 77.96/38.2, 79.72/31}
+  \node[dbf-heading, anchor=center] at (120.2,40.5) {\letters{9.5}Breites Bild};
+  \fill[dbf-text] (104.4,84.3) rectangle +(-1.1,1.1);
+  \fill[dbf-blue-muted-200] (105.7,84.5) rectangle +(15,.7);
+  \measure{89.8}{95.8}{99.6}{20}
+  \measure{95.8}{144.64}{99.6}{163}
+  \measure{144.64}{152.8}{99.6}{27}
+\end{drawing}
+\end{document}

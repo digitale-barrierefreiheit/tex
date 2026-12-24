@@ -1,0 +1,77 @@
+%% drawing.sty – setup for the drawings of the sample document
+%% SPDX-License-Identifier: MIT
+%%
+%% Each drawing is a page of its own in millimetres, measured from the top left corner:
+%%
+%%   \documentclass{article}
+%%   \usepackage{drawing}
+%%   \begin{document}
+%%   \begin{drawing}{130}{84} … TikZ … \end{drawing}
+%%   \end{document}
+%%
+%% The colours come from the design tokens. Letters are set in Facit like all print of the
+%% association, or in Inter if Facit is not there; \screenfont sets Inter for screens and keys. With
+%% \usepackage[outlines]{drawing} all letters become shapes: for drawings with words that nobody has
+%% to read, because programs that read the PDF aloud would say them.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{drawing}[2026-12-24 Drawings of the sample document]
+\RequirePackage{fontspec}
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+
+\newif\ifdrawingoutlines
+\DeclareOption{outlines}{\drawingoutlinestrue}
+\ProcessOptions\relax
+
+\newcommand*\dbfsettoken[2]{} % sizes, ratios and inks are not needed here
+\newcommand*\dbfsetinks[2]{}
+\input{dbfcommon-tokens.tex}
+
+\newcommand*\facitfolder{}
+\newcommand*\facitname{}
+\directlua{
+  dofile(kpse.find_file("dbfcommon.lua", "tex"))
+  dofile(kpse.find_file("dbfdoc.lua", "tex"))
+  dbf.prepare_fonts()
+  local folder = dbf.class_folder()
+  dbf.find_facit({ folder .. "fonts", folder .. "../../design-system/brand/fonts/facit" },
+    "facitfolder", "facitname")
+}
+\newfontfamily\screenfont{Inter-Medium}[Extension=.otf, BoldFont=Inter-Bold, ItalicFont=Inter-Italic,
+  Ligatures={CommonOff,TeXOff}, WordSpace={1,0,0}, RawFeature={+cv05;+cv08}]
+\ifx\facitfolder\@empty
+  \setmainfont{Inter-Medium}[Extension=.otf, BoldFont=Inter-Bold, ItalicFont=Inter-Italic,
+    Ligatures={CommonOff,TeXOff}, WordSpace={1,0,0}, RawFeature={+cv05;+cv08}]
+\else
+  % Facit looks as large as Inter when it is 1.09 times its size.
+  \setmainfont{\facitname Regular}[Path=\facitfolder, Extension=.otf, BoldFont=\facitname Bold,
+    ItalicFont=\facitname Italic, Scale=1.09, Numbers={Lining,Proportional},
+    Ligatures={CommonOff,TeXOff}, WordSpace={1,0,0}, RawFeature={+dbfl}]
+\fi
+\setmonofont{JetBrainsMono-Regular}[Extension=.otf, RawFeature={-calt;-liga}]
+\frenchspacing
+\raggedright
+\hyphenpenalty=10000
+% \letters{24}: size in points, without extra leading
+\newcommand*\letters[1]{\fontsize{#1bp}{#1bp}\selectfont}
+
+\pagestyle{empty}
+\parindent=0pt
+\newenvironment{drawing}[2]
+  {%
+    \pagewidth=#1mm
+    \pageheight=#2mm
+    \hoffset=-1in
+    \voffset=-1in
+    \setbox0=\hbox\bgroup
+      \begin{tikzpicture}[x=1mm, y=-1mm, line cap=round, line join=round,
+          every node/.style={inner sep=0pt, outer sep=0pt, transform shape}]
+        \useasboundingbox (0,0) rectangle (#1,#2); % what is drawn beyond it is cut off
+  }
+  {%
+      \end{tikzpicture}%
+    \egroup
+    \ifdrawingoutlines \directlua{dofile(kpse.find_file("outlines.lua", "tex"))(0)}\fi
+    \shipout\box0
+  }
+\endinput

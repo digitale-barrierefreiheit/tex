@@ -1,0 +1,96 @@
+% keyboard.tex – a German keyboard from above; the Tab key is yellow
+%
+% Nobody has to read the keys, so their letters are shapes. They look like those on a real keyboard,
+% that is why they are not in Facit.
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass{article}
+\usepackage[outlines]{drawing}
+
+% One key: left and upper edge and width in units of the grid, colours, face
+\newcommand\pitch{30}
+\newcommand\keyshape[5]{%
+  \fill[#4, rounded corners=3.4mm]
+    ({#1*\pitch+1.1},{#2*\pitch+1.1}) rectangle ({(#1+#3)*\pitch-1.1},{(#2+1)*\pitch-1.1});
+  \fill[#5, rounded corners=2.6mm]
+    ({#1*\pitch+3.6},{#2*\pitch+2.5}) rectangle ({(#1+#3)*\pitch-3.6},{(#2+1)*\pitch-5});
+}
+% A letter key: x, y, letter, sign on the third level
+\newcommand\letterkey[4]{%
+  \keyshape{#1}{#2}{1}{dbf-blue-700}{dbf-blue-600}
+  \node[white, anchor=base west] at ({#1*\pitch+7},{#2*\pitch+13.2}) {\letters{23}#3};
+  \node[white, anchor=base east] at ({(#1+1)*\pitch-7},{#2*\pitch+21.6}) {\letters{15}#4};
+}
+% A key with two signs on the left: x, y, sign, sign with Shift, sign on the third level
+\newcommand\doublekey[5]{%
+  \keyshape{#1}{#2}{1}{dbf-blue-700}{dbf-blue-600}
+  \node[white, anchor=base west] at ({#1*\pitch+7},{#2*\pitch+12}) {\letters{17}#4};
+  \node[white, anchor=base west] at ({#1*\pitch+7},{#2*\pitch+21.6}) {\letters{17}#3};
+  \node[white, anchor=base east] at ({(#1+1)*\pitch-7},{#2*\pitch+21.6}) {\letters{15}#5};
+}
+% A wide key with a word
+\newcommand\wordkey[4]{%
+  \keyshape{#1}{#2}{#3}{dbf-blue-700}{dbf-blue-600}
+  \node[white, anchor=base west] at ({#1*\pitch+7},{#2*\pitch+13}) {\letters{16}#4};
+}
+
+\begin{document}
+\screenfont
+\begin{drawing}{240}{170}
+  \fill[dbf-blue-100] (-5,-5) rectangle (245,175);
+  \begin{scope}[shift={(50,7)}, rotate=6]
+    % The keyboard and its shadow run off the picture to the right and at the bottom.
+    \fill[dbf-blue-200, rounded corners=7mm] (-14,-42) rectangle (420,260);
+    \fill[dbf-blue-800, rounded corners=7mm] (-9,-49) rectangle (420,250);
+
+    \foreach \x/\name in {0/Esc, 1.5/F1, 2.5/F2, 3.5/F3, 4.5/F4, 6/F5, 7/F6} {
+      \wordkey{\x}{-1.25}{1}{\name}
+    }
+    \doublekey{0}{0}{\textasciicircum}{°}{}
+    \doublekey{1}{0}{1}{!}{}
+    \doublekey{2}{0}{2}{"}{²}
+    \doublekey{3}{0}{3}{§}{³}
+    \doublekey{4}{0}{4}{\$}{}
+    \doublekey{5}{0}{5}{\%}{}
+    \doublekey{6}{0}{6}{\&}{}
+    \doublekey{7}{0}{7}{/}{\{}
+
+    \letterkey{1.5}{1}{Q}{@}
+    \letterkey{2.5}{1}{W}{}
+    \letterkey{3.5}{1}{E}{€}
+    \letterkey{4.5}{1}{R}{}
+    \letterkey{5.5}{1}{T}{}
+    \letterkey{6.5}{1}{Z}{}
+
+    \letterkey{1.75}{2}{A}{}
+    \letterkey{2.75}{2}{S}{}
+    \letterkey{3.75}{2}{D}{}
+    \letterkey{4.75}{2}{F}{}
+    \letterkey{5.75}{2}{G}{}
+    \letterkey{6.75}{2}{H}{}
+
+    \doublekey{1.25}{3}{<}{>}{|}
+    \letterkey{2.25}{3}{Y}{}
+    \letterkey{3.25}{3}{X}{}
+    \letterkey{4.25}{3}{C}{}
+    \letterkey{5.25}{3}{V}{}
+    \letterkey{6.25}{3}{B}{}
+
+    \wordkey{0}{4}{1.25}{Strg}
+    \wordkey{1.25}{4}{1}{Fn}
+    \wordkey{2.25}{4}{1.25}{Alt}
+    \keyshape{3.5}{4}{6}{dbf-blue-700}{dbf-blue-600}
+
+    % Caps Lock and Shift carry arrows
+    \keyshape{0}{2}{1.75}{dbf-blue-700}{dbf-blue-600}
+    \draw[white, line width=1mm] (12,67.5) -- ++(0,8) -- ++(-4,0) -- ++(6.5,6.5) -- ++(6.5,-6.5) -- ++(-4,0) -- ++(0,-8) -- cycle;
+    \keyshape{0}{3}{1.25}{dbf-blue-700}{dbf-blue-600}
+    \draw[white, line width=1mm] (12,112) -- ++(0,-8) -- ++(-4,0) -- ++(6.5,-6.5) -- ++(6.5,6.5) -- ++(-4,0) -- ++(0,8) -- cycle;
+
+    % The key that this picture is about
+    \keyshape{0}{1}{1.5}{dbf-brand-yellow!78!dbf-yellow-700}{dbf-brand-yellow}
+    \draw[dbf-brand-anthracite, line width=1.3mm]
+      (9,37) -- ++(0,7) (32,40.5) -- ++(-19,0) ++(4,-3.5) -- ++(-4,3.5) -- ++(4,3.5)
+      (32,46.5) -- ++(0,7) (9,50) -- ++(19,0) ++(-4,-3.5) -- ++(4,3.5) -- ++(-4,3.5);
+  \end{scope}
+\end{drawing}
+\end{document}

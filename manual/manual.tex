@@ -1,0 +1,3106 @@
+% manual.tex – the manual of the LaTeX classes dbfdoc and dbftalk, in English
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% handbuch.tex is the same text in German. Whoever changes one of them changes the other, too.
+% README.md says how to build them.
+
+\DocumentMetadata{
+  lang = en-GB, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbfdoc}
+
+\documentinfo{
+  title       = {LaTeX template for accessible documents and talks},
+  subtitle    = {Setting up, writing, checking and handing over},
+  kicker      = {Manual},
+  date        = {December 2026},
+  short-title = {Manual for the LaTeX template},
+  description = {How to use the LaTeX template of Digitale Barrierefreiheit e.V.},
+  keywords    = {LaTeX, template, manual, talk, accessible PDF, PDF/UA},
+}
+
+% The name of a command as it is typed, and words from the screen
+\newcommand\command[1]{\code{\textbackslash#1}}
+\newcommand\screentext[1]{\code{#1}}
+
+\begin{document}
+
+\maketitle
+
+\begin{imprint}
+  \item[Publisher] Digitale Barrierefreiheit e.V., Hintere Cramergasse~3, 90478~Nürnberg, Germany,
+    \href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}
+  \item[Register] \foreign{de}{Amtsgericht Nürnberg}, \identifier{VR~203143}
+  \item[Last updated] December 2026, classes dbfdoc~0.1 and dbftalk~0.1
+  \item[Languages] This manual is also available in German: \code{manual/handbuch.pdf}
+  \item[Typefaces] Facit from Adobe Fonts, Inter, JetBrains Mono and New Computer Modern
+  \item[Licence] Texts and pictures are under the licence Creative Commons Attribution~4.0
+    International (CC~BY~4.0), the code samples under the MIT licence. The logo, the name and the
+    motifs of the association are excluded.
+  \item[Accessibility] This PDF follows PDF/UA-1, the standard for accessible PDF files. If you come
+    across a barrier all the same, please write to us.
+\end{imprint}
+
+\chapter*{About this manual}
+
+With this LaTeX template you write reports, statutes, minutes and leaflets in the design of our
+association. You can also make slides for talks. The PDF files are accessible: people who use a
+screen reader can read them, too. A screen reader is a program that reads text aloud or shows it on
+a braille display.
+
+The manual is for looking things up. You do not need to know LaTeX. \autoref{tab:guide} tells you
+where to start.
+
+\begin{datatable}[
+  caption = {The right chapter},
+  label   = tab:guide
+]{Xl}
+  You want to … & Then read \\
+  set up the template & \autoref{ch:setup} \\
+  write your first document & \autoref{ch:first} \\
+  choose title page, typeface and language & \autoref{ch:document} \\
+  find out how to write an element & Chapters~\ref{ch:structure} to \ref{ch:pictures} \\
+  write slides for a talk & \autoref{ch:talks} \\
+  check your PDF & \autoref{ch:check} \\
+  have your PDF printed or hand it over & \autoref{ch:sharing} \\
+  understand an error message & \autoref{ch:trouble} \\
+  change the template itself & \autoref{ch:maintenance} \\
+  see all commands and keys & \autoref{ch:reference} \\
+\end{datatable}
+
+The sample document \code{sample/musterdokument.pdf} and the sample talk
+\code{sample/mustervortrag.pdf} show what the elements look like on the page. Both are in German.
+Their code is in the same folder, and you can copy from there. Three dots (…) in the examples stand
+for text that you fill in.
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={You need TeX~Live, the folder with the template and an editor. You set all this up
+  only once.}]{Setting up the template}
+\label{ch:setup}
+
+\section{What you need}
+
+LaTeX is a program that turns a text file into a PDF. The file contains your text and, in between,
+commands. A command says, for example: this is a heading. The template takes care of typeface,
+colours and spacing. For your work you need:
+
+\begin{itemize}
+  \item TeX~Live or MacTeX 2026 or newer, installed in full and up to date
+  \item the folder with this template
+  \item an editor, that is, a program in which you write the text file
+  \item the typeface Facit, if you may use it; without it the template takes Inter
+\end{itemize}
+
+\section{Installing TeX Live}
+\label{sec:texlive}
+
+TeX~Live contains LaTeX, many extensions and typefaces. Take the full version. Small versions such
+as BasicTeX lack typefaces that the template works with.
+
+\subsection{Mac}
+
+On the Mac, the collection is called MacTeX. Download it from the
+\href{https://www.tug.org/mactex/}{MacTeX website}, and open the package with a double click.
+MacTeX~2026 is 6.4\,GB in size and needs macOS~11 or newer.
+
+Afterwards, the folder \code{/Applications/TeX} contains the editor TeXShop and the program TeX~Live
+Utility. It keeps the collection up to date: in the menu “Actions”, choose “Update All Packages”.
+
+\subsection{Windows}
+
+Download \code{install-tl-windows.exe} from the
+\href{https://www.tug.org/texlive/windows.html}{Windows page of TeX~Live}, and start the program. It
+installs everything by default. Afterwards, you find an entry for TeX~Live in the start menu. This
+includes the program for updates, the TeX~Live Manager.
+
+\subsection{Linux}
+
+Follow the \href{https://www.tug.org/texlive/quickinstall.html}{quick installation guide of
+TeX~Live}. The full version needs a good 7\,GB. At the end, you add the folder of the programs to
+your search path; the guide shows how. The TeX~Live in the packages of your distribution can be too
+old.
+
+\subsection{Updating and checking}
+
+Bring TeX~Live up to date before you start. On every system, this also works on the command line.
+That is the window in which you type commands. On a Mac and on Linux, you open it with the program
+Terminal, on Windows with the Command Prompt.
+
+\begin{verbatim}
+tlmgr update --self --all
+\end{verbatim}
+
+On a Mac, put \code{sudo} in front of it, and on Linux as well if TeX~Live is installed for all
+accounts. The terminal then asks for your password. You do not see anything while you type it. The
+next command shows which version you have. The first line of the answer contains, for example,
+“TeX~Live 2026”.
+
+\begin{verbatim}
+lualatex --version
+\end{verbatim}
+
+\section{Downloading and placing the template}
+\label{sec:place}
+
+The template is on GitHub. Download the file \code{dbf-latex.zip} from the
+\href{https://github.com/digitale-barrierefreiheit/tex/releases/latest}{page of the latest version},
+and unpack it. This gives you several folders:
+
+\begin{entries}
+  \entry{\code{dbf}}{The template itself: the classes \code{dbfdoc} for documents and
+    \code{dbftalk} for talks, with colours, logo, symbols and the typeface Literata}
+  \entry{\code{starter}}{A small report and a small talk to start from, both in German}
+  \entry{\code{sample}}{The sample document and the sample talk with their code, in German}
+  \entry{\code{manual}}{This manual}
+  \entry{\code{scripts}}{A program for everyone who looks after the template}
+\end{entries}
+
+There are two ways to keep your documents.
+
+\subsection{Working beside the template}
+
+The easiest way is to keep your documents beside the folder \code{dbf}. For each document, copy the
+folder \code{starter}, and give the copy a new name. It then looks like this, for example:
+
+\begin{verbatim}
+dbf-latex/
+  dbf/             the template
+  starter/         stays as it is
+  annual-report/   a copy of starter
+  statutes/        another copy
+\end{verbatim}
+
+Each copy contains the file \code{latexmkrc}. It tells LaTeX that the template is one level up in
+the folder \code{dbf}. So put a copy directly beside \code{dbf}, not into a subfolder.
+
+\subsection{Installing the template for all documents}
+\label{sec:install}
+
+If your documents are in different places, copy the folder \code{dbf} to your personal TeX folder.
+\autoref{tab:texmf} names the place. If folders are missing there, create them yourself.
+
+\begin{datatable}[
+  here,
+  caption = {Copy \code{dbf} to this folder},
+  short   = {The personal TeX folder},
+  label   = tab:texmf
+]{lX}
+  System & Place \\
+  macOS & \code{\textasciitilde/Library/texmf/tex/latex/} \\
+  Linux & \code{\textasciitilde/texmf/tex/latex/} \\
+  Windows & \code{\%USERPROFILE\%\textbackslash texmf\textbackslash tex\textbackslash
+    latex\textbackslash} \\
+\end{datatable}
+
+The character \code{\textasciitilde} stands for your home folder, on Windows \code{\%USERPROFILE\%}.
+On a Mac, the Finder does not show the folder \code{Library}. In its menu “Go”, choose “Go to
+Folder”, and type \code{\textasciitilde/Library}.
+
+This command tells you whether LaTeX finds the template:
+
+\begin{verbatim}
+kpsewhich dbfdoc.cls
+\end{verbatim}
+
+It names the place of the file. If there is no answer, the folder is in the wrong place. When there
+is a new version of the template, replace the folder.
+
+\section{Setting up the typeface Facit}
+\label{sec:facit}
+
+The design system is the common basis for everything that our association designs. For printed
+matter, it uses the typeface Facit. The association gets it from Adobe Fonts. That is why it is not
+part of the template, and only those who use the subscription of the association may use it.
+
+If you do not have Facit, the template sets your document in Inter and says so. Inter is fine for
+printed matter, too. It comes with TeX~Live and has a free licence.
+
+If several people work on a document and not all of them have Facit, write \code{font=inter} into
+the options (\autoref{sec:editions}). Otherwise, the lines do not break in the same places for
+everyone.
+
+You need the rest of this section only for Facit. The template reads the typeface from files. So it
+is not enough to switch it on in Adobe’s Creative Cloud. You need eight files. The association tells
+you whether and how you can get them. These are their names:
+
+\begin{itemize}
+  \item \code{Facit Regular.otf} and \code{Facit Italic.otf}
+  \item \code{Facit Semibold.otf} and \code{Facit SemiboldItalic.otf}
+  \item \code{Facit Bold.otf} and \code{Facit BoldItalic.otf}
+  \item \code{Facit Extrabold.otf} and \code{Facit ExtraboldItalic.otf}
+\end{itemize}
+
+After \code{Facit}, there may also be \code{\_} or \code{-} instead of the space. Put the files into
+a folder with the name \code{fonts}. The template searches these places one after the other:
+
+\begin{enumerate}
+  \item the folder that you name with the option \code{facit-path}
+  \item the folder \code{fonts} beside your document
+  \item the folder \code{fonts} one level up
+  \item the folder \code{dbf/fonts}
+  \item our design system, if its folder is beside the folder of the template
+\end{enumerate}
+
+\begin{notice}[type=warning]
+  Never pass on the files of Facit. They belong on no other computer, in no Git repository and in no
+  service on the internet, not even in an online editor. You may pass on a PDF that contains the
+  typeface.
+\end{notice}
+
+\section{Setting up the editor}
+\label{sec:editor}
+
+You can use any editor for LaTeX. It only has to start LuaLaTeX, because the template works with
+this version of LaTeX. Many editors start pdfLaTeX by default. Then the template stops and says:
+\screentext{This class needs LuaLaTeX.}
+
+\subsection{VS Code}
+
+Install the extension LaTeX Workshop. Then open the settings with Ctrl+comma, on a Mac with
+Cmd+comma. Search there for the name in the first line, and enter the value from the second:
+
+\begin{verbatim}
+latex-workshop.latex.recipe.default
+latexmk (lualatex)
+\end{verbatim}
+
+The PDF is made again as soon as you save the file. You make it by hand with Ctrl+Alt+B, on a Mac
+with Cmd+Option+B. The \href{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile}{wiki of the
+extension} explains more.
+
+\subsection{TeXShop}
+
+Write this line at the very top of your document. Cmd+T then makes the PDF.
+
+\begin{verbatim}
+% !TEX TS-program = LuaLaTeX
+\end{verbatim}
+
+In this way, TeXShop does not read the file \code{latexmkrc}. So install the template for all
+documents, as \autoref{sec:install} describes. LaTeX also runs only once here. Press Cmd+T until the
+contents and the references are right, usually three times.
+
+The program \code{lualatexmk} is more convenient: it repeats the run by itself, and it reads
+\code{latexmkrc}. TeXShop comes with it, but it is not switched on. Move the file
+\code{lualatexmk.engine} from \code{\textasciitilde/Library/TeXShop/Engines/Inactive/Latexmk/} to
+\code{\textasciitilde/Library/TeXShop/Engines/}. Restart TeXShop, and write \code{lualatexmk}
+instead of \code{LuaLaTeX} into the first line.
+
+\subsection{TeXstudio}
+
+Open “Options”, “Configure TeXstudio” and there “Commands”. In the line Latexmk, replace the part
+\code{-pdf} by \code{-lualatex}. Then choose Latexmk as the default compiler under “Build”. F1 makes
+the PDF and opens it.
+
+\section{The command line}
+\label{sec:shell}
+
+You can also make the PDF without a special editor. On the command line, change to the folder of
+your document, and call \code{latexmk}. After \code{cd} comes the path to the folder, here from your
+home folder:
+
+\begin{verbatim}
+cd dbf-latex/annual-report
+latexmk bericht
+\end{verbatim}
+
+The program starts LuaLaTeX until the contents and the references are right. If there is no file
+\code{latexmkrc} in the folder, write \code{latexmk -lualatex bericht}. \autoref{tab:latexmk} lists
+more useful calls.
+
+\begin{datatable}[
+  caption = {Useful calls of latexmk},
+  label   = tab:latexmk
+]{lX}
+  Call & Effect \\
+  \code{latexmk bericht} & Makes the PDF if it is out of date. \\
+  \code{latexmk -pvc bericht} & Shows the PDF and keeps it up to date. \\
+  \code{latexmk -g bericht} & Makes the PDF again even without a change. \\
+  \code{latexmk -c bericht} & Deletes the auxiliary files. The PDF stays. \\
+  \code{latexmk -C bericht} & Deletes the auxiliary files and the PDF. \\
+\end{datatable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={The quickest way to start is the folder \code{starter}. It contains a small report
+  with placeholders. \autoref{ch:talks} is about talks.}]{The first document}
+\label{ch:first}
+
+\section{Five steps to a PDF}
+
+This is how you turn the report into a document of your own:
+
+\begin{steps}
+  \step{Copy the folder}
+    Copy the folder \code{starter}, and call the copy \code{annual-report}, for example. It must be
+    beside the folder \code{dbf}, unless you have installed the template for all documents.
+  \step{Make the PDF}
+    Open \code{bericht.tex} in your editor, and make the PDF. This shows you whether everything is
+    set up. The first run takes longer.
+  \step{Fill in the details}
+    For a document in English, change \code{de-DE} to \code{en-GB} in the first command. Enter
+    title, date and a description in \command{documentinfo}. Replace the placeholders in the
+    imprint.
+  \step{Write the text}
+    Write your text between the headings. Make the PDF after each paragraph. Then you know where to
+    look for an error.
+  \step{Check}
+    Check the finished PDF. You find out how to do this in \autoref{ch:check}.
+\end{steps}
+
+\section{How the file is built}
+
+The name of a LaTeX file ends in \code{.tex}. This small document is complete:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = en-GB, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass[title=compact]{dbfdoc}
+\documentinfo{
+  title = {Invitation to the summer party},
+  date  = {1 June 2026}}
+\begin{document}
+\maketitle
+\section{When and where}
+We celebrate on 20 June in our club house.
+\section{How to get there}
+The bus stops at the door. There are no steps.
+\end{document}
+\end{verbatim}
+
+The order is always the same:
+
+\begin{enumerate}
+  \item \command{DocumentMetadata} switches on accessibility.
+  \item \command{documentclass} chooses the template. The options go into the square brackets.
+  \item \command{documentinfo} takes the title, the date and other details.
+  \item Your text goes between \verb|\begin{document}| and \verb|\end{document}|.
+\end{enumerate}
+
+\section{How LaTeX is written}
+
+\subsection{Commands}
+
+A command starts with a backslash, the character \code{\textbackslash}. Braces contain what it works
+on. Square brackets contain details that you can usually leave out.
+
+\begin{verbatim}
+\chapter[style=navy]{Our year}
+\section{Our projects}
+\end{verbatim}
+
+Many details consist of a key and a value, here \code{style} and \code{navy}. Separate several
+details with commas. If the value itself contains a comma, put braces around the value.
+
+\subsection{Environments}
+
+An environment encloses a larger part of the text, such as a list. Its name goes into
+\verb|\begin{…}| at the start and into \verb|\end{…}| at the end, the content in between. You do not
+have to indent the lines, but it makes the code easier to read.
+
+\begin{verbatim}
+\begin{itemize}
+  \item Pens
+  \item Paper
+\end{itemize}
+\end{verbatim}
+
+\subsection{Paragraphs and notes}
+
+An empty line starts a new paragraph. A single line break only counts as a space, and several spaces
+count as one.
+
+After a percent sign, LaTeX skips the rest of the line. This is how you write notes to yourself:
+
+\begin{verbatim}
+We have 12 new members. % check this number!
+\end{verbatim}
+
+If you want a percent sign in the PDF, put a backslash in front of it: \verb|16\%| gives 16\%.
+
+\subsection{Characters with a task}
+
+Some characters have a task in LaTeX. In the text you write them differently, as
+\autoref{tab:characters} shows. You type all other characters directly, even é, ß, € and §.
+
+\begin{datatable}[
+  caption = {Characters that you write differently in the text},
+  label   = tab:characters
+]{lXl}
+  Character & Task in LaTeX & In the text \\
+  \code{\%} & Starts a note. & \code{\textbackslash\%} \\
+  \code{\&} & Separates the cells of a table. & \code{\textbackslash\&} \\
+  \code{\#} & Stands for a detail in your own commands. & \code{\textbackslash\#} \\
+  \code{\_} & Lowers something in formulas. & \code{\textbackslash\_} \\
+  \code{\textasciicircum} & Raises something in formulas. & \code{\textbackslash textasciicircum} \\
+  \code{\$} & Starts a formula. & \code{\textbackslash\$} \\
+  \code{\{} \code{\}} & Hold something together. & \code{\textbackslash\{} \code{\textbackslash\}}
+    \\
+  \code{\textasciitilde} & Space without a line break & \code{\textbackslash textasciitilde} \\
+  \code{\textbackslash} & Starts a command. & \code{\textbackslash textbackslash} \\
+\end{datatable}
+
+LaTeX drops a space that follows a command made of letters. If you want to keep it, write
+\verb|{}| after the command, for example \verb|\textbackslash{} and|.
+
+On British and American keyboards, the backslash and the brackets are printed on the keys.
+
+\section{The files in the folder}
+
+Next to your file \code{bericht.tex}, LaTeX makes the PDF and several auxiliary files, such as
+\code{bericht.aux}, \code{bericht.toc} and \code{bericht.log}. In them it remembers the references
+and the contents. You may delete them at any time; the next run makes them again. The file ending in
+\code{.log} contains all messages.
+
+You only have to save and pass on the files ending in \code{.tex}, your pictures and
+\code{latexmkrc}.
+
+\section{Splitting long documents}
+
+A long report stays clear if each chapter has a file of its own. With \command{input} you bring them
+into the document:
+
+\begin{verbatim}
+\begin{document}
+\maketitle
+\tableofcontents
+\input{chapters/projects}
+\input{chapters/finances}
+\end{document}
+\end{verbatim}
+
+The file \code{chapters/projects.tex} starts right away with \command{chapter}. You always make the
+PDF from the file with \command{documentclass}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={At the start of the file you decide what the document looks like and what it is
+  called. The template does the rest.}]{Setting up the document}
+\label{ch:document}
+
+\section{The first command}
+\label{sec:metadata}
+
+These lines go at the very top of every document, even before \command{documentclass}:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = en-GB, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\end{verbatim}
+
+\begin{entries}
+  \entry{\code{lang}}{The language of the document, for example \code{en-GB} or \code{de-DE}}
+  \entry{\code{pdfversion}}{The version of the file format PDF that the standard builds on}
+  \entry{\code{pdfstandard}}{The standard: \code{ua-1} stands for PDF/UA-1, the standard for
+    accessible PDF files.}
+  \entry{\code{tagging}}{Switches on the tags. These are invisible marks in the PDF. They tell a
+    screen reader what is a heading, a list or a table.}
+\end{entries}
+
+Without this command, there is no PDF. The template then says: \screentext{The document does not ask
+for an accessible PDF.}
+
+There is already a newer standard, PDF/UA-2. The template can produce it, too, with
+\code{pdfversion = 2.0} and \code{pdfstandard = ua-2}. But stay with PDF/UA-1 for now. The checker
+PAC, for example, does not yet fully support the new standard, as the
+\href{https://pac.pdf-accessibility.org/en/resources/faq}{questions and answers about PAC} say.
+
+\section{Choosing edition and typeface}
+\label{sec:editions}
+
+Options go into square brackets after \command{documentclass}, for example:
+
+\begin{verbatim}
+\documentclass[edition=clear, title=navy]{dbfdoc}
+\end{verbatim}
+
+Write the name of the option and its value. If the brackets contain only \code{clear}, nothing
+changes. You can leave out the value only for \code{print}, \code{twoside} and \code{openright}
+(\autoref{sec:print}).
+
+\subsection{Four editions}
+
+With \code{edition} you choose for whom the document is meant (\autoref{tab:editions}). The size of
+the text and many distances depend on it.
+
+\begin{datatable}[
+  caption = {The values of the option \code{edition}},
+  short   = {The four editions},
+  label   = tab:editions
+]{lrX}
+  Value & Type size & Meant for \\
+  \code{normal} & 11.5\,pt & Almost all documents. This is the default: it applies if you choose
+    nothing. \\
+  \code{clear} & 14\,pt & People who do not see well \\
+  \code{easy} & 16\,pt & Texts in Easy Read: short lines, no hyphenation \\
+  \code{large} & 18\,pt & Large print \\
+\end{datatable}
+
+\subsection{Three typefaces}
+
+With \code{font} you choose the typeface:
+
+\begin{entries}
+  \entry{\code{facit}}{For printed matter and for PDF files of printed matter. This is the default.}
+  \entry{\code{inter}}{For documents that people only read on screen, and for everyone without
+    Facit}
+  \entry{\code{literata}}{A typeface with serifs, which are small strokes at the ends of the
+    letters. It suits books, long reports and editorial pieces.}
+\end{entries}
+
+You choose Literata only because it suits the design. Typefaces with serifs are not easier to read:
+studies find no difference. You find more on this in the design system under
+\href{https://design.digitale-barrierefreiheit.org/marke/typografie}{\foreign{de}{Typografie} (in
+German)}. Running heads, page numbers and small labels stay without serifs, and so do the editions
+\code{clear}, \code{easy} and \code{large}.
+
+\section{Details of the document}
+\label{sec:info}
+
+All details go in one place, in \command{documentinfo}:
+
+\begin{verbatim}
+\documentinfo{
+  title       = {Our year 2026},
+  subtitle    = {What we have achieved},
+  kicker      = {Annual report},
+  date        = {March 2027},
+  short-title = {Annual report 2026},
+  description = {What the association did in 2026},
+  keywords    = {annual report, association}}
+\end{verbatim}
+
+\autoref{fig:keys} shows where the details appear. Only the title is required. The PDF program also
+shows it at the top of its window, and a screen reader says it first. The description and the
+keywords are only in the properties of the file.
+
+\image[
+  wide,
+  alt     = {Title page and text page, lines lead to the names of the keys},
+  caption = {Where the details from \command{documentinfo} appear on the title page and at the foot
+    of a page},
+  short   = {The details from \command{documentinfo}},
+  label   = fig:keys
+]{pictures/title-keys}
+
+The title is at the foot of every page. If it is long, give a short version with \code{short-title}.
+With \code{\textbackslash\textbackslash}, you decide where the title breaks on the title page. This
+also works in headings. At the foot of the page and in the contents, it becomes a space.
+
+You need the key \code{author} only if the document is not published by the association. If the
+title page shows the logo, the template leaves out the name of the association by itself.
+
+\section{The title page}
+\label{sec:title}
+
+The command \command{maketitle} sets the title page. You choose its form with the option
+\code{title}. \autoref{fig:titles} shows the five options. You find them in full size in chapter~5
+of the sample document.
+
+\image[
+  wide, here,
+  alt     = {Five small title pages side by side, below them their names},
+  caption = {The five title pages of the option \code{title}},
+  label   = fig:titles
+]{pictures/title-pages}
+
+\begin{entries}
+  \entry{\code{white}}{For reports and guides. This is the default.}
+  \entry{\code{navy}}{For publications without the logo. The large ring on this page comes from the
+    logo, so the two never appear together.}
+  \entry{\code{picture}}{For documents with a good picture. It fills the upper half of the page.}
+  \entry{\code{official}}{For statutes, minutes and decisions. A list of details follows below
+    the title.}
+  \entry{\code{compact}}{For short texts. Logo and title are at the top, and the text starts right
+    below them.}
+\end{entries}
+
+\subsection{With a picture}
+
+The title page \code{picture} needs two details: \code{picture} names the picture, \code{alt} its
+alternative text (\autoref{sec:alt}). If one of them is missing, LaTeX stops with an error.
+\code{credit} says who made the picture.
+
+\begin{verbatim}
+\documentinfo{
+  title   = {Annual report 2026},
+  picture = pictures/cover,
+  alt     = {Two people work on a laptop},
+  credit  = {Photo: First name Surname}}
+\end{verbatim}
+
+The template crops the picture so that it fills the area. So the most important part should be in
+the middle.
+
+\subsection{With a list of details}
+
+For \code{official}, enter the details in \code{details}, the date as well. This title page does not
+show the keys \code{date} and \code{author}. The name goes to the left of the equals sign, the value
+to the right. Put a value that contains a comma into braces.
+
+\begin{verbatim}
+\documentinfo{
+  title   = {Minutes of the general meeting},
+  details = {
+    Date    = {17 December 2026, 6 pm},
+    Place   = Nuremberg,
+    Present = 12 members}}
+\end{verbatim}
+
+\section{The imprint}
+
+The environment \code{imprint} sets a page with the details at the bottom. This is usually the back
+of the title page. In front of each detail, square brackets say what it is about:
+
+\begin{verbatim}
+\begin{imprint}
+  \item[Publisher] Digitale Barrierefreiheit e.V.
+  \item[Last updated] March 2027
+\end{imprint}
+\end{verbatim}
+
+The folder \code{starter} contains an imprint with all the details that a report of ours needs.
+
+\section{The language}
+\label{sec:language}
+
+A document has one main language, German or English. You set it with \code{lang} in the first
+command: \code{de-DE} for German, \code{en-GB} for British and \code{en-US} for American English. It
+decides on:
+
+\begin{itemize}
+  \item words that the template writes itself, such as “Contents” and “Figure”
+  \item the hyphenation of words
+  \item the pronunciation in the screen reader
+\end{itemize}
+
+You mark single words in another language in the text, as \autoref{sec:foreign} shows.
+
+\section{Documents without chapters}
+\label{sec:sections-only}
+
+Short texts need no chapters. If you start with a section right away, the template counts the
+sections 1, 2, 3. For screen readers they are then the top level. After that, there must be no
+chapter.
+
+\subsection{Minutes}
+
+Minutes need only a few elements. A decision goes into a notice so that people find it quickly later
+on.
+
+\begin{verbatim}
+\section{Finances}
+The accounts have been checked.
+\begin{notice}[type=important,
+  title={Decision of 17 December 2026}]
+The association prints the annual report.
+\end{notice}
+\section{Any other business}
+The next meeting is on 14 January.
+\begin{signatures}
+  \signature{First name Surname}{Chair}
+  \signature{First name Surname}{Minutes}
+\end{signatures}
+\end{verbatim}
+
+\subsection{Statutes and rules}
+
+In German statutes, the sections are called §\,1, §\,2, §\,3, and their paragraphs have numbers in
+round brackets. You set both before \verb|\begin{document}|:
+
+\begin{verbatim}
+\renewcommand\thesection{§\,\arabic{section}}
+\renewcommand\labelenumi{(\theenumi)}
+\end{verbatim}
+
+In the text you then only write the heading and a numbered list:
+
+\begin{verbatim}
+\section{Name and seat}
+\label{sec:name}
+\begin{enumerate}
+  \item The name of the association is …
+  \item It has its seat in …
+\end{enumerate}
+\end{verbatim}
+
+With \verb|\ref{sec:name}| you refer to “§\,1”. A list within the list counts a), b), c).
+
+\section{Several editions from one text}
+\label{sec:several-editions}
+
+You can make different editions from the same text, such as a normal one and one in large print. For
+this, you split the document. The file \code{bericht.tex} contains only the start:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = en-GB, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbfdoc}
+\input{text}
+\end{verbatim}
+
+Everything else is in \code{text.tex}, from \command{documentinfo} to \verb|\end{document}|. Call a
+copy of the first file \code{bericht-large.tex}, and add the option to it:
+
+\begin{verbatim}
+\documentclass[edition=large]{dbfdoc}
+\end{verbatim}
+
+This makes both PDF files at once:
+
+\begin{verbatim}
+latexmk bericht bericht-large
+\end{verbatim}
+
+Look through the whole of each edition. Its lines and pages break in other places. Lettering in
+pictures does not grow with the text. For large print, it should be at least 16\,pt, too.
+
+\section{Commands of your own and packages}
+\label{sec:preamble}
+
+There is room for commands of your own between \command{documentclass} and \verb|\begin{document}|.
+A long name can get a short form, for example:
+
+\begin{verbatim}
+\newcommand\dbf{Digitale Barrierefreiheit e.V.}
+\end{verbatim}
+
+After that, you write \verb|\dbf{}| in the text. The empty braces keep the space that follows.
+
+In the same place, you load packages with \command{usepackage}. These are extensions for LaTeX. You
+rarely need this, because the template already brings the most important ones, for example for
+pictures, tables, formulas and links. Not every package makes correct tags. You find those that you
+should avoid in \autoref{sec:packages}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Headings divide your document into parts. Many people with a screen reader jump
+  from one to the next instead of hearing everything from the start.}]{Structure and references}
+\label{ch:structure}
+
+\section{Chapters}
+\label{sec:chapters}
+
+A chapter starts on a new page. The square brackets contain details that you can also leave out:
+
+\begin{verbatim}
+\chapter[
+  lead  = {One or two sentences about the content},
+  short = {Projects}
+]{Our projects in the year 2026}
+\label{ch:projects}
+\end{verbatim}
+
+With \code{lead}, an introduction in larger type follows below the title. \code{short} is a short
+version of the title for the contents and the running head. You need the \command{label} for
+references (\autoref{sec:references}).
+
+\subsection{Five chapter openings}
+
+\autoref{fig:openings} shows how chapters can start. With the option \code{chapter} you set the form
+for the whole document.
+
+\image[
+  wide, here,
+  alt     = {Five small pages with the opening of a chapter, below them their names},
+  caption = {The five chapter openings of the option \code{chapter}},
+  label   = fig:openings
+]{pictures/chapter-openings}
+
+If only one chapter is to start differently, give it a \code{style}:
+
+\begin{verbatim}
+\chapter[style=navy]{Our year}
+\end{verbatim}
+
+\begin{entries}
+  \entry{\code{plain}}{For almost all documents. This is the default.}
+  \entry{\code{ring}}{The number is in a ring of nine pieces. Only the piece of this chapter is
+    dark. This suits reports with up to nine chapters.}
+  \entry{\code{band}}{Title and lead are on a light blue area.}
+  \entry{\code{navy}}{The title has a navy page of its own. This suits a few large parts.}
+  \entry{\code{picture}}{A picture fills the upper part of the page. For this you need
+    \code{picture} and \code{alt}, and \code{credit} goes with them.}
+\end{entries}
+
+\subsection{Chapters without a number}
+
+With a star, a chapter has no number. It is not in the contents, but in the bookmarks of the PDF.
+The same goes for its sections. This suits a short preface: \verb|\chapter*{Preface}|.
+
+If you want the preface in the contents, leave out the star. Write \command{frontmatter} before it
+and \command{mainmatter} after it. For a chapter without a number at the end, there is
+\command{backmatter}.
+
+\begin{verbatim}
+\frontmatter
+\tableofcontents
+\chapter{Preface}
+…
+\mainmatter
+\chapter{Our year}
+\end{verbatim}
+
+\section{Sections}
+
+There are more levels below a chapter. \autoref{tab:levels} lists them in order.
+
+\begin{datatable}[
+  caption = {The levels of headings},
+  label   = tab:levels
+]{Xll}
+  Command & Number & In the contents \\
+  \command{chapter} & 1 & yes \\
+  \command{section} & 1.1 & yes \\
+  \command{subsection} & 1.1.1 & no \\
+  \command{subsubsection} & none & no \\
+  \command{paragraph} & none, within the paragraph & no \\
+  \command{subparagraph} & none, within the paragraph & no \\
+\end{datatable}
+
+Do not leave out a level. After a chapter comes a section, never a subsection right away. Otherwise
+it sounds in the screen reader as if a piece of text were missing. The template warns you when this
+happens. That is why \command{paragraph} only fits below a heading with \command{subsubsection}.
+
+Sections can have a star and a short version, too:
+
+\begin{verbatim}
+\section[Advice]{Advice for schools and authorities}
+\section*{Thanks}
+\end{verbatim}
+
+\section{Lead}
+
+The lead says in one or two sentences what the text is about. For a chapter, you write it in
+\code{lead}. Below the heading of a section or the title of a short text, use the environment
+\code{lead}:
+
+\begin{verbatim}
+\begin{lead}
+This year we have started three projects.
+\end{lead}
+\end{verbatim}
+
+\section{Contents and lists}
+
+\command{tableofcontents} sets the contents. They list chapters, sections, the sources and other
+lists. If you want subsections in them, too, write this line before \verb|\begin{document}|:
+
+\begin{verbatim}
+\setcounter{tocdepth}{2}
+\end{verbatim}
+
+\command{listoffigures} lists pictures and charts, \command{listoftables} the tables. Both are only
+worthwhile if people look for something in them.
+
+\section{Cross-references}
+\label{sec:references}
+
+Never write “see page 12”, because numbers change. Give the place a name with \command{label}, and
+refer to this name. LaTeX fills in the number and makes it a link.
+
+\begin{verbatim}
+\section{Advice}
+\label{sec:advice}
+…
+You find more on this in \autoref{sec:advice}.
+\end{verbatim}
+
+For pictures, tables and charts, you give the name with \code{label}. They then need a
+\code{caption}, too, because otherwise they have no number. The name may consist of letters, digits,
+hyphens and colons. \autoref{tab:references} shows which command writes what.
+
+\begin{datatable}[
+  caption = {Commands for cross-references},
+  label   = tab:references
+]{lXl}
+  Command & Writes & Example \\
+  \command{autoref}\code{\{…\}} & Word and number & \autoref{sec:references} \\
+  \command{ref}\code{\{…\}} & Only the number & \ref{sec:references} \\
+  \command{pageref}\code{\{…\}} & Only the page number & \pageref{sec:references} \\
+  \command{nameref}\code{\{…\}} & The text of the heading & \nameref{sec:references} \\
+\end{datatable}
+
+If a heading has no number, its text takes the place of the number, for example: Section “Thanks”.
+Items of a numbered list and steps can have a name, too. For this, put \command{label} right after
+\command{item} or after \command{step}\code{\{…\}}. Then \command{autoref} writes “Item~2” or
+“Step~2”, for example.
+
+\section{Links}
+
+A link names its target, even without the sentence around it. Many people with a screen reader jump
+from link to link and hear only these words. So do not write “here” or “more”.
+
+\begin{verbatim}
+\href{https://www.w3.org/WAI/}
+  {Web Accessibility Initiative}
+\href{mailto:info@example.org}{info@example.org}
+\end{verbatim}
+
+If the link leads to a text in another language, name the language. For a file, name its format and
+size, for example “Application form (PDF, 96\,KB)”. Show the address itself only in the sources,
+with \verb|\url{https://…}|. Nobody can open a link on paper. So name important addresses in the
+sources, too.
+
+\section{Footnotes}
+\label{sec:footnotes}
+
+A footnote is for side issues. What everyone should know belongs in the text. Put the command right
+after the word or the full stop, without a space:
+
+\begin{verbatim}
+We have 12 new members.\footnote{As of
+  31 December 2026}
+\end{verbatim}
+
+You can use footnotes in the text, in lists, in headings and in tables with \code{long}. The
+contents leave them out. They are not possible in pictures, in charts, in short tables and in the
+headings of a table. Write their text into \code{source} there. Footnotes do not work in boxes
+either, that is, in notices, entries, key figures, signatures, large quotations and the lead of a
+chapter. The same goes for the square brackets after \command{item}. In the title of a chapter,
+footnotes are possible only with the chapter openings \code{plain} and \code{ring}.
+
+\section{Sources}
+
+You collect sources at the end in \code{thebibliography}. Each has a short name, which you refer to
+with \command{cite}. The 9 in the braces says how wide the numbers are. With ten or more sources,
+you write 99.
+
+\begin{verbatim}
+The guidelines ask for this~\cite{wcag}.
+…
+\begin{thebibliography}{9}
+  \bibitem{wcag} W3C (2023): Web Content
+    Accessibility Guidelines 2.2.
+    \url{https://www.w3.org/TR/WCAG22/}
+\end{thebibliography}
+\end{verbatim}
+
+With \verb|\cite[p.~5]{wcag}| you also name the page. A number always needs its source and the year.
+
+\section{Appendix}
+
+After \command{appendix}, chapters have letters instead of numbers, and \command{autoref} writes
+“Appendix~A”, for example. Everything else stays the same:
+
+\begin{verbatim}
+\appendix
+\chapter{All dates}
+\end{verbatim}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Most words need no command. This chapter shows what to do when a word is to stand
+  out, comes from another language or must not break.}]{Writing text}
+\label{ch:text}
+
+\section{Emphasis}
+
+Emphasise only a few words, or none of them will stand out.
+
+\begin{verbatim}
+The form must arrive \textbf{by 1~March}.
+The rules are in the \textit{Style Guide}.
+\marker{Our advice is free.}
+\end{verbatim}
+
+\command{textbf} sets an important word in Semibold, a stronger weight. \command{textit} sets titles
+of works in italics. \command{marker} puts yellow behind an important statement like a highlighter
+pen, at most once per paragraph.
+
+Screen readers usually do not say that a word is emphasised. So the sentence must be clear without
+the emphasis, too. Only links are underlined in our documents.
+
+\section{Other languages}
+\label{sec:foreign}
+
+A screen reader pronounces a German word correctly only if it is marked. This is what
+\command{foreign} is for, with the code of the language. In a German document, you mark English
+words with the shorter \command{en}.
+
+\begin{verbatim}
+We are in the \foreign{de}{Vereinsregister}.
+“\foreign{fr}{Liberté}” means “freedom”.
+\end{verbatim}
+
+Codes are, for example, \code{de} for German, \code{fr} for French and \code{tr} for Turkish. Do not
+mark the names of people and companies, nor foreign words that you find in an English dictionary.
+
+Our typefaces have Latin, Greek and Cyrillic letters, but no Arabic ones, for example. A PDF with
+missing characters does not pass the check.
+
+\section{Abbreviations}
+
+Explain an abbreviation when you use it for the first time: “the Web Content Accessibility
+Guidelines (WCAG)”. After that, the abbreviation is enough. With \command{abbr} you add the long
+form invisibly. Some screen readers read it out.
+
+\begin{verbatim}
+\abbr{WCAG}{Web Content Accessibility Guidelines}
+\end{verbatim}
+
+\section{Numbers that people type}
+
+People type some numbers by hand, such as a phone or an account number. \command{identifier} sets
+them in a typeface in which zero and~O are easy to tell apart, and so are one and small~l:
+
+\begin{verbatim}
+\identifier{DE00 1234 5678 9012 3456 78}
+\end{verbatim}
+
+It looks like this (invented number): \identifier{DE00 1234 5678 9012 3456 78}.
+
+\section{Spaces, dashes and quotation marks}
+\label{sec:typing}
+
+\autoref{tab:typing} shows the characters that matter when you type. The narrow space and the
+character \code{\textasciitilde} keep the line from breaking at this point. In details such as
+“No.~5”, “p.~12” and “10\,kg”, the template does this by itself.
+
+\begin{datatable}[
+  caption = {Spaces, dashes and quotation marks},
+  label   = tab:typing
+]{Xll}
+  What & In the code & In the PDF \\
+  Number and unit & \code{10\textbackslash,kg} & 10\,kg \\
+  Percentage & \code{16\textbackslash\%} & 16\% \\
+  Words that belong together & \code{28\textasciitilde June} & 28~June \\
+  Dash & \code{word – word} & word – word \\
+  Range & \code{pages 10–12} & pages 10–12 \\
+  Quotation marks & \code{“word”} & “word” \\
+  Quotation marks inside others & \code{‘word’} & ‘word’ \\
+\end{datatable}
+
+If your keyboard has no dash, type two hyphens in the text: \code{--} becomes a “–”. For the
+quotation marks “ and ”, you can type \code{``} and \code{''}.
+
+Do not use straight quotation marks like those of a typewriter. \code{"Yes"} becomes ”Yes” in the
+PDF, with the wrong mark at the start. LaTeX does not report this. So search for them before you
+hand the document over.
+
+\section{Hyphenation}
+
+The right edge of the text is ragged. The template divides words only where it has to, and only
+words with seven or more letters. In Easy Read, it never divides them.
+
+If LaTeX does not know a word, it sometimes divides it in the wrong place. With \command{-} you show
+where a single word may break. For the whole document, you write the words before
+\verb|\begin{document}|:
+
+\begin{verbatim}
+\babelhyphenation[british]{colour-blindness}
+…
+The data\-base contains all addresses.
+\end{verbatim}
+
+LaTeX then divides these words only in the places you have shown. A word with a hyphen breaks only
+after this hyphen. If you write \command{babelhyphen}\code{\{hard\}} instead, its parts may be
+divided, too.
+
+\section{Code}
+\label{sec:code}
+
+Within a sentence, set file names, commands and other code with \command{code}. A longer piece goes
+into the environment \code{verbatim}. There, every character counts as it is.
+
+\begin{verbatim}
+Open the file \code{bericht.tex}.
+The switch is called \verb|--self|.
+\end{verbatim}
+
+In \command{code}, you write the characters from \autoref{tab:characters} as in the text.
+\command{verb} takes everything between the two bars as it is. But it does not work in tables, nor
+within the braces of another command, such as in a heading, a footnote or a caption. Use
+\command{code} there.
+
+A line of \code{verbatim} holds 54~characters, in the editions \code{large} and \code{easy}
+about~40. A longer line breaks at a space, and a thin line at the edge shows this. A block is always
+on one page.
+
+\section{Formulas}
+\label{sec:formulas}
+
+A formula within a sentence goes between \command{(} and \command{)}. Between \command{[} and
+\command{]}, it gets a line of its own. With \command{mathalt} you add what a screen reader is to
+read out:
+
+\begin{verbatim}
+The area is \mathalt{a times b}{\(a \cdot b\)}.
+\mathalt{K equals L 1 divided by L 2}
+  {\[ K = \frac{L_1}{L_2} \]}
+\end{verbatim}
+
+Formulas made only of letters, digits and signs such as + or = do not need this, for example
+\(2 + 3 = 5\). For all others, the template warns you if the words are missing. A screen reader then
+reads out the LaTeX code.
+
+In a formula, put a comma between two digits into braces: \verb|\(1{,}500\)|. Otherwise there is a
+space after it. If you want the formula to have a number, use the environment \code{equation}
+instead of the square brackets.
+
+\section{Symbols and colours}
+\label{sec:icons}
+
+You call the symbols of our design system by their names. A symbol is never alone, because screen
+readers skip it. After it come \code{\textasciitilde} and the word: \icon{mail}~E-mail.
+
+\begin{verbatim}
+\icon{mail}~E-mail
+\icon{phone}~Phone
+\end{verbatim}
+
+You find all names in \autoref{sec:ref-icons}, along with the colours. With
+\verb|\textcolor{colour}{text}| you colour single words, but you rarely need this. Colour alone must
+never have a meaning. If an event is cancelled, it is not enough to write it in red. The word
+“cancelled” has to be there, too.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[short={Lists, boxes and quotations}, lead={Some things are easier to understand outside a
+  paragraph. Chapter~2 of the sample document shows what the elements look like.}]{Lists, boxes and
+  quotations}
+\label{ch:lists}
+
+\section{Lists}
+
+A list brings together things of the same kind. The sentence before it says what it is about.
+\code{itemize} gives it bullets, \code{enumerate} numbers. Use numbers when the order matters.
+
+\begin{verbatim}
+Please bring:
+\begin{itemize}
+  \item your identity card
+  \item documents:
+    \begin{itemize}
+      \item the application form
+      \item the last letter
+    \end{itemize}
+\end{itemize}
+\end{verbatim}
+
+Never type dashes and numbers by hand. Otherwise a screen reader does not know that a list starts
+and how many items it has.
+
+With \verb|\begin{enumerate}[start=4]| the numbers start at~4. With \verb|[resume=true]| a list goes
+on where the last one ended. Instructions with \code{steps} count as a list here, too.
+
+An item may also contain a picture, a table, a notice or a piece of code. They are indented with it.
+Give pictures and tables \code{here} for this (\autoref{sec:floats}).
+
+\section{Steps}
+
+\code{steps} is for instructions. Each step has a title and a large number. It may also contain
+several paragraphs, lists and pictures. Use this form only when there is a real sequence.
+
+\begin{verbatim}
+\begin{steps}
+  \step{Fill in the form}
+    Enter your name and your address.
+  \step{Send the form}
+    Send it by post or by e-mail.
+\end{steps}
+\end{verbatim}
+
+\section{Terms and details}
+
+Set a glossary, opening hours or contact details with \code{entries}. The term is on the left, the
+explanation on the right. Thin lines separate the entries.
+
+\begin{verbatim}
+\begin{entries}
+  \entry{Advice}{Tuesday, 4 to 6 pm}
+  \entry{Open meeting}{First Friday of the month}
+\end{entries}
+\end{verbatim}
+
+If the terms need more room, give the width: \verb|\begin{entries}[.4\linewidth]| makes the left
+column 40\% wide. For a list without lines, use \code{description}. There, the term goes into square
+brackets: \verb|\item[Advice]|.
+
+\section{Notices}
+\label{sec:notices}
+
+A notice interrupts the text and stands out. So use at most one per page.
+
+\begin{verbatim}
+\begin{notice}[type=warning]
+The lift is out of order until Friday.
+\end{notice}
+\end{verbatim}
+
+The five types differ in colour, symbol and word (\autoref{tab:notices}).
+
+\begin{datatable}[
+  caption = {The types of notices},
+  label   = tab:notices
+]{llX}
+  Type & Label & Meant for \\
+  \code{info} & Note & Additions that people can skip. This is the default. \\
+  \code{warning} & Warning & Things that can go wrong \\
+  \code{error} & Error & Something that has not worked \\
+  \code{success} & Done & Something that has worked \\
+  \code{important} & Important & Decisions and statements of the association \\
+\end{datatable}
+
+With \code{title}, the notice gets a heading. A notice is always on one page, and it cannot contain
+footnotes.
+
+\section{Key figures}
+
+Large numbers stand out. Up to four of them fit into \code{keyfigures}. Two or three stand side by
+side, four in two rows. With larger type, three stand one below the other. Each has three parts: the
+number, a short text and the source with its year. Without a source, the template reports an error.
+
+\begin{verbatim}
+\begin{keyfigures}
+  \keyfigure{7.8 million}
+    {people with severe disabilities lived
+     in Germany at the end of 2025.}
+    {Federal Statistical Office, 2026}
+\end{keyfigures}
+\end{verbatim}
+
+\section{Quotations}
+
+A short quotation goes in quotation marks within the sentence. With \code{quote}, a longer one gets
+a paragraph of its own. There, too, you type the quotation marks yourself.
+
+For a single strong sentence, there is \code{pullquote}. It is set in large type without quotation
+marks. The braces say who said it or where it comes from:
+
+\begin{verbatim}
+\begin{pullquote}{Home page of our website, 2026}
+\foreign{de}{Teilhabe darf nicht an einem
+  Bildschirm scheitern.}
+\end{pullquote}
+\end{verbatim}
+
+Quote only what somebody has really said or written.
+
+\section{Signatures}
+
+\code{signatures} leaves room to sign on paper. Two signatures go side by side.
+
+\begin{verbatim}
+\begin{signatures}
+  \signature{First name Surname}{Chair}
+  \signature[picture=pictures/signature]
+    {First name Surname}{Deputy chair}
+\end{signatures}
+\end{verbatim}
+
+With \code{picture} you add a picture of the signature. The template itself writes the alternative
+text “Signature of …”.
+
+\section{Easy Read}
+
+\foreign{de}{Leichte Sprache} is a much simplified form of German with rules of its own. Its English
+counterpart is Easy Read. If only a part of the document is written like this, set it with
+\code{easylanguage}. The type is larger there, and no word is divided. Each sentence starts on a new
+line. For this, you write \code{\textbackslash\textbackslash} at the end of the line.
+
+\begin{verbatim}
+\begin{easylanguage}
+You can phone us.\\
+We give you advice.\\
+The advice is free.
+\end{easylanguage}
+\end{verbatim}
+
+If the whole document is in Easy Read, use the option \code{edition=easy}. A text in Easy Read is
+only finished when people with learning difficulties have read and understood it.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Tables are for looking up and comparing values. For two numbers, a sentence is
+  enough.}]{Tables}
+\label{ch:tables}
+
+\section{Writing a table}
+
+You set tables with \code{datatable}. The square brackets contain the details, the braces the
+columns.
+
+\begin{verbatim}
+\begin{datatable}[
+  caption = {Advice sessions (invented numbers)},
+  label   = tab:advice
+]{Xrr}
+  Month & 2025 & 2026 \\
+  January & 8 & 11 \\
+  February & 10 & 9 \\
+\end{datatable}
+\end{verbatim}
+
+\begin{datatable}[
+  here,
+  caption = {Advice sessions (invented numbers)},
+  label   = tab:example
+]{Xrr}
+  Month & 2025 & 2026 \\
+  January & 8 & 11 \\
+  February & 10 & 9 \\
+\end{datatable}
+
+The title from \code{caption} says what the table shows. Separate the cells with \code{\&}, and end
+each row with \code{\textbackslash\textbackslash}. With \code{source} you name the source of the
+data below the table. The template sets lines and distances. It skips commands such as
+\command{hline}.
+
+\section{The columns}
+\label{sec:columns}
+
+Each letter in the braces stands for one column:
+
+\begin{entries}[.2\linewidth]
+  \entry{\code{l}}{Left-aligned, as wide as the longest entry. The text does not wrap.}
+  \entry{\code{r}}{Right-aligned with digits of the same width, for numbers}
+  \entry{\code{c}}{Centred, for short signs}
+  \entry{\code{X}}{Takes the room that is left. The text wraps. Several columns of this kind share
+    the room.}
+  \entry{\code{p\{30mm\}}}{As wide as you say. The text wraps.}
+  \entry{\code{M}}{As wide as the left margin, for the first column of a table with \code{wide}}
+\end{entries}
+
+Without \code{wide}, a table is as wide as the text. Usually, one column \code{X} for the text and
+\code{r} for each number are right.
+
+\section{Headings in tables}
+
+For each cell, a screen reader can name the heading of its row and of its column. To do so, it has
+to know where they are. By default, the template takes the first row and the first column. If this
+is not right, change \code{header-rows} or \code{header-columns}.
+
+\begin{verbatim}
+\begin{datatable}[header-rows=2,
+  caption={Members (invented numbers)}]{Xrrrr}
+  & \multicolumn{2}{c}{2025}
+  & \multicolumn{2}{c}{2026} \\
+  Town & Women & Men & Women & Men \\
+  Nuremberg & 12 & 9 & 14 & 11 \\
+\end{datatable}
+\end{verbatim}
+
+Here, two rows belong to the heading. With \command{multicolumn}, a cell spans several columns. If
+the first column is not a heading, write \code{header-columns=0}. The template does not allow a
+table without any headings.
+
+\section{Groups and totals}
+
+\command{groupheading} sets a subheading across the whole width. A row with \command{total} is set
+in Semibold below a strong line.
+
+\begin{verbatim}
+  \groupheading{Income} \\
+  Donations & 640.00 & 815.50 \\
+  \total Total & 640.00 & 815.50 \\
+\end{verbatim}
+
+\section{Wide and long tables}
+
+With \code{wide}, a table extends into the left margin. This helps with many columns. Use \code{M}
+for the first column: then the second column starts exactly where the text starts. \code{M} only
+gets wider for a very long word.
+
+\begin{verbatim}
+\begin{datatable}[wide,
+  caption={What we offer (invented example)}]{MXXr}
+  Offer & For whom & When & Places \\
+  Advice & Schools & Tuesday, 4 pm & 4 \\
+  Meeting & Everyone & Friday, 6 pm & 20 \\
+\end{datatable}
+\end{verbatim}
+
+If a table is taller than a page, it continues on the next one by itself. Its headings are repeated
+there. If a group continues, its subheading is repeated as well, with the word “continued”.
+
+With \code{long}, a short table may be divided, too. It then starts exactly where you write it.
+Together with \code{wide}, this works only if left and right pages are not mirrored
+(\autoref{sec:print}).
+
+\subsection{A page in landscape format}
+
+A page in landscape format has even more room. For this, you need the package \code{pdflscape} and
+the environment \code{landscape}:
+
+\begin{verbatim}
+\usepackage{pdflscape}  % before \begin{document}
+\begin{landscape}
+\begin{datatable}[here, caption={…}]{Xrrrrrrrrr}
+  …
+\end{datatable}
+\end{landscape}
+\end{verbatim}
+
+On screen, this page is the right way up. Do not put a heading on it: its number would touch the
+footer there.
+
+\section{Where tables and pictures go}
+\label{sec:floats}
+
+Pictures and short tables are not divided. If something no longer fits on the page, LaTeX puts it
+where there is room: at the top or bottom of a page, or on a page of its own. So there are no large
+gaps in the text.
+
+So refer to the table or the picture with \command{autoref}, and do not write “the following table”.
+If something has to stay exactly in its place, add \code{here}. Then there may be empty space at the
+end of the page. If there is another table shortly before it, use \code{here} for that one, too.
+Otherwise, Table~2 may come before Table~1. The same goes for pictures and charts.
+
+\command{newpage} starts a new page. Use it only at the very end.
+
+\section{What to watch out for}
+
+\begin{itemize}
+  \item The unit is at the top of the column, for example “Amount in euros”.
+  \item In the data, no cell stays empty. Write “not known” or “0”.
+  \item Tables are for data, not for text in several columns.
+  \item There are no cells across several rows. Repeat the value.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Every picture needs an alternative text. It replaces the picture for people who do
+  not see it.}]{Pictures and charts}
+\label{ch:pictures}
+
+\section{Adding a picture}
+
+Put the file into a folder \code{pictures} beside your document. \command{image} does the rest:
+
+\begin{verbatim}
+\image[
+  alt     = {Four people sit at a table},
+  caption = {Our first open meeting in May 2026},
+  source  = {Photo: First name Surname},
+  label   = fig:meeting
+]{pictures/meeting}
+\end{verbatim}
+
+Leave out the ending of the file name. LaTeX can read PDF, PNG and JPG. Use PDF for drawings and
+logos, JPG for photos and PNG for screenshots. Convert pictures in the format SVG to PDF first.
+
+A PDF from another program must contain its fonts. Almost all programs see to this themselves. If a
+font is missing, the template warns you. If the PDF has tags of its own, the template removes them
+when it adds the picture: a screen reader only reads out your alternative text, not the words in the
+picture.
+
+For print, a photo needs enough pixels, usually 300 per inch. A picture as wide as the text, that is
+130\,mm, should therefore be a good 1,500~pixels wide.
+
+Photos from an iPhone often have the colour profile Display~P3. LaTeX ignores it, and the colours
+look pale. Save such photos with the profile sRGB in an image editor first.
+
+\section{The alternative text}
+\label{sec:alt}
+
+The alternative text says in up to 80~characters what the picture tells people in this place. Do not
+describe every detail. This is how you find the right words:
+
+\begin{itemize}
+  \item Imagine that you are reading the text to someone on the phone. What would you say about the
+    picture?
+  \item Do not start with “Picture of” or “Photo of”. The screen reader already says that there is a
+    picture.
+  \item For a chart, write down its message. The values are in the text or in a table.
+  \item Name people only if they agree. Mention a disability only if it matters for the picture.
+\end{itemize}
+
+If 80~characters are not enough, explain the picture in the text beside it.
+
+Some pictures are only decoration. For these, write \code{decorative} instead of \code{alt}. The
+screen reader then skips them. If both are missing, the template reports an error.
+
+\section{Size and place}
+
+Without further details, a picture is as wide as the text. Only a very tall picture becomes
+narrower, so that it fits on the page with its caption. These keys change size and place:
+
+\begin{entries}
+  \entry{\code{width}}{A width of your own, for example \code{width=60mm} or
+    \code{width=.5\textbackslash linewidth} for half the width of the text}
+  \entry{\code{wide}}{The picture extends into the margin and is 163\,mm wide.}
+  \entry{\code{beside}}{The caption is beside the picture. This helps with pictures in portrait
+    format.}
+  \entry{\code{frame}}{A thin grey line around the picture, for example for screenshots with a white
+    edge}
+  \entry{\code{here}}{The picture stays exactly in this place.}
+\end{entries}
+
+The code for a narrow screenshot then looks like this:
+
+\begin{verbatim}
+\image[
+  beside, frame, width=.4\linewidth,
+  alt     = {Form with an error message},
+  caption = {The form names the error.}
+]{pictures/form}
+\end{verbatim}
+
+Why do pictures sometimes appear further on? You find the answer in \autoref{sec:floats}.
+
+\section{The caption}
+
+Everyone reads the caption. It says in up to 150~characters what the picture is about and does not
+repeat the alternative text. If it is long, use \code{short} to give a short version for the list of
+figures. \code{source} says where the picture comes from.
+
+\section{Bar charts}
+
+Bars are the quickest way to compare a few values. Each bar goes into \command{chartbar}, first the
+name, then the value. The two pairs of braces after the details are the headings of the columns.
+
+\begin{verbatim}
+\begin{barchart}[
+  caption = {Most questions came in May
+             (invented numbers)},
+  source  = {Source: records of our advice, 2026}
+]{Month}{Questions}
+  \chartbar{April}{18}
+  \chartbar{May}{42}
+  \chartbar{June}{25}
+\end{barchart}
+\end{verbatim}
+
+The title is above the chart and gives its message. The chart counts as a figure, so
+\command{autoref} writes “Figure”. Name and value are text beside the bar. That is why the chart is
+a table for screen readers and needs no alternative text.
+
+The longest bar fills the column. For shares, add \code{max=100}. Then the length is right in
+relation to the whole. Write values as in the text, for example \code{42\textbackslash\%} or
+\code{1,465.54}. Negative values are not possible; use a table for them. If the bars do not fit on
+one page, the chart continues on the next one.
+
+Make other charts with a program of your own, and add them as pictures. Then give the values in a
+table, too.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Slides show what you are talking about. You write what is on them, and the template
+  arranges it.}]{Talks}
+\label{ch:talks}
+
+\section{PowerPoint or LaTeX}
+
+In our association, slides are normally made in PowerPoint. LaTeX is worth it if you know it well
+and show formulas or code, for example. Both look the same. But LaTeX makes a PDF, and this has
+consequences:
+
+\begin{itemize}
+  \item A PDF program shows no live captions. If nobody writes down what you say, you need another
+    program for them.
+  \item In a video call, you share your screen. For a screen reader, this is only a picture. So send
+    the PDF to everyone at least one day before.
+  \item It is hard to change typeface and colours in a PDF. After the talk, also hand over a text
+    that people can adapt, such as a web page or a Word document.
+  \item There are no notes that only you can see. Write them in a document of their own.
+\end{itemize}
+
+The design system says what belongs on a slide and why, under
+\href{https://design.digitale-barrierefreiheit.org/digital/praesentationen}{\foreign{de}{%
+Präsentationen} (in German)}. It also tells you how to prepare and give a talk, under
+\href{https://design.digitale-barrierefreiheit.org/digital/vortraege}{\foreign{de}{Vorträge} (in
+German)}. Here you find out how to write the slides.
+
+\section{Your first talk}
+
+The class for talks is \code{dbftalk}. It needs a TeX~Live of December 2026 or newer. So bring yours
+up to date first (\autoref{sec:texlive}).
+
+Copy the folder \code{starter}, and open the file \code{vortrag.tex} in it. It is a talk in German
+with placeholders. You do not need the file \code{bericht.tex} for a talk. This small talk is
+complete:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = en-GB, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbftalk}
+\documentinfo{
+  title  = {Inclusion starts online},
+  author = {First name Surname},
+  slides = {https://example.org/talk}}
+\begin{document}
+\maketitle
+\begin{frame}{Two errors are especially common}
+  \begin{itemize}
+    \item type that is too pale
+    \item pictures without alternative text
+  \end{itemize}
+\end{frame}
+\closing{Taking part starts on your website}
+\end{document}
+\end{verbatim}
+
+Almost every slide is in the environment \code{frame}. The braces after it contain its title.
+\command{maketitle} sets the first slide, \command{closing} the last one.
+
+You do not choose a layout. It depends on what is on the slide: with a picture, for example, the
+text moves to the left. \autoref{fig:slides} shows which command makes which slide. The sample talk
+\code{sample/mustervortrag.pdf} shows these slides in full size, in German. You find its code beside
+it.
+
+\image[
+  wide,
+  alt     = {Twelve small slides, below each one the command or environment for it},
+  caption = {Slides of the sample talk and the commands that make them},
+  short   = {Slides and their commands},
+  label   = fig:slides
+]{pictures/slides}
+
+\section{Title slide, parts and closing slide}
+
+\subsection{Title slide}
+
+\command{maketitle} sets the first slide. The details for it are in \command{documentinfo}. Of the
+keys from \autoref{sec:info}, a talk knows \code{title}, \code{subtitle}, \code{author},
+\code{date}, \code{description} and \code{keywords}. Here, \code{author} says who is speaking. Talks
+also have four keys of their own:
+
+\begin{entries}
+  \entry{\code{occasion}}{The occasion, for example the name of a conference}
+  \entry{\code{slides}}{The address where your slides are. It appears on the first and on the last
+    slide. So everyone can read along on their own device from the start.}
+  \entry{\code{website}, \code{email}}{The addresses on the last slide. The default is the addresses
+    of the association.}
+\end{entries}
+
+Use a short address for \code{slides}, because many people type it. If there is none, write
+\verb|slides = {}|. Otherwise, the template warns you.
+
+\subsection{Parts}
+
+\command{section} starts a new part and sets a slide of its own for it. A ring on this slide shows
+how far the talk has got. From then on, the name of the part is above every title. If it is too long
+for this, give a short version in square brackets:
+
+\begin{verbatim}
+\section{Where the barriers are}
+\section[What helps]{What helps against barriers}
+\end{verbatim}
+
+Use two to four parts. With more than four, only the number in the ring shows where you are. A short
+talk needs no parts.
+
+\subsection{Closing slide}
+
+The last slide stays on the screen while people ask questions. So \command{closing} contains the
+sentence that they are to remember. You say “thank you”, but it is not on the slide. The template
+adds the addresses.
+
+More slides can follow after \command{closing}. You do not show them in the talk; people can read
+them later. As they do not belong to any part, use \code{part} to say what is above the title:
+
+\begin{verbatim}
+\begin{frame}[part={To read later}]{…}
+\end{verbatim}
+
+\section{Slides with content}
+
+\subsection{The title}
+
+The title is a whole sentence and says what the slide shows. So do not write “Common errors” but
+“Too little contrast is the most common error on home pages”. It has two lines at most, beside a
+picture three.
+
+No title appears twice. A screen reader reads it out when somebody goes to another slide, and so
+people know where they are. If a title is too long or appears twice, the template warns you.
+
+\subsection{Text and lists}
+
+Below the title, there are key words instead of whole sentences. You write lists as in a document
+(\autoref{ch:lists}). For terms with an explanation, use \code{description}. The template adds the
+colon after each term.
+
+\begin{verbatim}
+\begin{frame}{We do two things against barriers}
+  \begin{description}
+    \item[Explain] show where barriers are
+    \item[Advise] independent and non-profit
+  \end{description}
+\end{frame}
+\end{verbatim}
+
+The commands from \autoref{ch:text} also work on slides, for example \command{foreign},
+\command{abbr} and \command{mathalt}. For emphasis, use \command{textbf}.
+
+\subsection{Pictures}
+
+A picture fills the right half of the slide, and the text is on the left. There is room for one
+picture on each slide. The command is \command{image}, as in a document:
+
+\begin{verbatim}
+\begin{frame}{Many people cannot read pale type}
+  \image[
+    alt    = {Smartphone with a pale message},
+    source = {Photo: First name Surname}
+  ]{pictures/smartphone}
+  Left: too little contrast
+\end{frame}
+\end{verbatim}
+
+To make the picture fill its half, the template cuts something off on two sides. With \code{whole},
+the picture stays complete and is on a dark blue area. This suits drawings and logos. Show nothing
+important in the bottom eighth, because live captions can cover it.
+
+On slides, the alternative text can have up to 120~characters. What you write in \code{caption} and
+\code{source} appears in small type below the text. Pictures that are only decoration do not belong
+on a slide.
+
+\subsection{Charts}
+\label{sec:talk-charts}
+
+A chart backs up the title of the slide with numbers. The star after \command{chartbar} highlights
+the bar that the title is about:
+
+\begin{verbatim}
+\begin{frame}{The most common error is low contrast}
+  \begin{barchart}[
+    alt = {83.9\% of home pages have too little
+           contrast, 46.3\% have empty links.},
+    measured = {Share of home pages},
+    source = {Source: WebAIM Million 2026},
+    max = 100
+  ]{Error}{Share}
+    \chartbar*{Too little contrast}{83.9\%}
+    \chartbar{Empty link}{46.3\%}
+  \end{barchart}
+\end{frame}
+\end{verbatim}
+
+Unlike in a document, the chart is a picture for screen readers. So \code{alt} says what it shows,
+in up to 100~characters. All values are in a table on a slide of its own. The template adds this
+slide at the end of the talk and gives its number in the alternative text. You do not show it. It is
+for everyone who reads along on their own device.
+
+\begin{entries}
+  \entry{\code{measured}}{What was measured. This is below the chart, before the source.}
+  \entry{\code{max}}{The value at which a bar reaches the right edge, for shares 100}
+  \entry{\code{values-title}}{The title of the slide with all values}
+  \entry{\code{values=false}}{Leaves out this slide. Then give all values in \code{alt}.}
+\end{entries}
+
+\subsection{Tables, comparisons and code}
+
+You write a table with \code{datatable}, as in \autoref{ch:tables}. It has no title of its own,
+because the slide already has one. Below the table, there is room for \code{source}.
+
+With \code{comparison}, you put two things side by side. Each side gets a heading and a sample.
+\command{samplelink} looks like a link but leads nowhere.
+
+\begin{verbatim}
+\begin{frame}{A good link says where it leads}
+  \begin{comparison}
+    \side{Unclear}{\samplelink{Click here}}
+    \side{Clear}{\samplelink{Timetable of bus 45}}
+  \end{comparison}
+\end{frame}
+\end{verbatim}
+
+If you show code with \code{verbatim}, use the environment \code{frame*} instead of \code{frame},
+with the star at the beginning and at the end.
+
+\subsection{Room for sign language}
+
+With \code{interpreter}, a dark blue area on the right stays free. This is where the person appears
+who interprets into sign language, for example in a recording.
+
+\begin{verbatim}
+\begin{frame}[interpreter]{Four rules always help}
+\end{verbatim}
+
+\subsection{References to other slides}
+
+With \command{autoref}, you refer to a slide, for example “Slide~5”. You give the slide its name
+with \code{label}, after \command{section} with the command \command{label}:
+
+\begin{verbatim}
+\begin{frame}[label=links]{A good link …}
+\section{What helps against them}\label{help}
+\end{verbatim}
+
+\section{Key figures and quotations}
+
+A key figure and a quotation are each a slide of their own. So write them between two slides, not in
+\code{frame}:
+
+\begin{verbatim}
+\keyfigure{6.2 million}
+  {adults in Germany have difficulties
+   with reading and writing}
+  {Source: LEO study 2018}
+
+\begin{pullquote}{Motto of the disability movement}
+  “Nothing about us \\ without us”
+\end{pullquote}
+\end{verbatim}
+
+A key figure starts with the number. Then come the sentence that belongs to it and the source with
+its year. For a quotation, the first pair of braces says who it comes from. On slides, you type the
+quotation marks yourself. With \code{\textbackslash\textbackslash}, you decide where the line
+breaks.
+
+\section{How much fits on a slide}
+
+The type on a slide is large enough for the last row. So the template does not make it smaller when
+something does not fit, but warns you. Then shorten the text, or use a second slide. Only the title
+slide, the quotation and the comparison have a second, smaller size for longer texts.
+\autoref{tab:room} helps you when you write. Take the numbers as a guide, because an M is wider than
+an i.
+
+\begin{datatable}[
+  caption = {This is how much room a slide has},
+  label   = tab:room
+]{lX}
+  Slide & Room \\
+  Title slide & 2~lines of 15 characters, in smaller type 3~lines of 23 \\
+  New part & 2~lines of 17 characters \\
+  Title of a slide & 2~lines, about 75 characters in all \\
+  Text or list & 5~lines of 55 characters \\
+  Terms & 4~terms of 12 characters and explanations of 38 \\
+  With a picture & Title: 3~lines of 16 characters, text: 4~lines of 25 \\
+  With sign language & Title: 2~lines of 25 characters, also 4~terms and explanations of 20 \\
+  Chart & 6~bars, names of 24 characters \\
+  Key figure & Number: 5~characters and one word, sentence: 2~lines of 37 characters \\
+  Quotation & 2~lines of 13 characters, in smaller type 3~lines of 20 \\
+  Comparison & On each side 3~lines of 13 characters, in smaller type of 18 \\
+  Closing slide & 3~lines of 17 characters \\
+  Source & One line of 80 characters, beside a picture of 35 \\
+\end{datatable}
+
+\section{Light and dark slides}
+
+Slides are normally light. With \verb|\documentclass[dark]{dbftalk}|, all of them are dark. Use this
+if somebody in the audience needs dark slides, or if white is dazzling in a dark room. You cannot
+mix the two, because then even a single white slide would be a problem.
+
+\section{Showing, checking and handing over}
+
+For your talk, show the PDF in full screen. In Acrobat Reader, you switch this on with Ctrl+L, on a
+Mac with Cmd+L. The arrow keys turn the pages, and Esc ends it.
+
+Check the PDF before, like any other (\autoref{ch:check}). For talks, there are three more
+questions:
+
+\begin{itemize}
+  \item Read only the titles, one after the other. Do they tell your story?
+  \item Can you read everything from the last row?
+  \item Do you say everything that people see on the slides?
+\end{itemize}
+
+\section{If you know beamer}
+
+Many slides in LaTeX are made with \code{beamer}. This package does not work with tags. The LaTeX
+Project recommends \code{ltx-talk} instead~\cite{status}, and our template builds on it. You write
+many things as usual. This is different:
+
+\begin{itemize}
+  \item The title is always in the braces after \verb|\begin{frame}|. \command{frametitle} has no
+    effect.
+  \item Everything on a slide appears at once. \command{pause} and additions such as \code{<2->} do
+    not change this. There are no animations, because movement distracts from the content.
+  \item There are no designs as with \command{usetheme}.
+  \item \code{block}, \code{columns} and \code{figure} work, but do not suit our design. Use
+    \command{image}, \code{comparison} or \code{description}.
+\end{itemize}
+
+\code{ltx-talk} is new, and the LaTeX team still changes a lot in it. So also keep the finished PDF
+of a talk. If you make it again after an update of TeX~Live, look at every slide.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={The template takes care of the technical side. Whether a document is easy to
+  understand and whether the alternative texts are right depends on you.}]{Writing and checking for
+  accessibility}
+\label{ch:check}
+
+\section{What the template does}
+
+You do not have to worry about these things:
+
+\begin{itemize}
+  \item Headings, paragraphs, lists, tables, pictures, links and footnotes get their tags.
+  \item A screen reader reads everything in the order in which it is in the code.
+  \item It skips page numbers, running heads, lines and symbols.
+  \item The title and the language of the document are in the PDF file.
+  \item The headings become bookmarks that take people through the PDF.
+  \item Type size, line length and contrast follow our design system.
+\end{itemize}
+
+\section{What only you can do}
+\label{sec:author}
+
+Go through these questions before you hand over a document:
+
+\begin{itemize}
+  \item Does each heading say what its section is about?
+  \item Do the headings make sense on their own if you read only the contents?
+  \item Does each alternative text say what the picture is to tell people in this place?
+  \item Does each link name its target?
+  \item Are words in other languages marked?
+  \item Are abbreviations and technical terms explained when they first occur?
+  \item Do tables have suitable headings, and is no cell empty in the data?
+  \item Can people understand everything without colour, too?
+  \item Are the sentences short and the words familiar?
+\end{itemize}
+
+On the last point: about 6.2~million German-speaking adults aged 18 to 64 can read and write only to
+a limited extent. This is a result of the LEO study of 2018~\cite{leo}. They, too, should be able to
+understand our texts. Our sentences have up to 20~words on average. You find more on this in the
+design system under
+\href{https://design.digitale-barrierefreiheit.org/marke/sprache}{\foreign{de}{Sprache und Ton} (in
+German)}.
+
+\section{Checking with veraPDF}
+\label{sec:verapdf}
+
+The program veraPDF checks whether a PDF file follows the standard PDF/UA-1. It is free and runs on
+Windows, macOS and Linux. You get it from the \href{https://docs.verapdf.org/install/}{veraPDF
+website}. Before that, you need Java.
+
+\begin{steps}
+  \step{Start the program}
+    Open \code{verapdf-gui}, on Windows \code{verapdf-gui.bat}.
+  \step{Choose the PDF}
+    Click on “Choose PDF”, and pick your file. Set the list beside it to “PDF/UA-1”.
+  \step{Check}
+    Click on “Execute”. After that, “View HTML” shows you the report.
+\end{steps}
+
+The command line is faster, also for several files:
+
+\begin{verbatim}
+verapdf -f ua1 --format text bericht.pdf
+\end{verbatim}
+
+The answer starts with \screentext{PASS} if everything is right, and otherwise with
+\screentext{FAIL}. If veraPDF reports an error, the cause is often an additional package or a level
+of headings that was left out. Then look at the messages of LaTeX (\autoref{ch:trouble}).
+
+\section{Looking at it with PAC}
+
+PAC shows you what a screen reader learns about your PDF. The program is free and runs only on
+Windows. You get it from the \href{https://pac.pdf-accessibility.org/en/download}{PAC website}.
+
+Click on “Open document”, and choose your PDF. Under “Screen reader preview”, you see the content
+part by part with its tags. Check there whether headings, lists and alternative texts are right.
+“Logical Structure” shows all tags as a tree.
+
+\section{Listening with a screen reader}
+
+You learn most when you listen to your document. Open the PDF in a program that can read tags, on
+Windows for example in Adobe Acrobat Reader. Then start a screen reader.
+
+On the Mac, VoiceOver is part of the system. You switch it on and off with Cmd+F5, as
+\href{https://support.apple.com/en-gb/guide/voiceover/vo2682/mac}{Apple’s guide to VoiceOver} shows.
+
+NVDA for Windows is free. With single keys, you jump through the document. \autoref{tab:nvda} lists
+the most important ones; all others are in the
+\href{https://download.nvaccess.org/releases/stable/documentation/userGuide.html}{NVDA user guide}.
+
+\begin{datatable}[
+  here,
+  caption = {Keys in NVDA},
+  source  = {With the shift key, you go back. The NVDA key is usually the Insert key. Source: NVDA
+    user guide~\cite{nvda}},
+  label   = tab:nvda
+]{lX}
+  Key & Jumps \\
+  H & to the next heading \\
+  1 to 9 & to the next heading of this level \\
+  K & to the next link \\
+  L & to the next list \\
+  T & to the next table \\
+  G & to the next picture \\
+  NVDA key + F7 & to a list of all headings and links \\
+\end{datatable}
+
+Ask yourself these questions while you listen:
+
+\begin{itemize}
+  \item Do you hear all parts in a sensible order?
+  \item Do the headings take you to every place quickly?
+  \item Do you understand the pictures without looking at them?
+  \item Are foreign words pronounced correctly?
+\end{itemize}
+
+\section{What no program notices}
+
+A document that passes the test is not automatically accessible. To show this, we made a PDF with
+the seven mistakes from \autoref{tab:unnoticed}. veraPDF did not report any of them.
+
+\begin{datatable}[
+  here,
+  caption = {Seven mistakes that veraPDF does not report},
+  source  = {Source: our own test with veraPDF~1.30, December 2026},
+  label   = tab:unnoticed
+]{XX}
+  Mistake & The right way \\
+  A line with \command{textbf} serves as a heading. & \command{section} or \command{subsection} \\
+  A sentence in another language is not marked. & \command{foreign} \\
+  A link is called “here”. & The link names its target. \\
+  Only the colour says that an event is cancelled. & The word “cancelled” is there, too. \\
+  The alternative text is “Picture”. & It says what the picture tells people. \\
+  An important picture counts as decoration (\code{decorative}). & It has an alternative text. \\
+  A list is typed with dashes. & \code{itemize} \\
+\end{datatable}
+
+The best people to check a document are those who work with a screen reader, magnification or a
+braille display themselves. Ask them where they cannot go on.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Readers get the normal PDF. For the print shop, you make a file of its own from the
+  same text.}]{Handing over and printing}
+\label{ch:sharing}
+
+\section{Handing over the PDF}
+
+Everyone who reads on screen gets the normal version. Check it first, as \autoref{ch:check}
+describes. Give the file a name that says what is in it, such as \code{annual-report-2026.pdf}.
+
+If you put it on a website, name the format and the size in the link: “Annual report 2026 (PDF,
+1.2\,MB)”. Do not print the PDF “as a PDF” again, and do not merge it with other files. The tags
+easily get lost when you do this. Check the file again if another program has changed it.
+
+\section{The file for the print shop}
+\label{sec:print}
+
+For the print shop, you switch on the option \code{print}:
+
+\begin{verbatim}
+\documentclass[print]{dbfdoc}
+\end{verbatim}
+
+This is what changes:
+
+\begin{itemize}
+  \item Each page is 3\,mm larger than A4 at every edge, that is 216\,×\,303\,mm. Coloured areas and
+    pictures at the edge of a page fill these 3\,mm, too. So there is no white edge after cutting.
+  \item The PDF says where to cut. Print shops call A4 the trim size and the extra 3\,mm the bleed.
+  \item Left and right pages are mirrored: the wide margin is always on the outside.
+  \item Links have the colour of the text.
+\end{itemize}
+
+If every chapter is to start on the right as in a book, add \code{openright}. This leads to empty
+pages. If you want only the mirrored margins, for example for your own printer, \code{twoside} is
+enough.
+
+The normal version and the one for the print shop can come from the same text.
+\autoref{sec:several-editions} shows how this works.
+
+Before you place the order, ask the print shop:
+
+\begin{itemize}
+  \item The colours are mixed for screens (RGB). Does the print shop convert these colours itself?
+    Or does it ask for CMYK or PDF/X-4? \autoref{sec:cmyk} explains both.
+  \item Is the number of pages right? A stapled booklet needs a number that you can divide by four.
+  \item Which papers does the print shop offer? Matt paper does not reflect light. Choose paper of
+    at least 100\,g/m² (grams per square metre), so that the text on the back does not show through.
+  \item Which colour profile goes with this paper? You need this only for CMYK and PDF/X-4.
+\end{itemize}
+
+Order a proof on the same paper, and look at it page by page.
+
+\section{Colours in CMYK}
+\label{sec:cmyk}
+
+A screen mixes colours from red, green and blue light, RGB for short. A printing press mixes them
+from four inks: cyan (a light blue), magenta (a strong pink), yellow and black, CMYK for short. Some
+print shops convert the colours themselves. Others ask for CMYK or PDF/X-4. This is a standard for
+PDF files that go to a print shop. For CMYK and PDF/X-4, write:
+
+\begin{verbatim}
+\documentclass[print=cmyk]{dbfdoc}
+\end{verbatim}
+
+This changes everything that \code{print} changes. The template also calculates four ink values for
+every colour: the percentages of cyan, magenta, yellow and black. It does the same in drawings that
+you include as a PDF. There are more changes:
+
+\begin{itemize}
+  \item Black and grey text is printed with black ink only. This keeps even small letters sharp.
+  \item Links do not work, because PDF/X-4 forbids them. There are no bookmarks either. So give the
+    file only to the print shop.
+  \item Photos, screenshots and colour gradients stay in RGB. PDF/X-4 allows this, and the print
+    shop converts them. If the print shop wants photos in CMYK as well, convert the files in an
+    image editor first, and save them as JPG.
+\end{itemize}
+
+Ask the print shop to check the file. veraPDF cannot do this, because it does not support PDF/X-4.
+Does the print shop want another version of the standard, such as PDF/X-1a or PDF/X-3? Then ask
+whether PDF/X-4 is fine, too. The template does not make other versions.
+
+\subsection{The colour profile}
+
+The same mixture of the four inks looks different on every paper. A colour profile (ICC profile)
+describes how. By default, the template takes \code{FOGRA39L\_coated.icc}. This profile is for
+coated paper. Such paper has a thin layer that makes it smooth. It can be glossy or matt.
+
+If the print shop names “FOGRA39” or “ISO Coated v2”, this profile is the right one. If it names
+another one, put the file of that profile beside your document and enter the name of the file:
+
+\begin{verbatim}
+\documentclass[print=cmyk,
+  print-profile=PSOuncoated_v3_FOGRA52.icc]{dbfdoc}
+\end{verbatim}
+
+This example is for uncoated paper, that is, paper with a rough surface like the paper in a copier.
+Strong and dark colours look paler on it, including headings and text.
+
+You can find profiles on the \href{https://www.eci.org/doku.php?id=en:downloads}{download page of
+the European Color Initiative}. They come as a ZIP archive. Unpack it, and use the file ending in
+\code{.icc}.
+
+\subsection{Ink values of your own}
+
+For the colours of the logo and the navy of the headings, the design system gives ink values. They
+are in its section
+\href{https://design.digitale-barrierefreiheit.org/marke/farben\#druckfarben}{%
+\foreign{de}{Druckfarben} (in German)}. The template takes these values with every profile for
+FOGRA39. With other profiles, and for all other colours, it calculates the values itself.
+
+The values of the design system are still provisional. So check the colours in the proof. If the
+print shop has better values, write them before \verb|\begin{document}|:
+
+\begin{verbatim}
+\dbfdocprintcolor{dbf-ornament}{88,50,0,0}
+\end{verbatim}
+
+The first pair of braces contains the name of the colour (\autoref{tab:ref-colours}). The second
+contains the percentages of cyan, magenta, yellow and black. The example shows the blue of the logo
+with the values of the design system.
+
+The file ending in \code{.log} lists the ink values of all colours in your document. Search it for
+\screentext{The inks for the colours}. There is a line like this for every colour:
+
+\begin{verbatim}
+C100 M60  Y0   K50   difference 0.5  dbf-heading
+\end{verbatim}
+
+Y is yellow, and K is black. The number after \code{difference} says how much the printed colour
+differs from the one on the screen. Up to~2, hardly anybody notices. If the number is higher, look
+closely at this colour in the proof. For black and grey, the line says \screentext{black ink only}
+instead.
+
+\section{Rights in typefaces, logo and pictures}
+
+You may pass on a PDF that contains the typeface Facit. You never pass on the files of the typeface
+(\autoref{sec:facit}). Inter, Literata and JetBrains Mono have free licences.
+
+You may use the code of the template under the MIT licence, the sample document and the manual under
+CC~BY~4.0. The name, the logo and the motifs are excluded from this: you may use them only for
+documents of the association. If you write something for others with the template, you need title
+pages of your own without the logo.
+
+For every picture, you have to know who made it and what you may do with it. Name this person in
+\code{source} or \code{credit}. If people can be recognised, ask them first whether you may publish
+the picture.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Almost every error has a simple cause. This chapter explains what the messages mean
+  and what you do then.}]{Solving problems}
+\label{ch:trouble}
+
+\section{Reading a message}
+
+Two lines are usually enough for you to understand an error:
+
+\begin{verbatim}
+! Undefined control sequence.
+l.38 This is \textbg
+                    {the} preface.
+\end{verbatim}
+
+After the exclamation mark, you read what is wrong: there is no such command. After \code{l.} comes
+the number of the line, here~38. The line breaks exactly where LaTeX did not know how to go on. The
+command should have been \command{textbf}.
+
+On the command line, LaTeX stops at an error and shows a question mark. Type \code{x} and press
+Enter to end the run. Always correct the first error first. The next ones are often only its
+consequences.
+
+If LaTeX only shows an asterisk, \verb|\end{document}| is missing at the end of the file. Type it
+and press Enter, and LaTeX finishes its run. Then add the line to the file.
+
+If you cannot find the place, write \verb|\end{document}| further up. LaTeX skips everything after
+it. If the message is gone then, the error is further down.
+
+\section{Messages of the template}
+
+Most messages of the template contain the word \code{dbfdoc}, for talks the word \code{dbftalk}.
+Where \autoref{tab:messages} has three dots, the message names something from your document, for
+example a heading.
+
+\begin{datatable}[
+  long,
+  caption = {Messages of the template},
+  label   = tab:messages
+]{p{56mm}X}
+  Message & Cause and solution \\
+  \groupheading{Setting up} \\
+  \screentext{This class needs LuaLaTeX.} & Your editor starts another program. Change its settings
+    (\autoref{sec:editor}). \\
+  \screentext{The document does not ask for an accessible PDF.} & \command{DocumentMetadata} is
+    missing, is not at the very top or does not contain \code{tagging=on} (\autoref{sec:metadata}).
+    \\
+  \screentext{This class speaks German and English only, not "…".} & Enter \code{en-GB} or
+    \code{de-DE}, for example, for \code{lang} (\autoref{sec:language}). \\
+  \screentext{The document has no title.} & Enter \code{title} in \command{documentinfo}. \\
+  \screentext{The typeface Facit was not found, so the document is set in Inter.} & This is not
+    an error. If you have Facit, put its files in the right place (\autoref{sec:facit}). \\
+  \screentext{Literata is not for large type and Leichte Sprache; the edition "…" is set without
+    serifs.} & This is only a warning. Use \code{font=literata} only in the normal edition. \\
+  \groupheading{Headings} \\
+  \screentext{The heading "…" leaves out a level.} & Such a PDF breaks the standard. Use the next
+    higher level, for example \command{section} instead of \command{subsection}. \\
+  \screentext{The first heading is a section, so there cannot be the chapter "…".} & Start with a
+    chapter right from the beginning, or use only sections in the whole document. \\
+  \screentext{This class has no parts. Divide the document with \textbackslash chapter.} & There is
+    no \command{part}. Use chapters. \\
+  \groupheading{Pictures and formulas} \\
+  \screentext{The picture "…" has no alternative text.} & Add \code{alt}. If the picture is
+    only decoration, use \code{decorative}, for \command{includegraphics} \code{artifact}
+    (\autoref{sec:alt}). \\
+  \screentext{The label "…" needs a caption.} & Add \code{caption}, for tables and charts as well.
+    Without it, there is no number that you can refer to. \\
+  \screentext{The chapter "…" needs a picture and its alternative text.} & The chapter opening
+    \code{picture} needs \code{picture} and \code{alt}. \\
+  \screentext{This title page needs a picture and its alternative text.} & Enter \code{picture} and
+    \code{alt} in \command{documentinfo}. \\
+  \screentext{The picture "…" does not contain its font ….} & This is only a warning, but the file
+    does not meet PDF/UA like this. Save the PDF again in the program that it comes from, and embed
+    the fonts. \\
+  \screentext{The formula "…" has no words.} & This is only a warning. With \command{mathalt}, add
+    what a screen reader is to read out (\autoref{sec:formulas}). \\
+  \groupheading{Tables, numbers and quotations} \\
+  \screentext{The table "…" has no header cells.} & \code{header-rows} or \code{header-columns} must
+    be at least~1. \\
+  \screentext{This table has no header cells.} & You have used \code{tabular}. Use \code{datatable}
+    instead. \\
+  \screentext{A table with the option long cannot be wide if the document is printed on both sides
+    on line ….} & This is only a warning. The table becomes as wide as the text. \\
+  \screentext{The chart cannot show the value "…".} & A bar needs a number that is not negative.
+    Otherwise use a table. \\
+  \screentext{The key figure "…" needs its source and year.} & Write the source into the third pair
+    of braces of \command{keyfigure}. \\
+  \screentext{Up to four key figures belong together, not …. Take a table for more.} & Leave out
+    some of the numbers, or use a table. \\
+  \screentext{A large quotation needs its source.} & In the braces after
+    \code{\textbackslash begin\{pullquote\}}, write who said this or where it comes from. \\
+  \groupheading{Footnotes, entries and boxes} \\
+  \screentext{A footnote cannot stand here.} & For pictures, charts and tables, write its text into
+    \code{source}, otherwise into the paragraph (\autoref{sec:footnotes}). \\
+  \screentext{A footnote cannot stand in the header of a table.} & Use \code{source}, or put the
+    footnote into a row below. \\
+  \screentext{The environment entries contains text outside the braces of \textbackslash entry.} &
+    Put the term into the first pair of braces of \command{entry} and the explanation into the
+    second. \\
+  \screentext{A box is taller than the page.} & A notice, a piece of code or a picture with its
+    caption is taller than a page. Split it, or shorten the text. \\
+  \screentext{There is no room for notes in the margin.} & There is no \command{marginpar}. Use a
+    footnote or a notice. \\
+  \groupheading{Files for the print shop} \\
+  \screentext{The colour profile "…" was not found.} & Put the file of the profile beside your
+    document. \code{print-profile} must contain exactly its name (\autoref{sec:cmyk}). \\
+  \screentext{This class cannot read the colour profile "…".} & The profile is not for CMYK, or it
+    has the wrong format. Ask the print shop for an ICC profile of version~2 for CMYK. \\
+  \screentext{The option print=cmyk does not work with PDF 2.0.} & Write \code{pdfversion=1.7} and
+    \code{pdfstandard=ua-1} into \command{DocumentMetadata}. \\
+  \screentext{The option print-profile needs print=cmyk.} & This is only a warning. A colour profile
+    only works with \code{print=cmyk}. Add this option, or delete \code{print-profile}. \\
+  \screentext{"…" does not name four inks.} & \command{dbfdocprintcolor} needs four numbers from 0
+    to 100, separated by commas. \\
+  \screentext{The picture "…" stays red, green and blue. So the file does not follow PDF/X-4.} & The
+    template cannot read the PDF of this picture. It may have a password. Save the picture as a PDF
+    again in the program that it comes from, without a password. \\
+\end{datatable}
+
+\section{Messages for talks}
+
+If an alternative text, a source or the title of the talk is missing, the template reports this as
+in a document. \autoref{tab:talk-messages} lists the messages that appear only for talks.
+
+\begin{datatable}[
+  long,
+  caption = {Messages for talks},
+  label   = tab:talk-messages
+]{p{56mm}X}
+  Message & Cause and solution \\
+  \groupheading{Setting up} \\
+  \screentext{This class needs LaTeX of June 2026 or newer.} & Bring your TeX~Live up to date
+    (\autoref{sec:texlive}). \\
+  \screentext{The talk does not say where its slides are.} & This is only a warning. Enter the
+    address for \code{slides} in \command{documentinfo}. If there is none, write
+    \code{slides=\{\}}. \\
+  \groupheading{Structure} \\
+  \screentext{The talk has no title slide.} & Write \command{maketitle} before the first slide. \\
+  \screentext{There is text between two slides.} & Everything that people are to see is on a
+    slide, so usually in \code{frame}. \\
+  \screentext{There is a slide inside the slide ….} & \command{section}, \command{keyfigure},
+    \command{closing} and \code{pullquote} are slides of their own. Write them after
+    \code{\textbackslash end\{frame\}}. \\
+  \screentext{The talk has only one part.} & This is only a warning. Use two to four parts, or
+    delete \command{section}. \\
+  \screentext{Every part of a talk has a number, so \textbackslash section* does not exist.} &
+    Delete the star. \\
+  \screentext{A talk has parts and slides, but no ….} & Talks have no levels below the part. Use a
+    slide of its own instead. \\
+  \groupheading{Titles} \\
+  \screentext{The slide … has no title.} & Write it into the braces after
+    \code{\textbackslash begin\{frame\}}. \\
+  \screentext{The slides … and … have the same title, "…".} & Give each slide a title of its own. \\
+  \screentext{The title "…" has … lines. There is room for ….} & Shorten the title
+    (\autoref{tab:room}). \\
+  \screentext{The words "…" above the title need more than one line.} & Give the part a short
+    version: \code{\textbackslash section[short]\{long\}} \\
+  \groupheading{Text} \\
+  \screentext{The slide "…" is too full, by … points.} & Shorten the text, or turn it into two
+    slides. \\
+  \screentext{The words "…" need more than … lines.} & Shorten them. The type must not get any
+    smaller here. \\
+  \screentext{The number "…" is wider than the slide, so it has become smaller.} & Round the number.
+    Write “6.2 million”, for example. \\
+  \screentext{Code needs a frame with a star.} & Use the environment \code{frame*} for slides with
+    \code{verbatim}. \\
+  \screentext{\textbackslash pause has no effect: the class shows every slide at once.} & Delete
+    the command, or make two slides. \\
+  \screentext{There are no footnotes on slides.} & Name the source with \command{source}. \\
+  \groupheading{Pictures, charts and comparisons} \\
+  \screentext{The alternative text "…" has … characters.} & Shorten it to 120~characters or fewer.
+    \\
+  \screentext{The picture "…" cannot stand here.} & There is room for only one picture on a slide.
+    It goes directly into \code{frame}, not into a list. \\
+  \screentext{A picture and the room for sign language do not fit on one slide.} & Leave out the
+    picture or \code{interpreter}. \\
+  \screentext{The chart has no alternative text.} & Add \code{alt} (\autoref{sec:talk-charts}). \\
+  \screentext{There is no room for a chart here.} & A chart needs a slide without a picture. It goes
+    directly into \code{frame}, not into a list. \\
+  \screentext{The chart has … bars. There is room for six.} & Put small values together, or show
+    some of them on another slide. \\
+  \screentext{The name "…" is too long for the chart.} & Shorten it to about 24~characters. \\
+  \screentext{A comparison has two sides, not ….} & For more than two things, use a table or a
+    chart. \\
+\end{datatable}
+
+\section{Messages of LaTeX}
+
+These messages of LaTeX are common. \autoref{tab:latex-messages} names the most likely cause of
+each.
+
+\begin{datatable}[
+  long,
+  caption = {Common messages of LaTeX},
+  label   = tab:latex-messages
+]{p{56mm}X}
+  Message & Cause and solution \\
+  \groupheading{Typing errors in the text} \\
+  \screentext{Undefined control sequence.} & A command is misspelt or belongs to a package that is
+    not loaded. \\
+  \screentext{Environment … undefined.} & The name after \command{begin} is misspelt. \\
+  \screentext{Command … already defined.} & This command exists already. Give your own command
+    another name. \\
+  \screentext{Missing \$ inserted.} & The text contains \code{\_} or \code{\textasciicircum}. Write
+    \code{\textbackslash\_} (\autoref{tab:characters}). \\
+  \screentext{Misplaced alignment tab character \&.} & The text contains \code{\&}. Write
+    \code{\textbackslash\&}. \\
+  \screentext{You can't use `macro parameter character \#' in horizontal mode.} & The text contains
+    \code{\#}. Write \code{\textbackslash\#}. \\
+  \screentext{Paragraph ended before … was complete.} or\newline
+    \screentext{File ended while scanning use of …} & A brace is not closed. If the message contains
+    \code{dollar}, a \code{\$} in the text has no backslash. \\
+  \screentext{Too many \}'s.} & There is one closing brace too many. \\
+  \screentext{\textbackslash begin\{…\} on input line … ended by \textbackslash end\{…\}.} & An
+    environment has no \command{end}, or two of them overlap. \\
+  \screentext{Something's wrong--perhaps a missing \textbackslash item.} & A list contains text
+    before the first \command{item}. \\
+  \screentext{There's no line here to end.} & There is no text before
+    \code{\textbackslash\textbackslash}. Delete it. An empty line is enough for a new paragraph. \\
+  \screentext{\textbackslash verb illegal in argument.} or\newline
+    \screentext{TeX capacity exceeded, sorry} & There is a \command{verb} within the braces of
+    another command, often in a heading. Use \command{code}. \\
+  \screentext{Missing character: There is no … in font …!} & The typefaces do not have this
+    character. Use another one or a symbol with \command{icon}. \\
+  \groupheading{Tables} \\
+  \screentext{Extra alignment tab has been changed to \textbackslash cr.} & A row has more
+    cells than the table has columns, or the \code{\textbackslash\textbackslash} before it is
+    missing. \\
+  \screentext{Illegal pream-token} & The columns contain a letter that does not exist there
+    (\autoref{sec:columns}). \\
+  \screentext{Misplaced \textbackslash noalign.} & Delete \command{cline} and similar commands. The
+    template draws the lines. \\
+  \screentext{X Columns too narrow (table too wide)} & There is no room left for the columns
+    \code{X}. Use \code{X} for other columns with long text, too. \\
+  \groupheading{Keys and options} \\
+  \screentext{The key '…' is unknown and is being ignored.} & The key is misspelt. All of them are
+    in \autoref{ch:reference}. \\
+  \screentext{Key '…' accepts only a fixed set of choices.} & The value is misspelt. \\
+  \screentext{Illegal unit of measure (pt inserted).} & A length has no unit. Write \code{60mm}, for
+    example. \\
+  \screentext{Unused global option(s):} & An option of \command{documentclass} is misspelt, or
+    only its value is there. \\
+  \screentext{Option clash for package …} & The template loads it already. Delete your line with
+    \command{usepackage}. \\
+  \groupheading{Files and references} \\
+  \screentext{File `dbfdoc.cls' not found.} & LaTeX does not find the template
+    (\autoref{sec:place}). \\
+  \screentext{File `…' not found.} & Compare name and folder of the file, also capital and small
+    letters. \\
+  \screentext{Unknown graphics extension: …} & LaTeX cannot read this format. Convert the picture to
+    PDF, PNG or JPG. \\
+  \screentext{String contains an invalid utf-8 sequence.} & Save the file in your editor with the
+    encoding UTF-8. \\
+  \screentext{Reference `…' on page … undefined} & No \command{label} has this name, or LaTeX has
+    to run once more. \\
+  \screentext{Label `…' multiply defined.} & Two places have the same name. Rename one of them. \\
+  \screentext{You have requested release `…' of LaTeX, …} & Your TeX~Live is too old
+    (\autoref{sec:texlive}). \\
+  \groupheading{Structure and pages} \\
+  \screentext{Missing \textbackslash begin\{document\}.} & This line is missing, or there is text
+    before it. \\
+  \screentext{job aborted, no legal \textbackslash end found} & At the end of the file,
+    \code{\textbackslash end\{document\}} is missing. \\
+  \screentext{Parent-Child ':Document' --> ':Caption'.} & The document has no heading. It needs at
+    least one. \\
+  \screentext{Overfull \textbackslash hbox} & A word is too long. Rephrase it, or show with
+    \command{-} where it may break. \\
+  \screentext{Overfull \textbackslash vbox} or\newline
+    \screentext{Float too large for page by …} & Something is taller than the page, for example a
+    row of a table with a lot of text. Shorten or split the text. \\
+\end{datatable}
+
+\section{When the PDF does not look as expected}
+
+Not every problem comes with a message:
+
+\begin{entries}[.36\linewidth]
+  \entry{The end of a line is missing.}{There is a percent sign without a backslash. LaTeX has
+    skipped the rest of the line.}
+  \entry{A sentence has lost its spaces.}{There are two dollar signs without a backslash. LaTeX
+    takes the text between them for a formula. Write \code{\textbackslash\$}.}
+  \entry{A picture is further on.}{This is intended: this way, there are no large gaps in the text.
+    With \code{here}, the picture stays where it is (\autoref{sec:floats}).}
+  \entry{The bottom of a page is empty.}{The next box, the next table or the next heading no longer
+    fitted on it.}
+  \entry{There is “??” instead of a number.}{Let LaTeX run once more. If the question marks stay,
+    the name in the reference is wrong.}
+  \entry{The contents are empty or out of date.}{Let LaTeX run once more. \code{latexmk} does this
+    by itself.}
+  \entry{Some letters look odd.}{Delete lines with \code{fontenc} or with packages for typefaces.}
+\end{entries}
+
+\section{Tidying up auxiliary files}
+
+After an error, there is sometimes something wrong in the auxiliary files. LaTeX then reports errors
+that you have already corrected. Delete the auxiliary files, and make the PDF again:
+
+\begin{verbatim}
+latexmk -C bericht
+latexmk bericht
+\end{verbatim}
+
+After an error, \code{latexmk} may also say: \screentext{Nothing to do for 'bericht.tex'.} This
+happens when you have corrected the error outside the file, for example by installing the template.
+With \code{latexmk -g bericht} you start a new run all the same.
+
+\section{Packages that do not fit}
+\label{sec:packages}
+
+Tags are new in LaTeX, and many packages are not ready for them. The LaTeX team keeps a
+\href{https://latex3.github.io/tagging-project/tagging-status/}{status list of all packages}.
+\autoref{tab:packages} names some that were incompatible in December 2026 and what to use instead.
+
+\begin{datatable}[
+  caption = {Packages that you should do without},
+  source  = {Source: LaTeX Project~\cite{status}},
+  label   = tab:packages
+]{p{54mm}X}
+  Package & Use instead \\
+  \code{beamer} & The class \code{dbftalk} (\autoref{ch:talks}) \\
+  \code{caption}, \code{subcaption} & \command{image} and \code{datatable} with \code{caption} \\
+  \code{wrapfig}, \code{sidecap} & \command{image} with \code{beside} \\
+  \code{multirow}, \code{tabularray} & \code{datatable}, for several pages with \code{long} \\
+  \code{framed}, \code{fancybox}, \code{mdframed} & \code{notice} \\
+  \code{soul}, \code{ulem} & \command{marker} or \command{textbf} \\
+  \code{minted} & \code{verbatim} \\
+  \code{paralist} & \code{itemize} and \code{enumerate} \\
+  \code{pgfplots} & \code{barchart}, or the chart as a picture \\
+  \code{pdfpages} & Hand over the other file separately \\
+  \code{todonotes} & Notes after a percent sign \\
+\end{datatable}
+
+A package often loads without an error, and veraPDF reports nothing. But the tags can be wrong. So
+check them with PAC for every new package.
+
+The template itself loads \code{amsmath}, \code{array}, \code{babel}, \code{fontspec},
+\code{geometry}, \code{graphicx}, \code{hyperref}, \code{longtable}, \code{microtype},
+\code{tabularx}, \code{unicode-math} and \code{xcolor}. You need no line of your own for them. The
+package \code{amssymb} causes an error; most of its signs work without it.
+
+Many instructions on the internet are for pdfLaTeX. Leave out the lines with \code{inputenc},
+\code{fontenc} and \code{babel}, as they lead to errors.
+
+\section{Reporting an error of the template}
+
+If the error is in the template, write to us in English or German. You can do this on
+\href{https://github.com/digitale-barrierefreiheit/tex/issues}{GitHub} or at
+\href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}. Give us
+the message, and send a small document that shows the error.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={This chapter is for everyone who works on the template itself. You do not need it to
+  write documents.}]{Looking after the template}
+\label{ch:maintenance}
+
+\section{What each file is for}
+
+\autoref{tab:files} shows the files and folders of the template. The code is divided into sections
+and has comments in English. It never contains colours or sizes of the design system directly; they
+come from the files whose names end in \code{-tokens.tex}.
+
+\begin{datatable}[
+  caption = {The files of the template},
+  label   = tab:files
+]{p{52mm}X}
+  File or folder & Content \\
+  \groupheading{In the folder \code{dbf}} \\
+  \code{dbfdoc.cls} & The class for documents \\
+  \code{dbftalk.cls} & The class for talks \\
+  \code{dbfcommon.sty} & What both classes share \\
+  \code{dbfstart.sty} & Checks first whether an accessible PDF is possible. \\
+  \code{dbfcommon-tokens.tex} & Colours and sizes, also the ink values \\
+  \code{dbftalk-tokens.tex} & Sizes and colours of the slides \\
+  \code{dbfcommon-pictures.lua} & Removes the tags from PDF pictures. \\
+  \code{dbfdoc-cmyk.lua} & Converts colours to CMYK. \\
+  \code{dbfcommon.lua}, \code{dbfdoc.lua}, \code{dbftalk.lua} & Other helper functions \\
+  \code{assets} & Logo, motifs and symbols as PDF \\
+  \code{literata} & The typeface Literata with its licence \\
+  \groupheading{Beside it} \\
+  \code{scripts} & Programs that take over the design system \\
+  \code{starter} & The start for new documents and talks \\
+  \code{sample}, \code{manual} & Sources, drawings and PDF files \\
+\end{datatable}
+
+\section{Taking over changes of the design system}
+
+If the design system changes a colour, a size, the logo or a symbol, you make the files again. You
+never change them by hand.
+
+\begin{steps}
+  \step{Put the folders side by side}
+    The folder \code{design-system} is beside the folder of the template and up to date.
+  \step{Start the script}
+    Change to the main folder of the template, and call \code{texlua scripts/build-assets.lua}. If
+    the design system is somewhere else, write its place after it. The script also needs the program
+    Node.js.
+  \step{Look at the changes}
+    The same input leads to the same files. So Git shows you only what has really changed.
+  \step{Check everything}
+    Make the documents and talks again, and check them (\autoref{sec:tests}).
+\end{steps}
+
+\section{Checking after every change}
+\label{sec:tests}
+
+A small change can have an effect in a completely different place. So check every time:
+
+\begin{enumerate}
+  \item Make the sample document, the sample talk, both files in the folder \code{starter} and both
+    manuals. LaTeX reports no errors and no warnings.
+  \item Look at every page, also in the editions \code{clear}, \code{large} and \code{easy}, and at
+    every slide with \code{dark}, too.
+  \item Check every PDF with veraPDF (\autoref{sec:verapdf}).
+  \item If you have changed something in the file for the print shop, have a PDF with
+    \code{print=cmyk} checked by a print shop. veraPDF does not support PDF/X-4.
+  \item Look at the tags with PAC if you have changed the structure.
+  \item Repeat this with the oldest TeX~Live that is still in use. Talks need at least the one of
+    December 2026.
+\end{enumerate}
+
+\begin{verbatim}
+cd sample
+latexmk musterdokument mustervortrag
+cd ../starter
+latexmk bericht vortrag
+cd ../manual
+latexmk handbuch manual
+verapdf -f ua1 --format text handbuch.pdf manual.pdf
+\end{verbatim}
+
+\section{A new TeX Live}
+
+There is a new TeX~Live every year, and the LaTeX team is still working on the tags. Something that
+the template builds on can change. This happens most often to \code{ltx-talk}, the basis of
+\code{dbftalk}. So check the template after each update, too. You find news on the
+\href{https://latex3.github.io/tagging-project/}{website of the LaTeX Tagged PDF Project}.
+
+\section{Changing the manual and the samples}
+
+Is there a new command or a new key? Then add it in three places: in the sample document or the
+sample talk, in \autoref{ch:reference} of this manual and in the German version \code{handbuch.tex}.
+Both versions have the same structure. The drawings are in \code{manual/pictures}. You make them
+again there with \code{latexmk}.
+
+\section{Publishing a new version}
+
+Only a release on GitHub brings a change to everyone. The design system always links to the latest
+release. So keep the names of the files.
+
+\begin{steps}
+  \step{Enter the number}
+    The number and the date are at the beginning of each class and each package. The number is also
+    in the imprint of both manuals.
+  \step{Make the PDF files}
+    Make all PDF files again with the typeface Facit, and check them (\autoref{sec:tests}).
+  \step{Mark the version}
+    Push everything to GitHub, and give this state its number, for example \code{v0.2.0}. Pack the
+    ZIP file from it.
+  \step{Publish}
+    Create a release with this number on GitHub. Attach five files: the ZIP file, both manuals, the
+    sample document and the sample talk.
+\end{steps}
+
+\begin{verbatim}
+git tag v0.2.0
+git push origin main v0.2.0
+git archive --prefix=dbf-latex/ \
+  --output=dbf-latex.zip v0.2.0
+gh release create v0.2.0 dbf-latex.zip \
+  manual/handbuch.pdf manual/manual.pdf \
+  sample/musterdokument.pdf sample/mustervortrag.pdf
+\end{verbatim}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\appendix
+
+\chapter{All commands, options and keys}
+\label{ch:reference}
+
+Commands start with a backslash, environments do not. The name of an environment goes into
+\verb|\begin{…}| and \verb|\end{…}|, the content in between. A key without a value is a switch: if
+you name it, it is on.
+
+\section{Options}
+\label{sec:ref-options}
+
+Options go into the square brackets of \command{documentclass}. In the second column, the default
+comes first.
+
+\begin{datatable}[
+  here,
+  caption = {Options of the template},
+  label   = tab:ref-options
+]{lp{58mm}X}
+  Option & Values & Effect \\
+  \code{edition} & \code{normal}, \code{clear}, \code{large}, \code{easy} & Type size \\
+  \code{font} & \code{facit}, \code{inter}, \code{literata} & Typeface \\
+  \code{facit-path} & empty or a folder & Place of Facit \\
+  \code{title} & \code{white}, \code{navy}, \code{picture}, \code{official}, \code{compact} &
+    Title page \\
+  \code{chapter} & \code{plain}, \code{ring}, \code{band}, \code{navy}, \code{picture} &
+    Chapter opening \\
+  \code{print} & off, on or \code{cmyk} & File for the print shop \\
+  \code{print-profile} & \code{FOGRA39L\_coated.icc} or another file & Colour profile for
+    \code{print=cmyk} \\
+  \code{twoside} & off or on & Mirrored pages \\
+  \code{openright} & off or on & Chapters start on the right. \\
+\end{datatable}
+
+\code{print} and \code{openright} also switch on \code{twoside}. You can change \code{title} and
+\code{chapter} later, too, for example with \verb|\dbfdocsetup{chapter=band}|. You find what applies
+to talks in \autoref{sec:ref-talks}.
+
+\section{The document}
+
+\command{documentinfo} goes before \verb|\begin{document}|. Only the title is required, for the
+title page \code{picture} also \code{picture} and \code{alt}.
+
+\begin{datatable}[
+  here,
+  caption = {Keys of \code{\textbackslash documentinfo}},
+  short   = {Keys of \command{documentinfo}},
+  label   = tab:ref-info
+]{lX}
+  Key & Meaning \\
+  \code{title} & Title. It is required. \\
+  \code{subtitle} & Subtitle \\
+  \code{kicker} & Small line above the title, up to three words \\
+  \code{author} & Who publishes the document. Default: Digitale Barrierefreiheit e.V. \\
+  \code{date} & Date \\
+  \code{short-title} & Title at the foot of the pages. Default: \code{title} \\
+  \code{description} & Short description in the properties of the file \\
+  \code{keywords} & Keywords in the properties of the file \\
+  \code{picture} & Picture for the title page \code{picture} \\
+  \code{alt} & Alternative text of this picture \\
+  \code{credit} & Who made the picture \\
+  \code{details} & List for the title page \code{official}: \code{Name = Value, …} \\
+\end{datatable}
+
+You can also set title, publisher and date with the usual commands \command{title}, \command{author}
+and \command{date}.
+
+\begin{datatable}[
+  here,
+  caption = {Commands and environments for the document},
+  label   = tab:ref-document
+]{lX}
+  Name & Effect \\
+  \command{maketitle}\code{[style=…]} & Title page; \code{style} chooses another form only here. \\
+  \code{imprint} & Imprint; each detail starts with \command{item}\code{[…]}. \\
+  \command{tableofcontents} & Contents \\
+  \command{listoffigures} & List of pictures and charts \\
+  \command{listoftables} & List of tables \\
+  \command{frontmatter} & After this, chapters have no numbers. \\
+  \command{mainmatter} & After this, chapters have numbers again. \\
+  \command{backmatter} & Like \command{frontmatter}, for the end \\
+  \command{appendix} & After this, chapters have letters. \\
+  \command{newpage} & Starts a new page. \\
+  \code{thebibliography} & Sources; each starts with \command{bibitem}\code{\{Name\}}. \\
+\end{datatable}
+
+\section{Headings}
+
+There are six levels from top to bottom. Do not leave any out.
+
+\begin{datatable}[
+  here,
+  caption = {Commands for headings},
+  label   = tab:ref-headings
+]{lX}
+  Name & Effect \\
+  \command{chapter} & Chapter \\
+  \command{section} & Section \\
+  \command{subsection} & Subsection \\
+  \command{subsubsection} & Heading without a number \\
+  \command{paragraph} & Heading in the first line of a paragraph \\
+  \command{subparagraph} & One more level below \\
+  \code{lead} & Lead in larger type \\
+\end{datatable}
+
+All headings also exist with a star, for example \command{chapter*}. Then they have no number and
+are not in the contents. Square brackets contain a short version: \verb|\section[short]{long}|. A
+chapter has even more keys:
+
+\begin{datatable}[
+  here,
+  caption = {Keys of \code{\textbackslash chapter}},
+  short   = {Keys of \command{chapter}},
+  label   = tab:ref-chapter
+]{lX}
+  Key & Meaning \\
+  \code{style} & Opening of this chapter only. Default: the value of the option \code{chapter} \\
+  \code{short} & Short version for the contents and the running head \\
+  \code{lead} & Lead below the title \\
+  \code{picture} & Picture for the chapter opening \code{picture} \\
+  \code{alt} & Alternative text of this picture \\
+  \code{credit} & Who made the picture \\
+\end{datatable}
+
+\section{Text}
+
+The braces contain what you fill in. You find out more in \autoref{ch:text} and
+\autoref{sec:references}.
+
+\begin{datatable}[
+  long,
+  caption = {Commands for the text},
+  label   = tab:ref-text
+]{p{56mm}X}
+  Name & Effect \\
+  \groupheading{Emphasising and marking} \\
+  \command{textbf}\code{\{…\}} & Semibold, for important words \\
+  \command{textit}\code{\{…\}} & Italic, for titles of works \\
+  \command{marker}\code{\{…\}} & On yellow \\
+  \command{textcolor}\code{\{colour\}\{…\}} & Coloured words \\
+  \command{en}\code{\{…\}} & English words \\
+  \command{foreign}\code{\{code\}\{…\}} & Words in another language \\
+  \command{abbr}\code{\{short\}\{long\}} & Abbreviation with an invisible long form \\
+  \command{identifier}\code{\{…\}} & Numbers that people type \\
+  \command{icon}\code{\{name\}} & Symbol before a word \\
+  \groupheading{Referring} \\
+  \command{label}\code{\{name\}} & Gives a place a name. \\
+  \command{autoref}\code{\{name\}} & Reference with word and number \\
+  \command{ref}\code{\{name\}} & Reference with the number only \\
+  \command{pageref}\code{\{name\}} & Reference with the page number \\
+  \command{nameref}\code{\{name\}} & Reference with the text of the heading \\
+  \command{href}\code{\{address\}\{…\}} & Link \\
+  \command{url}\code{\{address\}} & Link that shows its address \\
+  \command{footnote}\code{\{…\}} & Footnote \\
+  \command{cite}\code{[p.~5]\{name\}} & Reference to a source \\
+  \groupheading{Code, formulas and quotations} \\
+  \command{code}\code{\{…\}} & Code within a sentence \\
+  \code{verbatim} & Code in a block of its own \\
+  \command{mathalt}\code{\{words\}\{formula\}} & Formula with a text for screen readers \\
+  \code{quote} & Longer quotation \\
+  \code{pullquote}\code{\{source\}} & Large quotation with its source \\
+\end{datatable}
+
+\section{Lists and boxes}
+
+You find out when to use which element in \autoref{ch:lists}.
+
+\begin{datatable}[
+  long,
+  caption = {Environments for lists and boxes},
+  label   = tab:ref-lists
+]{p{56mm}X}
+  Name & Effect \\
+  \code{itemize} & List with bullets; each item starts with \command{item}. \\
+  \code{enumerate} & List with numbers; you can use \code{start} and \code{resume}. \\
+  \code{description} & Terms with explanations: \command{item}\code{[term]} \\
+  \code{steps} & Steps of an instruction \\
+  \command{step}\code{\{title\}} & Starts a step. \\
+  \code{entries}\code{[width]} & Terms and explanations in two columns. Default for the width of the
+    terms: \code{.3\textbackslash linewidth}, in the larger editions \code{.36} \\
+  \command{entry}\code{\{term\}\{text\}} & One entry in it \\
+  \code{notice} & Notice with \code{type}: \code{info} (default), \code{warning}, \code{error},
+    \code{success} or \code{important}. \code{title} sets a heading. \\
+  \code{keyfigures} & Up to four key figures \\
+  \command{keyfigure}\code{\{…\}\{…\}\{…\}} & One of them: number, text and source \\
+  \code{signatures} & Signatures, two side by side \\
+  \command{signature}\code{\{…\}\{…\}} & One signature: name and role, with \code{picture} as a
+    picture \\
+  \code{easylanguage} & Text in Easy Read \\
+\end{datatable}
+
+\section{Tables}
+
+The columns go into the braces after the keys: \verb|\begin{datatable}[…]{lXr}|. You can use
+\code{l}, \code{r}, \code{c}, \code{X}, \code{M} and \code{p\{width\}}.
+
+\begin{datatable}[
+  here,
+  caption = {Keys of \code{datatable}},
+  label   = tab:ref-table
+]{lX}
+  Key & Meaning \\
+  \code{caption} & Title above the table \\
+  \code{short} & Short version for the list of tables. Default: \code{caption} \\
+  \code{source} & Source below the table \\
+  \code{label} & Name for references \\
+  \code{header-rows} & Number of rows with headings. Default: 1 \\
+  \code{header-columns} & Number of columns with headings. Default: 1 \\
+  \code{long} & The table starts here and may continue on the next page. \\
+  \code{wide} & The table extends into the margin. \\
+  \code{here} & The table stays in its place. \\
+  \code{place} & Places allowed: \code{h} here, \code{t} top, \code{b} bottom, \code{p} a page of
+    its own. Default: \code{htbp} \\
+\end{datatable}
+
+In the rows, \command{groupheading}\code{\{…\}} sets a subheading. \command{total} marks a row as a
+total. You work out the total yourself.
+
+\section{Pictures}
+
+You add a picture with \command{image}\code{[…]\{file\}}. The square brackets contain the keys:
+
+\begin{datatable}[
+  here,
+  caption = {Keys of \code{\textbackslash image}},
+  short   = {Keys of \command{image}},
+  label   = tab:ref-image
+]{lX}
+  Key & Meaning \\
+  \code{alt} & Alternative text. It is required, except with \code{decorative}. \\
+  \code{decorative} & The picture is only decoration. Screen readers skip it. \\
+  \code{caption} & Caption \\
+  \code{short} & Short version for the list of figures. Default: \code{caption} \\
+  \code{source} & Source or author \\
+  \code{label} & Name for references \\
+  \code{width} & Width. Default: \code{\textbackslash linewidth}, half of it with \code{beside} \\
+  \code{wide} & The picture extends into the margin. \\
+  \code{beside} & The caption is beside the picture. \\
+  \code{frame} & Thin line around the picture \\
+  \code{here} & The picture stays in its place. \\
+  \code{place} & Places allowed, as for tables. Default: \code{htbp} \\
+\end{datatable}
+
+\section{Bar charts}
+
+A chart starts with \verb|\begin{barchart}[…]{names}{values}|. Each bar goes into
+\command{chartbar}\code{[colour]\{name\}\{value\}}. By default, it has the colour
+\code{dbf-chart-1}.
+
+\begin{datatable}[
+  here,
+  caption = {Keys of \code{barchart}},
+  label   = tab:ref-chart
+]{lX}
+  Key & Meaning \\
+  \code{caption} & Title with the message \\
+  \code{short} & Short version for the list of figures. Default: \code{caption} \\
+  \code{source} & Source of the data \\
+  \code{label} & Name for references \\
+  \code{max} & Value at which a bar fills the whole column. Default: the largest value \\
+  \code{here} & The chart stays in its place. \\
+  \code{place} & Places allowed, as for tables. Default: \code{htbp} \\
+\end{datatable}
+
+\section{Symbols and colours}
+\label{sec:ref-icons}
+
+Each symbol has a fixed meaning. Use it only for this.
+
+\begin{datatable}[
+  long,
+  caption = {Symbols and their meaning},
+  label   = tab:ref-icons
+]{lX}
+  Name & Meaning \\
+  \groupheading{Contact and dates} \\
+  \icon{mail}~\code{mail} & E-mail \\
+  \icon{phone}~\code{phone} & Phone \\
+  \icon{location}~\code{location} & Place \\
+  \icon{date}~\code{date} & Date \\
+  \groupheading{Accessibility} \\
+  \icon{accessibility}~\code{accessibility} & Accessibility \\
+  \icon{braille}~\code{braille} & Braille \\
+  \icon{captions}~\code{captions} & Captions for a video \\
+  \icon{audio-description}~\code{audio-description} & Audio description \\
+  \icon{sign-language}~\code{sign-language} & Sign language \\
+  \icon{keyboard}~\code{keyboard} & Keyboard \\
+  \icon{text-size}~\code{text-size} & Type size \\
+  \icon{contrast}~\code{contrast} & Contrast \\
+  \groupheading{Operating} \\
+  \icon{search}~\code{search} & Search \\
+  \icon{print}~\code{print} & Print \\
+  \icon{download}~\code{download} & Download \\
+  \icon{external}~\code{external} & External link \\
+  \icon{protected}~\code{protected} & Protected area \\
+  \icon{home}~\code{home} & Home page \\
+  \icon{menu}~\code{menu} & Menu \\
+  \icon{back}~\code{back} & Back \\
+  \icon{forward}~\code{forward} & Next \\
+  \icon{expand}~\code{expand} & Expand \\
+  \icon{collapse}~\code{collapse} & Collapse \\
+  \icon{close}~\code{close} & Close \\
+  \icon{color-scheme-light}~\code{color-scheme-light} & Light mode \\
+  \icon{color-scheme-dark}~\code{color-scheme-dark} & Dark mode \\
+  \icon{color-scheme-device}~\code{color-scheme-device} & Mode of the device \\
+  \groupheading{State and notices} \\
+  \icon{check-mark}~\code{check-mark} & Check mark \\
+  \icon{status-info}~\code{status-info} & Note \\
+  \icon{status-warning}~\code{status-warning} & Warning \\
+  \icon{status-error}~\code{status-error} & Error \\
+  \icon{status-success}~\code{status-success} & Done \\
+  \icon{status-important}~\code{status-important} & Important \\
+\end{datatable}
+
+For colours, use the names from \autoref{tab:ref-colours}. All colours of the design system are in
+the file \code{dbf/dbfcommon-tokens.tex}.
+
+\begin{datatable}[
+  here,
+  caption = {The most important colours},
+  source  = {Source: design system of the association~\cite{design}},
+  label   = tab:ref-colours
+]{lrX}
+  Name & Contrast with white & Meant for \\
+  \code{dbf-text} & 13.2:1 & Text \\
+  \code{dbf-heading} & 10.8:1 & Headings \\
+  \code{dbf-link} & 7.7:1 & Links \\
+  \code{dbf-ornament} & 5.1:1 & Lines and large type \\
+  \code{dbf-accent} & 1.2:1 & Small areas, never for type \\
+\end{datatable}
+
+For the bars in charts, there are \code{dbf-chart-1} to \code{dbf-chart-7}. With
+\command{dbfdocprintcolor}\code{\{colour\}\{C,M,Y,K\}} you set the ink values of a colour for
+\code{print=cmyk} (\autoref{sec:cmyk}).
+
+\section{Talks}
+\label{sec:ref-talks}
+
+The class \code{dbftalk} has only one option: \code{dark} makes all slides dark. The commands from
+\autoref{tab:ref-text} also work on slides, except \command{footnote}. Of the lists, you can use
+\code{itemize}, \code{enumerate} and \code{description}. \autoref{tab:ref-talk} shows what is new or
+different in talks, \autoref{tab:ref-talk-keys} the keys for it.
+
+\begin{datatable}[
+  long,
+  caption = {Commands and environments for talks},
+  label   = tab:ref-talk
+]{p{56mm}X}
+  Name & Effect \\
+  \groupheading{Slides} \\
+  \command{maketitle} & Title slide \\
+  \command{section}\code{[short]\{long\}} & Slide for a new part \\
+  \code{frame}\code{\{title\}} & Slide with content \\
+  \code{frame*}\code{\{title\}} & Slide that can also contain \code{verbatim} \\
+  \command{keyfigure}\code{\{…\}\{…\}\{…\}} & Slide with a key figure: number, sentence and
+    source \\
+  \code{pullquote}\code{\{source\}} & Slide with a quotation \\
+  \command{closing}\code{\{…\}} & Closing slide with a sentence and the addresses \\
+  \groupheading{Content of a slide} \\
+  \command{image}\code{\{file\}} & Picture in the right half \\
+  \code{barchart}\code{\{names\}\{values\}} & Bar chart \\
+  \command{chartbar}\code{\{name\}\{value\}} & One bar. \command{chartbar*} highlights it. Name
+    another colour in square brackets. \\
+  \code{datatable}\code{\{columns\}} & Table, also with \command{total} and
+    \command{groupheading} \\
+  \code{comparison} & Two things side by side \\
+  \command{side}\code{\{name\}\{sample\}} & One side of it \\
+  \command{samplelink}\code{\{…\}} & Looks like a link but leads nowhere. \\
+  \command{source}\code{\{…\}} & Source at the bottom \\
+  \command{tableofcontents} & The parts of the talk with links \\
+\end{datatable}
+
+\begin{datatable}[
+  long,
+  caption = {Keys for talks},
+  label   = tab:ref-talk-keys
+]{p{56mm}X}
+  Key & Meaning \\
+  \groupheading{\command{documentinfo}} \\
+  \code{title}, \code{subtitle}, \code{author}, \code{date}, \code{description},
+    \code{keywords} & As in \autoref{tab:ref-info}. \code{author} says who is speaking. \\
+  \code{occasion} & Occasion of the talk \\
+  \code{slides} & Address where the slides are \\
+  \code{website}, \code{email} & Addresses on the closing slide. Default: those of the association
+    \\
+  \groupheading{\code{frame} and \command{keyfigure}} \\
+  \code{part} & Line above the title. Default: the name of the part \\
+  \code{label} & Name for references, also for \code{pullquote} \\
+  \code{interpreter} & Keeps room for sign language, only for \code{frame}. \\
+  \groupheading{\command{image}} \\
+  \code{alt} & Alternative text. It is required. \\
+  \code{caption}, \code{source} & Caption and source \\
+  \code{whole} & Shows the whole picture on a dark blue area. \\
+  \groupheading{\code{barchart}} \\
+  \code{alt} & Alternative text. It is required. \\
+  \code{measured} & What was measured. Default: the heading of the values \\
+  \code{source} & Source of the data \\
+  \code{max} & Value at which a bar reaches the right edge. Default: the largest value \\
+  \code{values-title} & Title of the slide with all values \\
+  \code{values} & \code{values=false} leaves out this slide. \\
+  \groupheading{\code{datatable}} \\
+  \code{source}, \code{header-rows}, \code{header-columns} & As in \autoref{tab:ref-table} \\
+\end{datatable}
+
+\begin{thebibliography}{99}
+  \bibitem{design} Digitale Barrierefreiheit e.V. (2026): Design system (in German).
+    \url{https://design.digitale-barrierefreiheit.org/}
+  \bibitem{leo} Grotlüschen and others (2019): \foreign{de}{LEO~2018 – Leben mit geringer
+    Literalität}. Press brochure (in German, PDF, 2.6\,MB), University of Hamburg.
+    \url{https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf}
+  \bibitem{workshop} LaTeX Workshop: Compile, wiki.
+    \url{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile}
+  \bibitem{status} LaTeX Project (2026): Tagging Status of LaTeX Packages and Classes.
+    \url{https://latex3.github.io/tagging-project/tagging-status/}
+  \bibitem{nvda} NV Access (2026): NVDA User Guide.
+    \url{https://download.nvaccess.org/releases/stable/documentation/userGuide.html}
+  \bibitem{pac} PAC: download and guide. \url{https://pac.pdf-accessibility.org/en}
+  \bibitem{mactex} TeX Users Group (2026): MacTeX. \url{https://www.tug.org/mactex/}
+  \bibitem{texlive} TeX Users Group (2026): TeX Live. \url{https://www.tug.org/texlive/}
+  \bibitem{verapdf} veraPDF: Documentation. \url{https://docs.verapdf.org/}
+\end{thebibliography}
+
+\end{document}

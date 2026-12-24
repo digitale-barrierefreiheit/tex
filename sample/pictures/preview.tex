@@ -1,0 +1,32 @@
+% preview.tex – pages of the sample document and slides of the sample talk, for README.md
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% GitHub shows no PDF files in README.md, so the PDF becomes a PNG. Build it after the two samples:
+%
+%   latexmk preview
+%   pdftoppm -png -singlefile -scale-to-x 1600 -scale-to-y -1 preview.pdf preview
+\documentclass{article}
+\usepackage{drawing}
+
+% \sheet{x}{y}{height}{file}{page}
+\newcommand\sheet[5]{%
+  \fill[white] (#1,#2) rectangle +(44,#3);
+  \node[anchor=north west] at (#1,#2) {\includegraphics[page=#5, width=44mm]{../#4.pdf}};
+  \draw[dbf-blue-300, line width=.2mm] (#1,#2) rectangle +(44,#3);%
+}
+
+\begin{document}
+\begin{drawing}{201}{102}
+  \fill[dbf-surface-calm] (-5,-5) rectangle (206,107);
+
+  \sheet{5}{5}{62.23}{musterdokument}{1}
+  \sheet{54}{5}{62.23}{musterdokument}{14}
+  \sheet{103}{5}{62.23}{musterdokument}{21}
+  \sheet{152}{5}{62.23}{musterdokument}{22}
+
+  \sheet{5}{72.23}{24.75}{mustervortrag}{1}
+  \sheet{54}{72.23}{24.75}{mustervortrag}{3}
+  \sheet{103}{72.23}{24.75}{mustervortrag}{4}
+  \sheet{152}{72.23}{24.75}{mustervortrag}{7}
+\end{drawing}
+\end{document}

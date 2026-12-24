@@ -1,0 +1,78 @@
+% bericht.tex – der Anfang für einen neuen Bericht
+%
+% Leg eine Kopie dieses Ordners neben den Ordner „dbf“, und ersetze alle Platzhalter. Das PDF
+% entsteht mit dem Befehl „latexmk bericht“. Den Code aller Elemente zeigt
+% sample/musterdokument.tex.
+
+% Dieser Befehl schaltet die Barrierefreiheit ein. Er bleibt ganz oben stehen.
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+
+% Titelseite: title = white, navy, picture, official oder compact
+% Kapitel: chapter = plain, ring, band, navy oder picture
+\documentclass[title=white, chapter=plain]{dbfdoc}
+
+\documentinfo{
+  title       = {Titel des Berichts},
+  subtitle    = {Untertitel},
+  date        = {Monat Jahr},
+  description = {Worum es geht, in einem Satz für die Eigenschaften der PDF-Datei},
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{imprint}
+  \item[Herausgeber] Digitale Barrierefreiheit e.V., Hintere Cramergasse~3, 90478~Nürnberg,
+    \href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}
+  \item[Vorstand] Vorname Nachname, Vorname Nachname
+  \item[Register] Amtsgericht Nürnberg, \identifier{VR~203143}
+  \item[Verantwortlich] Vorname Nachname (§\,18~MStV)
+  \item[Druck] Name und Ort der Druckerei
+  \item[Barrierefreiheit] Stößt du in diesem PDF auf eine Barriere? Schreib uns bitte.
+\end{imprint}
+
+\chapter*{Vorwort}
+
+Hier steht das Vorwort.
+
+\begin{signatures}
+  \signature{Vorname Nachname}{Vorsitz}
+  \signature{Vorname Nachname}{Stellvertretung}
+\end{signatures}
+
+\tableofcontents
+
+\chapter[lead={Ein oder zwei Sätze sagen, worum es in diesem Kapitel geht.}]{Erstes Kapitel}
+
+\section{Erster Abschnitt}
+
+Hier steht der Text.
+
+% Für ein Bild legst du die Datei in einen neuen Ordner „pictures“ und löschst die Prozentzeichen:
+% \image[
+%   alt     = {Was das Bild an dieser Stelle mitteilt, in höchstens 80 Zeichen},
+%   caption = {Die Bildunterschrift}
+% ]{pictures/dateiname}
+
+\chapter{Einnahmen und Ausgaben}
+
+\autoref{tab:money} zeigt die Zahlen des Jahres.
+
+\begin{datatable}[
+  caption = {Einnahmen und Ausgaben in Euro},
+  label   = tab:money
+]{Xr}
+  Position & Betrag \\
+  \groupheading{Einnahmen} \\
+  Mitgliedsbeiträge & 0,00 \\
+  Spenden & 0,00 \\
+  \total Summe der Einnahmen & 0,00 \\
+  \groupheading{Ausgaben} \\
+  Raummiete & 0,00 \\
+  \total Summe der Ausgaben & 0,00 \\
+\end{datatable}
+
+\end{document}

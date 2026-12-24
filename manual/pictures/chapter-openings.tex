@@ -1,0 +1,78 @@
+% chapter-openings.tex – the five openings of a chapter, 1 : 8
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass{article}
+\usepackage{pages}
+
+\newcommand\name[2]{\node[dbf-text, anchor=base] at (#1+13,50.6) {\ttfamily\letters{9.5}#2};}
+% The foot of a page: number and title
+\newcommand\foot{%
+  \bars{dbf-text}{41}{3.2}{272/4}
+  \bars{dbf-blue-muted-200}{53}{3}{272/46}
+}
+% One of the nine pieces of the ring: number, colour
+\newcommand\piece[2]{%
+  \node[anchor=north west] at (53,37) {\color{#2}\includegraphics[width=50mm]{ring-segment-#1}};
+}
+
+\begin{document}
+\begin{drawing}{162.8}{56}
+  \fill[dbf-surface-calm] (-5,-5) rectangle (170,61);
+
+  \begin{page}{5.6}{6}{.1238}{white}
+    \bars{dbf-heading}{40}{9}{40/6}
+    \bars{dbf-heading}{53}{9}{40/92}
+    \bars{dbf-text}{53}{4}{57/118, 65/94}
+    \bars{dbf-heading}{53}{5}{84/60}
+    \bars{dbf-blue-muted-200}{53}{3}{96/127, 103/122, 110/129, 117/70,
+      129/126, 136/129, 143/120, 150/128, 157/52,
+      169/129, 176/124, 183/127, 190/126, 197/98,
+      209/125, 216/128, 223/121, 230/64}
+    \foot
+  \end{page}
+  \name{5.6}{plain}
+
+  \begin{page}{37}{6}{.1238}{white}
+    \foreach \n in {1,...,7,9} {\piece{\n}{dbf-blue-100}}
+    \piece{8}{dbf-ornament}
+    \node[dbf-heading, anchor=center] at (78,62) {\bfseries\letters{42}2};
+    \bars{dbf-heading}{53}{12}{102/116}
+    \bars{dbf-text}{53}{4}{123/118, 131/94}
+    \bars{dbf-heading}{53}{5}{148/60}
+    \bars{dbf-blue-muted-200}{53}{3}{160/127, 167/122, 174/129, 181/70,
+      193/126, 200/129, 207/120, 214/128, 221/52, 233/126}
+    \foot
+  \end{page}
+  \name{37}{ring}
+
+  \begin{page}{68.4}{6}{.1238}{white}
+    \fill[dbf-surface-calm] (0,0) rectangle (210,98);
+    \kicker{dbf-ornament}{dbf-text}{53}{33}{34}
+    \bars{dbf-heading}{53}{12}{46/116}
+    \bars{dbf-text}{53}{4}{69/118, 77/94}
+    \bars{dbf-heading}{53}{5}{120/60}
+    \bars{dbf-blue-muted-200}{53}{3}{132/127, 139/122, 146/129, 153/70,
+      165/126, 172/129, 179/120, 186/128, 193/52,
+      205/129, 212/124, 219/127, 226/58}
+    \foot
+  \end{page}
+  \name{68.4}{band}
+
+  \begin{page}{99.8}{6}{.1238}{dbf-surface-emphasis}
+    \navyring
+    \kicker{dbf-emphasis-ornament}{white}{27}{200}{34}
+    \bars{white}{27}{12}{214/132}
+    \bars{dbf-blue-300}{27}{4}{238/118, 246/94}
+  \end{page}
+  \name{99.8}{navy}
+
+  \begin{page}{131.2}{6}{.1238}{white}
+    \landscape{128}
+    \kicker{dbf-ornament}{dbf-text}{53}{143}{34}
+    \bars{dbf-heading}{53}{12}{156/116}
+    \bars{dbf-text}{53}{4}{179/118, 187/94}
+    \bars{dbf-blue-muted-200}{53}{3}{206/127, 213/122, 220/129, 227/70, 239/126}
+    \foot
+  \end{page}
+  \name{131.2}{picture}
+\end{drawing}
+\end{document}

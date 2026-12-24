@@ -1,0 +1,5 @@
+# latexmk reads this file when it runs in this folder.
+# The class lies beside it. If you move the folder, change this path or install the class (README.md).
+ensure_path('TEXINPUTS', '../dbf//', '.');   # files beside the document come first
+$pdf_mode = 4;   # LuaLaTeX
+$clean_ext = "%R-luamml-mathml.html";   # latexmk -c removes this file, too

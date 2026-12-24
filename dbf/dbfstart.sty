@@ -1,0 +1,38 @@
+%% dbfstart.sty – the beginning of the classes dbfdoc and dbftalk
+%% SPDX-License-Identifier: MIT
+%%
+%% Both classes load this file before their base class. It finds out whether the document can become
+%% an accessible PDF at all, and it loads the Lua functions. Everything else that the two classes
+%% share is in dbfcommon.sty. This file is no package for documents.
+
+\NeedsTeXFormat{LaTeX2e}[2025-11-01]
+\ProvidesExplPackage {dbfstart} {2026-12-24} {0.1.0} {Beginning of the classes dbfdoc and dbftalk}
+
+% Messages from the shared files name the class that the document uses.
+\prop_gput:NVn \g_msg_module_type_prop \c_dbf_class_tl { Class }
+\prop_gput:Nnn \g_msg_module_type_prop { dbf } { Class }
+\prop_gput:NnV \g_msg_module_name_prop { dbf } \c_dbf_class_tl
+
+\msg_new:nnnn { dbf } { engine }
+  { This~class~needs~LuaLaTeX. }
+  { Compile~the~document~with~lualatex,~or~with~latexmk~-lualatex. }
+\sys_if_engine_luatex:F { \msg_fatal:nn { dbf } { engine } }
+
+\msg_new:nnnn { dbf } { metadata }
+  { The~document~does~not~ask~for~an~accessible~PDF. }
+  {
+    Put~this~line~at~the~very~top~of~the~document,~before~\token_to_str:N \documentclass :\\
+    \token_to_str:N \DocumentMetadata
+    \c_left_brace_str lang=de-DE,~pdfversion=1.7,~pdfstandard=ua-1,~tagging=on\c_right_brace_str
+  }
+\IfDocumentMetadataF { \msg_fatal:nn { dbf } { metadata } }
+\AddToHook { begindocument/end } [ dbf/tagging ]
+  { \tag_if_active:F { \msg_error:nn { dbf } { metadata } } }
+
+\cs_new_protected:Npn \dbf_load_lua:n #1
+  { \lua_now:n { dofile ( assert ( kpse.find_file ( "#1", "tex" ), "#1~is~missing" ) ) } }
+\dbf_load_lua:n { dbfcommon.lua }
+\dbf_load_lua:n { dbfcommon-pictures.lua }
+\lua_now:e { dbf.class_name = "\c_dbf_class_tl" }
+\tl_const:Ne \c_dbf_folder_tl { \lua_now:n { tex.sprint ( -2, dbf.class_folder() ) } }
+\endinput

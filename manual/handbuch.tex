@@ -1,0 +1,3150 @@
+% handbuch.tex – the manual of the LaTeX classes dbfdoc and dbftalk, in German
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% manual.tex is the same text in English. Whoever changes one of them changes the other, too.
+% README.md says how to build them.
+
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbfdoc}
+
+\documentinfo{
+  title       = {LaTeX-Vorlage für barrierefreie Dokumente und Vorträge},
+  subtitle    = {Einrichten, schreiben, prüfen und weitergeben},
+  kicker      = {Handbuch},
+  date        = {Dezember 2026},
+  short-title = {Handbuch zur LaTeX-Vorlage},
+  description = {So arbeitest du mit der LaTeX-Vorlage von Digitale Barrierefreiheit e.V.},
+  keywords    = {LaTeX, Vorlage, Handbuch, Vortrag, barrierefreies PDF, PDF/UA},
+}
+
+% The name of a command as it is typed, and words from a program that speaks English
+\newcommand\command[1]{\code{\textbackslash#1}}
+\newcommand\screentext[1]{\en{\code{#1}}}
+
+\begin{document}
+
+\maketitle
+
+\begin{imprint}
+  \item[Herausgeber] Digitale Barrierefreiheit e.V., Hintere Cramergasse~3, 90478~Nürnberg,
+    \href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}
+  \item[Register] Amtsgericht Nürnberg, \identifier{VR~203143}
+  \item[Stand] Dezember 2026, Klassen dbfdoc~0.1 und dbftalk~0.1
+  \item[Sprachen] Dieses Handbuch gibt es auch auf Englisch: \code{manual/manual.pdf}
+  \item[Schriften] Facit aus Adobe Fonts, Inter, \en{JetBrains Mono} und
+    \en{New Computer Modern}
+  \item[Lizenz] Texte und Bilder stehen unter der Lizenz \en{Creative Commons}
+    Namensnennung~4.0 International (\en{CC~BY}~4.0), die Codebeispiele unter der MIT-Lizenz.
+    Ausgenommen sind Logo, Name und Motive des Vereins.
+  \item[Barrierefreiheit] Dieses PDF folgt PDF/UA-1, der Norm für barrierefreie
+    PDF-Dateien. Stößt du trotzdem auf eine Barriere, schreib uns bitte.
+\end{imprint}
+
+\chapter*{Zu diesem Handbuch}
+
+Mit dieser LaTeX-Vorlage schreibst du Berichte, Satzungen, Protokolle und Merkblätter im Design
+unseres Vereins. Auch Folien für Vorträge kannst du damit bauen. Die PDF-Dateien sind barrierefrei:
+Auch Menschen mit Screenreader können sie lesen. So heißt ein Programm, das Text vorliest oder auf
+einer Braillezeile ausgibt.
+
+Das Handbuch ist zum Nachschlagen da. Vorwissen über LaTeX brauchst du nicht. \autoref{tab:guide}
+zeigt dir, wo du anfängst.
+
+\begin{datatable}[
+  caption = {Das passende Kapitel},
+  label   = tab:guide
+]{Xl}
+  Du willst … & Dann lies \\
+  die Vorlage einrichten & \autoref{ch:setup} \\
+  dein erstes Dokument schreiben & \autoref{ch:first} \\
+  Titelseite, Schrift und Sprache festlegen & \autoref{ch:document} \\
+  wissen, wie du ein Element schreibst & \autoref{ch:structure} bis \ref{ch:pictures} \\
+  Folien für einen Vortrag schreiben & \autoref{ch:talks} \\
+  dein PDF prüfen & \autoref{ch:check} \\
+  dein PDF drucken lassen oder weitergeben & \autoref{ch:sharing} \\
+  eine Fehlermeldung verstehen & \autoref{ch:trouble} \\
+  die Vorlage selbst ändern & \autoref{ch:maintenance} \\
+  alle Befehle und Schlüssel sehen & \autoref{ch:reference} \\
+\end{datatable}
+
+Wie die Elemente auf der Seite aussehen, zeigen das Musterdokument \code{sample/musterdokument.pdf}
+und der Mustervortrag \code{sample/mustervortrag.pdf}. Daneben liegt ihr Code, aus dem du kopieren
+kannst. Drei Punkte (…) stehen in den Beispielen für Text, den du selbst einsetzt.
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Du brauchst TeX~Live, den Ordner mit der Vorlage und einen Editor. Du
+  richtest alles nur einmal ein.}]{Die Vorlage einrichten}
+\label{ch:setup}
+
+\section{Was du brauchst}
+
+LaTeX ist ein Programm, das aus einer Textdatei ein PDF macht. In der Datei stehen dein Text und
+dazwischen Befehle. Ein Befehl sagt zum Beispiel: Das ist eine Überschrift. Um Schrift, Farben und
+Abstände kümmert sich die Vorlage. Zum Arbeiten brauchst du:
+
+\begin{itemize}
+  \item TeX~Live oder MacTeX von 2026 oder neuer, vollständig installiert und aktuell
+  \item den Ordner mit dieser Vorlage
+  \item einen Editor, also ein Programm, in dem du die Textdatei schreibst
+  \item die Schrift Facit, wenn du sie nutzen darfst; ohne sie nimmt die Vorlage Inter
+\end{itemize}
+
+\section{TeX Live installieren}
+\label{sec:texlive}
+
+TeX~Live enthält LaTeX, viele Erweiterungen und Schriften. Nimm die vollständige Fassung. In kleinen
+Fassungen wie BasicTeX fehlen Schriften, mit denen die Vorlage arbeitet.
+
+\subsection{Mac}
+
+Für den Mac heißt die Sammlung MacTeX. Lade sie von der \href{https://www.tug.org/mactex/}{Website
+von MacTeX (englisch)}, und öffne das Paket mit einem Doppelklick. MacTeX~2026 ist 6,4\,GB groß und
+braucht macOS~11 oder neuer.
+
+Danach liegen im Ordner \code{/Applications/TeX} der Editor TeXShop und das Programm
+\en{TeX~Live Utility}. Mit ihm hältst du die Sammlung aktuell: Wähle im Menü „Aktionen“ den Punkt
+„Alle Pakete aktualisieren“.
+
+\subsection{Windows}
+
+Lade \code{install-tl-windows.exe} von der
+\href{https://www.tug.org/texlive/windows.html}{Windows-Seite von TeX~Live (englisch)}, und starte
+das Programm. Es installiert von sich aus alles. Im Startmenü findest du danach einen Eintrag für
+TeX~Live. Dazu gehört auch das Programm für Updates, der \en{TeX~Live Manager}.
+
+\subsection{Linux}
+
+Folge der \href{https://www.tug.org/texlive/quickinstall.html}{Kurzanleitung von TeX~Live
+(englisch)}. Alles zusammen braucht gut 7\,GB. Am Ende trägst du den Ordner der Programme in deinen
+Suchpfad ein, die Anleitung zeigt das. Die TeX~Live aus den Paketen deiner Distribution kann zu alt
+sein.
+
+\subsection{Aktualisieren und prüfen}
+
+Bring TeX~Live auf den neuesten Stand, bevor du beginnst. Das geht auf jedem System auch mit der
+Kommandozeile. So heißt das Fenster, in dem du Befehle tippst. Am Mac und unter Linux öffnest du es
+mit dem Programm Terminal, unter Windows mit der Eingabeaufforderung.
+
+\begin{verbatim}
+tlmgr update --self --all
+\end{verbatim}
+
+Am Mac schreibst du \code{sudo} davor, ebenso unter Linux, wenn TeX~Live für alle Konten installiert
+ist. Dann fragt das Terminal nach deinem Passwort. Beim Tippen siehst du davon nichts. Welche
+Version du hast, zeigt der nächste Befehl. In der ersten Zeile der Antwort steht zum Beispiel
+„TeX~Live 2026“.
+
+\begin{verbatim}
+lualatex --version
+\end{verbatim}
+
+\section{Die Vorlage herunterladen und ablegen}
+\label{sec:place}
+
+Die Vorlage liegt auf GitHub. Lade die Datei \code{dbf-latex.zip} von der
+\href{https://github.com/digitale-barrierefreiheit/tex/releases/latest}{Seite der neuesten Fassung},
+und pack sie aus. Dabei entstehen mehrere Ordner:
+
+\begin{entries}
+  \entry{\code{dbf}}{Die Vorlage selbst: die Klassen \code{dbfdoc} für Dokumente und
+    \code{dbftalk} für Vorträge, mit Farben, Logo, Symbolen und der Schrift Literata}
+  \entry{\code{starter}}{Ein kleiner Bericht und ein kleiner Vortrag, mit denen du beginnst}
+  \entry{\code{sample}}{Das Musterdokument und der Mustervortrag mit ihrem Code}
+  \entry{\code{manual}}{Dieses Handbuch}
+  \entry{\code{scripts}}{Ein Programm für alle, die die Vorlage pflegen}
+\end{entries}
+
+Für deine Dokumente gibt es zwei Wege.
+
+\subsection{Neben der Vorlage arbeiten}
+
+Am einfachsten liegen deine Dokumente neben dem Ordner \code{dbf}. Kopiere für jedes Dokument den
+Ordner \code{starter}, und gib der Kopie einen neuen Namen. Das sieht dann zum Beispiel so aus:
+
+\begin{verbatim}
+dbf-latex/
+  dbf/             die Vorlage
+  starter/         bleibt, wie er ist
+  jahresbericht/   eine Kopie von starter
+  satzung/         noch eine Kopie
+\end{verbatim}
+
+In jeder Kopie liegt die Datei \code{latexmkrc}. Sie sagt LaTeX, dass die Vorlage eine Ebene höher
+im Ordner \code{dbf} ist. Leg eine Kopie deshalb direkt neben \code{dbf}, nicht in einen
+Unterordner.
+
+\subsection{Die Vorlage für alle Dokumente installieren}
+\label{sec:install}
+
+Sollen deine Dokumente an beliebigen Orten liegen, kopierst du den Ordner \code{dbf} in deinen
+persönlichen TeX-Ordner. \autoref{tab:texmf} nennt den Ort. Fehlen dort Ordner, legst du sie selbst
+an.
+
+\begin{datatable}[
+  here,
+  caption = {In diesen Ordner kopierst du \code{dbf}},
+  short   = {Der persönliche TeX-Ordner},
+  label   = tab:texmf
+]{lX}
+  System & Ort \\
+  macOS & \code{\textasciitilde/Library/texmf/tex/latex/} \\
+  Linux & \code{\textasciitilde/texmf/tex/latex/} \\
+  Windows & \code{\%USERPROFILE\%\textbackslash texmf\textbackslash tex\textbackslash
+    latex\textbackslash} \\
+\end{datatable}
+
+Das Zeichen \code{\textasciitilde} steht für deinen Benutzerordner, unter Windows
+\code{\%USERPROFILE\%}. Am Mac ist der Ordner \code{Library} im Finder nicht zu sehen. Wähle dort im
+Menü „Gehe zu“ den Punkt „Gehe zum Ordner“, und tippe \code{\textasciitilde/Library} ein.
+
+Ob LaTeX die Vorlage findet, sagt dir dieser Befehl:
+
+\begin{verbatim}
+kpsewhich dbfdoc.cls
+\end{verbatim}
+
+Er nennt den Ort der Datei. Bleibt die Antwort leer, liegt der Ordner an der falschen Stelle. Gibt
+es eine neue Fassung der Vorlage, ersetzt du den Ordner.
+
+\section{Die Schrift Facit einrichten}
+\label{sec:facit}
+
+Das Design-System ist die gemeinsame Grundlage für alles, was unser Verein gestaltet. Für Gedrucktes
+nimmt es die Schrift Facit. Der Verein bezieht sie über Adobe Fonts. Deshalb gehört sie nicht zur
+Vorlage, und nur wer das Abo des Vereins nutzt, darf sie verwenden.
+
+Hast du Facit nicht, setzt die Vorlage dein Dokument in Inter und meldet das. Auch für Gedrucktes
+ist Inter in Ordnung. Die Schrift gehört zu TeX~Live und hat eine freie Lizenz.
+
+Haben nicht alle Facit, die an einem Dokument arbeiten? Dann schreib \code{font=inter} in die
+Optionen (\autoref{sec:editions}). Sonst brechen die Zeilen nicht bei allen gleich um.
+
+Den Rest dieses Abschnitts brauchst du nur für Facit. Die Vorlage liest die Schrift aus Dateien. Es
+reicht also nicht, sie in der \en{Creative Cloud} von Adobe einzuschalten. Du brauchst acht Dateien.
+Ob und wie du sie bekommst, sagt dir der Verein. So heißen sie:
+
+\begin{itemize}
+  \item \code{Facit Regular.otf} und \code{Facit Italic.otf}
+  \item \code{Facit Semibold.otf} und \code{Facit SemiboldItalic.otf}
+  \item \code{Facit Bold.otf} und \code{Facit BoldItalic.otf}
+  \item \code{Facit Extrabold.otf} und \code{Facit ExtraboldItalic.otf}
+\end{itemize}
+
+Nach \code{Facit} darf statt des Leerzeichens auch \code{\_} oder \code{-} stehen. Leg die Dateien
+in einen Ordner mit dem Namen \code{fonts}. Die Vorlage sucht nacheinander an diesen Orten:
+
+\begin{enumerate}
+  \item in dem Ordner, den du mit der Option \code{facit-path} nennst
+  \item im Ordner \code{fonts} neben deinem Dokument
+  \item im Ordner \code{fonts} eine Ebene darüber
+  \item im Ordner \code{dbf/fonts}
+  \item in unserem Design-System, wenn sein Ordner neben dem Ordner der Vorlage liegt
+\end{enumerate}
+
+\begin{notice}[type=warning]
+  Gib die Dateien von Facit nie weiter. Sie gehören auf keinen anderen Rechner, in kein
+  Git-Repository und in keinen Dienst im Internet, auch nicht in einen Online-Editor. Ein PDF, in
+  dem die Schrift steckt, darfst du weitergeben.
+\end{notice}
+
+\section{Den Editor einstellen}
+\label{sec:editor}
+
+Du kannst jeden Editor für LaTeX nehmen. Er muss nur LuaLaTeX starten, denn mit dieser Fassung von
+LaTeX arbeitet die Vorlage. Viele Editoren starten von sich aus pdfLaTeX. Dann bricht die Vorlage ab
+und meldet: \screentext{This class needs LuaLaTeX.}
+
+\subsection{VS Code}
+
+Installiere die Erweiterung \en{LaTeX Workshop}. Öffne dann die Einstellungen mit Strg+Komma, am Mac
+mit Cmd+Komma. Such dort nach dem Namen in der ersten Zeile, und trag den Wert aus der zweiten ein:
+
+\begin{verbatim}
+latex-workshop.latex.recipe.default
+latexmk (lualatex)
+\end{verbatim}
+
+Das PDF entsteht neu, sobald du die Datei speicherst. Von Hand erzeugst du es mit Strg+Alt+B, am Mac
+mit Cmd+Alt+B. Mehr dazu steht im
+\href{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile}{Wiki der Erweiterung (englisch)}.
+
+\subsection{TeXShop}
+
+Schreib diese Zeile ganz oben in dein Dokument. Mit Cmd+T entsteht dann das PDF.
+
+\begin{verbatim}
+% !TEX TS-program = LuaLaTeX
+\end{verbatim}
+
+Auf diesem Weg liest TeXShop die Datei \code{latexmkrc} nicht. Installiere die Vorlage deshalb für
+alle Dokumente, wie es in \autoref{sec:install} steht. Außerdem läuft LaTeX hier nur einmal. Drück
+Cmd+T so oft, bis Inhaltsverzeichnis und Verweise stimmen, meist dreimal.
+
+Bequemer ist \code{lualatexmk}: Dieses Programm wiederholt den Lauf von selbst, und es liest
+\code{latexmkrc}. TeXShop bringt es mit, aber nicht eingeschaltet. Verschieb die Datei
+\code{lualatexmk.engine} aus \code{\textasciitilde/Library/TeXShop/Engines/Inactive/Latexmk/} nach
+\code{\textasciitilde/Library/TeXShop/Engines/}. Starte TeXShop neu, und schreib \code{lualatexmk}
+statt \code{LuaLaTeX} in die erste Zeile.
+
+\subsection{TeXstudio}
+
+Öffne „Optionen“, „TeXstudio konfigurieren“ und dort „Befehle“. Ersetze in der Zeile \en{Latexmk}
+den Teil \code{-pdf} durch \code{-lualatex}. Wähle danach unter „Erzeugen“ \en{Latexmk} als
+Standardcompiler. F1 erzeugt und zeigt das PDF.
+
+\section{Die Kommandozeile}
+\label{sec:shell}
+
+Du kannst das PDF auch ohne besonderen Editor erzeugen. Wechsle auf der Kommandozeile in den Ordner
+deines Dokuments, und ruf \code{latexmk} auf. Hinter \code{cd} steht der Weg zum Ordner, hier vom
+Benutzerordner aus:
+
+\begin{verbatim}
+cd dbf-latex/jahresbericht
+latexmk bericht
+\end{verbatim}
+
+Das Programm startet LuaLaTeX so oft, bis Inhaltsverzeichnis und Verweise stimmen. Liegt keine Datei
+\code{latexmkrc} im Ordner, schreibst du \code{latexmk -lualatex bericht}. \autoref{tab:latexmk}
+nennt weitere Aufrufe.
+
+\begin{datatable}[
+  caption = {Nützliche Aufrufe von latexmk},
+  label   = tab:latexmk
+]{lX}
+  Aufruf & Wirkung \\
+  \code{latexmk bericht} & Erzeugt das PDF, wenn es veraltet ist. \\
+  \code{latexmk -pvc bericht} & Zeigt das PDF und hält es aktuell. \\
+  \code{latexmk -g bericht} & Erzeugt das PDF auch ohne Änderung neu. \\
+  \code{latexmk -c bericht} & Löscht die Hilfsdateien. Das PDF bleibt. \\
+  \code{latexmk -C bericht} & Löscht die Hilfsdateien und das PDF. \\
+\end{datatable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Am schnellsten beginnst du mit dem Ordner \code{starter}. Darin liegt ein kleiner
+  Bericht mit Platzhaltern. Um Vorträge geht es in \autoref{ch:talks}.}]{Das erste Dokument}
+\label{ch:first}
+
+\section{In fünf Schritten zum PDF}
+
+So machst du aus dem Bericht dein eigenes Dokument:
+
+\begin{steps}
+  \step{Ordner kopieren}
+    Kopiere den Ordner \code{starter}, und nenne die Kopie zum Beispiel \code{jahresbericht}. Sie
+    muss neben dem Ordner \code{dbf} liegen, außer du hast die Vorlage für alle Dokumente
+    installiert.
+  \step{PDF erzeugen}
+    Öffne \code{bericht.tex} in deinem Editor, und erzeuge das PDF. So siehst du, ob alles
+    eingerichtet ist. Der erste Lauf dauert länger, weil LaTeX die Schriften einliest.
+  \step{Angaben eintragen}
+    Trag in \command{documentinfo} den Titel, das Datum und eine Beschreibung ein. Ersetze im
+    Impressum die Platzhalter.
+  \step{Text schreiben}
+    Schreib deinen Text zwischen die Überschriften. Erzeuge das PDF nach jedem Absatz. Dann findest
+    du Fehler schnell.
+  \step{Prüfen}
+    Prüfe das fertige PDF. Wie das geht, steht in \autoref{ch:check}.
+\end{steps}
+
+\section{So ist die Datei aufgebaut}
+
+Eine LaTeX-Datei endet auf \code{.tex}. Dieses kleine Dokument ist vollständig:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass[title=compact]{dbfdoc}
+\documentinfo{
+  title = {Einladung zum Sommerfest},
+  date  = {1. Juni 2026}}
+\begin{document}
+\maketitle
+\section{Wann und wo}
+Wir feiern am 20. Juni im Vereinshaus.
+\section{Anreise}
+Der Bus hält vor der Tür. Stufen gibt es nicht.
+\end{document}
+\end{verbatim}
+
+Die Reihenfolge ist immer gleich:
+
+\begin{enumerate}
+  \item \command{DocumentMetadata} schaltet die Barrierefreiheit ein.
+  \item \command{documentclass} wählt die Vorlage. In den eckigen Klammern stehen Optionen.
+  \item \command{documentinfo} nimmt Titel, Datum und andere Angaben auf.
+  \item Zwischen \verb|\begin{document}| und \verb|\end{document}| steht dein Text.
+\end{enumerate}
+
+\section{Wie LaTeX geschrieben wird}
+
+\subsection{Befehle}
+
+Ein Befehl beginnt mit einem Backslash, dem Zeichen \code{\textbackslash}. In geschweiften Klammern
+steht, worauf er wirkt. Eckige Klammern enthalten Angaben, die du meist auch weglassen kannst.
+
+\begin{verbatim}
+\chapter[style=navy]{Unser Jahr}
+\section{Unsere Projekte}
+\end{verbatim}
+
+Viele Angaben bestehen aus einem Schlüssel und einem Wert, hier \code{style} und \code{navy}.
+Mehrere Angaben trennst du mit einem Komma. Steht ein Komma im Wert selbst, setzt du geschweifte
+Klammern um den Wert.
+
+\subsection{Umgebungen}
+
+Eine Umgebung umschließt einen größeren Teil des Textes, etwa eine Liste. Ihr Name steht am Anfang
+in \verb|\begin{…}| und am Ende in \verb|\end{…}|, der Inhalt dazwischen. Einrücken musst du nicht,
+aber der Code wird dadurch übersichtlich.
+
+\begin{verbatim}
+\begin{itemize}
+  \item Stifte
+  \item Papier
+\end{itemize}
+\end{verbatim}
+
+\subsection{Absätze und Notizen}
+
+Eine leere Zeile beginnt einen neuen Absatz. Ein einfacher Zeilenwechsel zählt nur als Leerzeichen,
+und mehrere Leerzeichen zählen wie eines.
+
+Nach einem Prozentzeichen überspringt LaTeX den Rest der Zeile. So schreibst du Notizen für dich in
+die Datei:
+
+\begin{verbatim}
+Wir haben 12 neue Mitglieder. % Zahl noch prüfen!
+\end{verbatim}
+
+Soll im PDF ein Prozentzeichen stehen, schreibst du einen Backslash davor: \verb|16\,\%| ergibt
+16\,\%. Dabei setzt \verb|\,| ein schmales Leerzeichen.
+
+\subsection{Zeichen mit einer Aufgabe}
+
+Einige Zeichen haben in LaTeX eine Aufgabe. Im Text schreibst du sie anders, wie
+\autoref{tab:characters} zeigt. Alle übrigen Zeichen tippst du direkt, auch ä, ß, € und §.
+
+\begin{datatable}[
+  caption = {Zeichen, die du im Text anders schreibst},
+  label   = tab:characters
+]{lXl}
+  Zeichen & Aufgabe in LaTeX & Im Text \\
+  \code{\%} & Beginnt eine Notiz. & \code{\textbackslash\%} \\
+  \code{\&} & Trennt die Zellen einer Tabelle. & \code{\textbackslash\&} \\
+  \code{\#} & Steht für eine Angabe in eigenen Befehlen. & \code{\textbackslash\#} \\
+  \code{\_} & Stellt in Formeln etwas tief. & \code{\textbackslash\_} \\
+  \code{\textasciicircum} & Stellt in Formeln etwas hoch. & \code{\textbackslash textasciicircum} \\
+  \code{\$} & Beginnt eine Formel. & \code{\textbackslash\$} \\
+  \code{\{} \code{\}} & Fassen etwas zusammen. & \code{\textbackslash\{} \code{\textbackslash\}} \\
+  \code{\textasciitilde} & Leerzeichen ohne Umbruch & \code{\textbackslash textasciitilde} \\
+  \code{\textbackslash} & Beginnt einen Befehl. & \code{\textbackslash textbackslash} \\
+\end{datatable}
+
+Nach Befehlen aus Buchstaben verschluckt LaTeX das Leerzeichen. Mit \verb|{}| bleibt es stehen:
+\verb|\textbackslash{} und|.
+
+Backslash und Klammern liegen auf der deutschen Tastatur so:
+
+\begin{datatable}[here]{lXX}
+  Zeichen & Mac & Windows und Linux \\
+  \code{\textbackslash} & Wahltaste + Umschalt + 7 & AltGr + ß \\
+  \code{\{} \code{\}} & Wahltaste + 8 und 9 & AltGr + 7 und 0 \\
+  \code{[} \code{]} & Wahltaste + 5 und 6 & AltGr + 8 und 9 \\
+\end{datatable}
+
+\section{Die Dateien im Ordner}
+
+Neben deiner Datei \code{bericht.tex} entstehen das PDF und mehrere Hilfsdateien, zum Beispiel
+\code{bericht.aux}, \code{bericht.toc} und \code{bericht.log}. In ihnen merkt sich LaTeX die
+Verweise und das Inhaltsverzeichnis. Du darfst sie jederzeit löschen, sie entstehen beim nächsten
+Lauf neu. In der Datei mit der Endung \code{.log} stehen alle Meldungen.
+
+Sichern und weitergeben musst du nur die Dateien mit der Endung \code{.tex}, deine Bilder und
+\code{latexmkrc}.
+
+\section{Lange Dokumente aufteilen}
+
+Ein langer Bericht bleibt übersichtlich, wenn jedes Kapitel in einer eigenen Datei steht. Mit
+\command{input} holst du sie in das Dokument:
+
+\begin{verbatim}
+\begin{document}
+\maketitle
+\tableofcontents
+\input{kapitel/projekte}
+\input{kapitel/finanzen}
+\end{document}
+\end{verbatim}
+
+Die Datei \code{kapitel/projekte.tex} beginnt gleich mit \command{chapter}. Das PDF erzeugst du
+immer aus der Datei mit \command{documentclass}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Am Anfang der Datei legst du fest, wie das Dokument aussieht und wie es heißt. Alles
+  Weitere übernimmt die Vorlage.}]{Das Dokument einrichten}
+\label{ch:document}
+
+\section{Der erste Befehl}
+\label{sec:metadata}
+
+Diese Zeilen stehen in jedem Dokument ganz oben, noch vor \command{documentclass}:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\end{verbatim}
+
+\begin{entries}
+  \entry{\code{lang}}{Die Sprache des Dokuments, zum Beispiel \code{de-DE} oder \code{en-GB}}
+  \entry{\code{pdfversion}}{Die Fassung des Dateiformats PDF, auf der die Norm aufbaut}
+  \entry{\code{pdfstandard}}{Die Norm: \code{ua-1} steht für PDF/UA-1, die Norm für barrierefreie
+    PDF-Dateien.}
+  \entry{\code{tagging}}{Schaltet die \en{Tags} ein. Das sind unsichtbare Kennzeichen im PDF. Sie
+    sagen einem Screenreader, was eine Überschrift, eine Liste oder eine Tabelle ist.}
+\end{entries}
+
+Fehlt der Befehl, entsteht kein PDF. Die Vorlage meldet dann: \screentext{The document does not ask
+for an accessible PDF.}
+
+Es gibt schon eine neuere Norm, PDF/UA-2. Auch sie beherrscht die Vorlage, mit
+\code{pdfversion = 2.0} und \code{pdfstandard = ua-2}. Bleib aber vorerst bei PDF/UA-1. Das
+Prüfprogramm PAC zum Beispiel unterstützt die neue Norm noch nicht vollständig, wie die
+\href{https://pac.pdf-accessibility.org/de/ressourcen/faq}{Fragen und Antworten zu PAC} sagen.
+
+\section{Ausgabe und Schrift wählen}
+\label{sec:editions}
+
+Optionen stehen bei \command{documentclass} in eckigen Klammern, zum Beispiel so:
+
+\begin{verbatim}
+\documentclass[edition=clear, title=navy]{dbfdoc}
+\end{verbatim}
+
+Schreib den Namen der Option und ihren Wert. Steht nur \code{clear} in den Klammern, ändert sich
+nichts. Weglassen kannst du den Wert nur bei \code{print}, \code{twoside} und \code{openright}
+(\autoref{sec:print}).
+
+\subsection{Vier Ausgaben}
+
+Mit \code{edition} wählst du, für wen das Dokument gedacht ist (\autoref{tab:editions}). Davon
+hängen die Schriftgröße und viele Abstände ab.
+
+\begin{datatable}[
+  caption = {Die Werte der Option \code{edition}},
+  short   = {Die vier Ausgaben},
+  label   = tab:editions
+]{lrX}
+  Wert & Schrift & Gedacht für \\
+  \code{normal} & 11,5\,pt & Fast alle Dokumente. Das ist die Vorgabe: Sie gilt, wenn du nichts
+    wählst. \\
+  \code{clear} & 14\,pt & Menschen, die schlecht sehen \\
+  \code{easy} & 16\,pt & Texte in Leichter Sprache: kurze Zeilen, keine Silbentrennung \\
+  \code{large} & 18\,pt & Großdruck \\
+\end{datatable}
+
+\subsection{Drei Schriften}
+
+Mit \code{font} wählst du die Schrift:
+
+\begin{entries}
+  \entry{\code{facit}}{Für Gedrucktes und für PDF-Dateien von Gedrucktem. Das ist die Vorgabe.}
+  \entry{\code{inter}}{Für Dokumente, die man nur am Bildschirm liest, und für alle ohne Facit}
+  \entry{\code{literata}}{Eine Schrift mit Serifen, das sind kleine Striche an den Enden der
+    Buchstaben. Sie passt zu Büchern, langen Berichten und redaktionellen Beiträgen.}
+\end{entries}
+
+Literata wählst du nur, weil sie zur Gestaltung passt. Leichter zu lesen sind Schriften mit Serifen
+nicht: Studien finden keinen Unterschied. Mehr dazu steht im Design-System unter
+\href{https://design.digitale-barrierefreiheit.org/marke/typografie}{Typografie}. Kopfzeilen,
+Seitenzahlen und kleine Beschriftungen bleiben ohne Serifen, ebenso die Ausgaben \code{clear},
+\code{easy} und \code{large}.
+
+\section{Angaben zum Dokument}
+\label{sec:info}
+
+Alle Angaben stehen an einer Stelle, in \command{documentinfo}:
+
+\begin{verbatim}
+\documentinfo{
+  title       = {Unser Jahr 2026},
+  subtitle    = {Was wir erreicht haben},
+  kicker      = {Jahresbericht},
+  date        = {März 2027},
+  short-title = {Jahresbericht 2026},
+  description = {Was der Verein 2026 getan hat},
+  keywords    = {Jahresbericht, Verein}}
+\end{verbatim}
+
+\autoref{fig:keys} zeigt, wo die Angaben stehen. Pflicht ist nur der Titel. Auch das PDF-Programm
+nennt ihn oben im Fenster, und ein Screenreader sagt ihn als Erstes. Beschreibung und Stichwörter
+stehen nur in den Eigenschaften der Datei.
+
+\image[
+  wide,
+  alt     = {Titelseite und Textseite, Linien führen zu den Namen der Schlüssel},
+  caption = {Hier stehen die Angaben aus \command{documentinfo} auf der Titelseite und in der
+    Fußzeile},
+  short   = {Die Angaben aus \command{documentinfo}},
+  label   = fig:keys
+]{pictures/title-keys}
+
+In der Fußzeile jeder Seite steht der Titel. Ist er lang, gibst du mit \code{short-title} eine kurze
+Fassung an. Mit \code{\textbackslash\textbackslash} legst du fest, wo der Titel auf der Titelseite
+umbricht. Das geht auch in Überschriften. In der Fußzeile und im Inhaltsverzeichnis wird daraus ein
+Leerzeichen.
+
+Den Schlüssel \code{author} brauchst du nur, wenn nicht der Verein das Dokument herausgibt. Steht
+das Logo auf der Titelseite, lässt die Vorlage den Namen des Vereins von selbst weg.
+
+\section{Die Titelseite}
+\label{sec:title}
+
+Der Befehl \command{maketitle} setzt die Titelseite. Ihre Form wählst du mit der Option
+\code{title}. \autoref{fig:titles} zeigt die fünf Möglichkeiten, in voller Größe stehen sie im
+Musterdokument in Kapitel~5.
+
+\image[
+  wide, here,
+  alt     = {Fünf kleine Titelseiten nebeneinander, darunter ihre Namen},
+  caption = {Die fünf Titelseiten der Option \code{title}},
+  label   = fig:titles
+]{pictures/title-pages}
+
+\begin{entries}
+  \entry{\code{white}}{Für Berichte und Leitfäden. Das ist die Vorgabe.}
+  \entry{\code{navy}}{Für Veröffentlichungen ohne Logo. Der große Ring auf dieser Seite stammt aus
+    dem Logo, deshalb stehen beide nie zusammen.}
+  \entry{\code{picture}}{Für Dokumente mit einem guten Bild. Es füllt die obere Hälfte der Seite.}
+  \entry{\code{official}}{Für Satzungen, Protokolle und Beschlüsse. Unter dem Titel steht eine Liste
+    mit Angaben.}
+  \entry{\code{compact}}{Für kurze Texte. Oben stehen Logo und Titel, gleich darunter beginnt der
+    Text.}
+\end{entries}
+
+\subsection{Mit einem Bild}
+
+Die Titelseite \code{picture} braucht zwei Angaben: Mit \code{picture} nennst du das Bild, mit
+\code{alt} seinen Alternativtext (\autoref{sec:alt}). Fehlt eine davon, bricht LaTeX mit einem
+Fehler ab. In \code{credit} steht, von wem das Bild ist.
+
+\begin{verbatim}
+\documentinfo{
+  title   = {Jahresbericht 2026},
+  picture = pictures/titelbild,
+  alt     = {Zwei Menschen arbeiten an einem Laptop},
+  credit  = {Foto: Vorname Nachname}}
+\end{verbatim}
+
+Die Vorlage schneidet das Bild so zu, dass es die Fläche füllt. Das Wichtigste sollte also in der
+Mitte sein.
+
+\subsection{Mit einer Liste von Angaben}
+
+Für \code{official} trägst du die Angaben in \code{details} ein, auch das Datum. Die Schlüssel
+\code{date} und \code{author} zeigt diese Titelseite nicht. Links vom Gleichheitszeichen steht der
+Name, rechts der Wert. Einen Wert mit Komma setzt du in geschweifte Klammern.
+
+\begin{verbatim}
+\documentinfo{
+  title   = {Protokoll der Mitgliederversammlung},
+  details = {
+    Datum    = {17. Dezember 2026, 18 Uhr},
+    Ort      = Nürnberg,
+    Anwesend = 12 Mitglieder}}
+\end{verbatim}
+
+\section{Das Impressum}
+
+Die Umgebung \code{imprint} setzt eine Seite, auf der die Angaben unten stehen. Meist ist das die
+Rückseite der Titelseite. Vor jeder Angabe steht in eckigen Klammern, worum es geht:
+
+\begin{verbatim}
+\begin{imprint}
+  \item[Herausgeber] Digitale Barrierefreiheit e.V.
+  \item[Stand] März 2027
+\end{imprint}
+\end{verbatim}
+
+Ein Impressum mit allen Angaben, die ein Bericht von uns braucht, steht im Ordner \code{starter}.
+
+\section{Die Sprache}
+\label{sec:language}
+
+Ein Dokument hat eine Hauptsprache, Deutsch oder Englisch. Du legst sie mit \code{lang} im ersten
+Befehl fest: \code{de-DE} für Deutsch, \code{en-GB} für britisches und \code{en-US} für
+amerikanisches Englisch. Danach richten sich:
+
+\begin{itemize}
+  \item Wörter, die die Vorlage selbst schreibt, etwa „Inhalt“ und „Abbildung“
+  \item die Trennung von Wörtern
+  \item die Aussprache im Screenreader
+\end{itemize}
+
+Einzelne Wörter in einer anderen Sprache kennzeichnest du im Text. Das steht in
+\autoref{sec:foreign}.
+
+\section{Dokumente ohne Kapitel}
+\label{sec:sections-only}
+
+Kurze Texte brauchen keine Kapitel. Beginnst du gleich mit einem Abschnitt, zählt die Vorlage die
+Abschnitte 1, 2, 3. Für Screenreader sind sie dann die oberste Ebene. Ein Kapitel darf danach nicht
+mehr kommen.
+
+\subsection{Protokolle}
+
+Ein Protokoll kommt mit wenigen Elementen aus. Ein Beschluss steht in einem Hinweis, damit man ihn
+später schnell findet.
+
+\begin{verbatim}
+\section{Finanzen}
+Die Kasse ist geprüft.
+\begin{notice}[type=important,
+  title={Beschluss vom 17. Dezember 2026}]
+Der Verein druckt den Jahresbericht.
+\end{notice}
+\section{Verschiedenes}
+Die nächste Sitzung ist am 14. Januar.
+\begin{signatures}
+  \signature{Vorname Nachname}{Vorsitz}
+  \signature{Vorname Nachname}{Protokoll}
+\end{signatures}
+\end{verbatim}
+
+\subsection{Satzungen und Ordnungen}
+
+In einer Satzung heißen die Abschnitte §\,1, §\,2, §\,3, und die Absätze darin tragen Nummern in
+runden Klammern. Beides stellst du vor \verb|\begin{document}| ein:
+
+\begin{verbatim}
+\renewcommand\thesection{§\,\arabic{section}}
+\renewcommand\labelenumi{(\theenumi)}
+\end{verbatim}
+
+Im Text schreibst du dann nur noch die Überschrift und eine nummerierte Liste:
+
+\begin{verbatim}
+\section{Name und Sitz}
+\label{sec:name}
+\begin{enumerate}
+  \item Der Verein führt den Namen …
+  \item Er hat seinen Sitz in …
+\end{enumerate}
+\end{verbatim}
+
+Mit \verb|\ref{sec:name}| verweist du auf „§\,1“. Eine Liste in der Liste zählt a), b), c).
+
+\section{Mehrere Ausgaben aus einem Text}
+\label{sec:several-editions}
+
+Aus demselben Text kannst du verschiedene Ausgaben machen, etwa eine normale und eine in Großdruck.
+Dafür teilst du das Dokument auf. Die Datei \code{bericht.tex} enthält nur den Anfang:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbfdoc}
+\input{text}
+\end{verbatim}
+
+Alles Weitere steht in \code{text.tex}, von \command{documentinfo} bis \verb|\end{document}|. Eine
+Kopie der ersten Datei nennst du \code{bericht-grossdruck.tex} und ergänzt darin die Option:
+
+\begin{verbatim}
+\documentclass[edition=large]{dbfdoc}
+\end{verbatim}
+
+So entstehen beide PDF-Dateien auf einmal:
+
+\begin{verbatim}
+latexmk bericht bericht-grossdruck
+\end{verbatim}
+
+Sieh dir jede Ausgabe ganz an. Zeilen und Seiten brechen überall anders um. Schrift in Bildern
+wächst nicht mit. Für Großdruck sollte auch sie mindestens 16\,pt groß sein.
+
+\section{Eigene Befehle und Pakete}
+\label{sec:preamble}
+
+Zwischen \command{documentclass} und \verb|\begin{document}| ist Platz für eigene Befehle. Ein
+langer Name bekommt zum Beispiel eine Abkürzung:
+
+\begin{verbatim}
+\newcommand\verein{Digitale Barrierefreiheit e.V.}
+\end{verbatim}
+
+Danach schreibst du im Text \verb|\verein{}|. Die leeren Klammern sorgen dafür, dass das Leerzeichen
+dahinter erhalten bleibt.
+
+An derselben Stelle lädst du mit \command{usepackage} Pakete, also Erweiterungen für LaTeX. Das ist
+selten nötig, denn die Vorlage bringt die wichtigsten mit, etwa für Bilder, Tabellen, Formeln und
+Links. Nicht jedes Paket erzeugt richtige \en{Tags}. Welche du meiden solltest, steht in
+\autoref{sec:packages}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Überschriften gliedern dein Dokument. Viele Menschen mit Screenreader
+  springen von einer zur nächsten, statt alles von vorn zu hören.}]{Gliedern und verweisen}
+\label{ch:structure}
+
+\section{Kapitel}
+\label{sec:chapters}
+
+Ein Kapitel beginnt auf einer neuen Seite. In eckigen Klammern stehen Angaben, die du auch weglassen
+kannst:
+
+\begin{verbatim}
+\chapter[
+  lead  = {Ein oder zwei Sätze zum Inhalt},
+  short = {Projekte}
+]{Unsere Projekte im Jahr 2026}
+\label{ch:projekte}
+\end{verbatim}
+
+Mit \code{lead} steht unter dem Titel ein Vorspann in größerer Schrift. \code{short} ist eine kurze
+Fassung des Titels für das Inhaltsverzeichnis und die Kopfzeile. Das \command{label} brauchst du für
+Verweise (\autoref{sec:references}).
+
+\subsection{Fünf Kapitelanfänge}
+
+\autoref{fig:openings} zeigt, wie Kapitel beginnen können. Mit der Option \code{chapter} legst du
+die Form für das ganze Dokument fest.
+
+\image[
+  wide, here,
+  alt     = {Fünf kleine Seiten mit einem Kapitelanfang, darunter ihre Namen},
+  caption = {Die fünf Kapitelanfänge der Option \code{chapter}},
+  label   = fig:openings
+]{pictures/chapter-openings}
+
+Soll nur ein Kapitel anders beginnen, gibst du bei ihm \code{style} an:
+
+\begin{verbatim}
+\chapter[style=navy]{Unser Jahr}
+\end{verbatim}
+
+\begin{entries}
+  \entry{\code{plain}}{Für fast alle Dokumente. Das ist die Vorgabe.}
+  \entry{\code{ring}}{Die Nummer steht in einem Ring aus neun Stücken. Dunkel ist nur das Stück
+    dieses Kapitels. Das passt zu Berichten mit höchstens neun Kapiteln.}
+  \entry{\code{band}}{Titel und Vorspann stehen auf einer hellblauen Fläche.}
+  \entry{\code{navy}}{Der Titel steht auf einer eigenen Seite in Marineblau. Das passt zu wenigen
+    großen Teilen.}
+  \entry{\code{picture}}{Ein Bild füllt den oberen Teil der Seite. Dafür brauchst du
+    \code{picture} und \code{alt}, dazu passt \code{credit}.}
+\end{entries}
+
+\subsection{Kapitel ohne Nummer}
+
+Mit einem Stern hat ein Kapitel keine Nummer. Es steht nicht im Inhaltsverzeichnis, aber in den
+Lesezeichen des PDF. Für seine Abschnitte gilt dasselbe. Das passt zu einem kurzen Vorwort:
+\verb|\chapter*{Vorwort}|.
+
+Soll das Vorwort im Inhaltsverzeichnis stehen, lässt du den Stern weg. Schreib davor
+\command{frontmatter} und danach \command{mainmatter}. Für ein Kapitel ohne Nummer am Ende gibt es
+\command{backmatter}.
+
+\begin{verbatim}
+\frontmatter
+\tableofcontents
+\chapter{Vorwort}
+…
+\mainmatter
+\chapter{Unser Jahr}
+\end{verbatim}
+
+\section{Abschnitte}
+
+Unter einem Kapitel gibt es weitere Ebenen. \autoref{tab:levels} nennt sie der Reihe nach.
+
+\begin{datatable}[
+  caption = {Die Ebenen der Überschriften},
+  label   = tab:levels
+]{Xll}
+  Befehl & Nummer & Im Inhaltsverzeichnis \\
+  \command{chapter} & 1 & ja \\
+  \command{section} & 1.1 & ja \\
+  \command{subsection} & 1.1.1 & nein \\
+  \command{subsubsection} & keine & nein \\
+  \command{paragraph} & keine, steht im Absatz & nein \\
+  \command{subparagraph} & keine, steht im Absatz & nein \\
+\end{datatable}
+
+Lass keine Ebene aus. Nach einem Kapitel kommt ein Abschnitt, nie gleich ein Unterabschnitt. Sonst
+klingt es im Screenreader, als fehle ein Stück Text. Die Vorlage warnt dich, wenn das passiert.
+\command{paragraph} passt deshalb nur unter eine Überschrift mit \command{subsubsection}.
+
+Auch Abschnitte können einen Stern und eine kurze Fassung haben:
+
+\begin{verbatim}
+\section[Beratung]{Beratung für Schulen und Behörden}
+\section*{Dank}
+\end{verbatim}
+
+\section{Vorspann}
+
+Der Vorspann sagt in ein oder zwei Sätzen, worum es geht. Bei einem Kapitel schreibst du ihn in
+\code{lead}. Unter die Überschrift eines Abschnitts oder den Titel eines kurzen Textes setzt du die
+Umgebung \code{lead}:
+
+\begin{verbatim}
+\begin{lead}
+In diesem Jahr haben wir drei Projekte begonnen.
+\end{lead}
+\end{verbatim}
+
+\section{Verzeichnisse}
+
+\command{tableofcontents} setzt das Inhaltsverzeichnis. Es enthält Kapitel, Abschnitte, die Quellen
+und andere Verzeichnisse. Sollen auch Unterabschnitte darin stehen, schreib vor
+\verb|\begin{document}| diese Zeile:
+
+\begin{verbatim}
+\setcounter{tocdepth}{2}
+\end{verbatim}
+
+\command{listoffigures} listet Bilder und Diagramme auf, \command{listoftables} die Tabellen. Beide
+lohnen sich nur, wenn jemand darin etwas sucht.
+
+\section{Querverweise}
+\label{sec:references}
+
+Schreib nie „siehe Seite 12“, denn Nummern ändern sich. Gib der Stelle mit \command{label} einen
+Namen, und verweise auf diesen Namen. LaTeX setzt die Nummer ein und macht daraus einen Link.
+
+\begin{verbatim}
+\section{Beratung}
+\label{sec:beratung}
+…
+Mehr dazu steht in \autoref{sec:beratung}.
+\end{verbatim}
+
+Bei Bildern, Tabellen und Diagrammen gibst du den Namen mit \code{label} an. Sie brauchen dann auch
+eine \code{caption}, denn sonst haben sie keine Nummer. Der Name darf aus Buchstaben, Ziffern,
+Bindestrich und Doppelpunkt bestehen. \autoref{tab:references} zeigt, welcher Befehl was schreibt.
+
+\begin{datatable}[
+  caption = {Befehle für Querverweise},
+  label   = tab:references
+]{lXl}
+  Befehl & Schreibt & Beispiel \\
+  \command{autoref}\code{\{…\}} & Wort und Nummer & \autoref{sec:references} \\
+  \command{ref}\code{\{…\}} & Nur die Nummer & \ref{sec:references} \\
+  \command{pageref}\code{\{…\}} & Nur die Seitenzahl & \pageref{sec:references} \\
+  \command{nameref}\code{\{…\}} & Den Text der Überschrift & \nameref{sec:references} \\
+\end{datatable}
+
+Hat eine Überschrift keine Nummer, steht an deren Stelle ihr Text, zum Beispiel: Abschnitt „Dank“.
+Auch die Punkte einer nummerierten Liste und die Schritte einer Anleitung können einen Namen haben.
+Dafür steht \command{label} direkt hinter \command{item} oder hinter \command{step}\code{\{…\}}.
+Dann schreibt \command{autoref} zum Beispiel „Punkt~2“ oder „Schritt~2“.
+
+\section{Links}
+
+Ein Link nennt sein Ziel, auch ohne den Satz drumherum. Viele Menschen mit Screenreader springen von
+Link zu Link und hören nur diese Wörter. Schreib also nicht „hier“ oder „mehr“.
+
+\begin{verbatim}
+\href{https://www.w3.org/WAI/}
+  {\en{Web Accessibility Initiative} (englisch)}
+\href{mailto:info@example.org}{info@example.org}
+\end{verbatim}
+
+Führt der Link zu einem Text in einer anderen Sprache, nennst du sie. Bei einer Datei nennst du
+Format und Größe, zum Beispiel „Mitgliedsantrag (PDF, 96\,KB)“. Nur in Quellenangaben zeigst du die
+Adresse selbst, mit \verb|\url{https://…}|. Auf Papier kann niemand einen Link öffnen. Nenne
+wichtige Adressen deshalb auch bei den Quellen.
+
+\section{Fußnoten}
+\label{sec:footnotes}
+
+Eine Fußnote ist für Nebensachen da. Was alle wissen sollen, gehört in den Text. Setz den Befehl
+ohne Leerzeichen hinter das Wort oder den Punkt:
+
+\begin{verbatim}
+Wir haben 12 neue Mitglieder.\footnote{Stand:
+  31. Dezember 2026}
+\end{verbatim}
+
+Fußnoten stehen im Text, in Listen, in Überschriften und in Tabellen mit \code{long}. Das
+Inhaltsverzeichnis lässt sie weg. In Bildern, in Diagrammen, in kurzen Tabellen und in den
+Überschriften einer Tabelle sind sie nicht möglich. Schreib ihren Text dann in \code{source}. Auch
+in Kästen gehen Fußnoten nicht, also nicht in Hinweisen, Einträgen, Kennzahlen, Unterschriften,
+großen Zitaten und im Vorspann eines Kapitels. Dasselbe gilt für die eckigen Klammern hinter
+\command{item}. Im Titel eines Kapitels sind Fußnoten nur mit den Kapitelanfängen \code{plain} und
+\code{ring} möglich.
+
+\section{Quellen}
+
+Quellen sammelst du am Ende in \code{thebibliography}. Jede hat einen kurzen Namen, auf den du mit
+\command{cite} verweist. Die 9 in den Klammern gibt an, wie breit die Nummern sind. Bei zehn oder
+mehr Quellen schreibst du 99.
+
+\begin{verbatim}
+Das steht im Gesetz~\cite{bgg}.
+…
+\begin{thebibliography}{9}
+  \bibitem{bgg} Bundesministerium der Justiz
+    und für Verbraucherschutz:
+    Behindertengleichstellungsgesetz.
+    \url{https://www.gesetze-im-internet.de/bgg/}
+\end{thebibliography}
+\end{verbatim}
+
+Mit \verb|\cite[S.~5]{bgg}| nennst du auch die Seite. Zu einer Zahl gehören immer die Quelle und das
+Jahr.
+
+\section{Anhang}
+
+Nach \command{appendix} haben Kapitel Buchstaben statt Nummern, und \command{autoref} schreibt zum
+Beispiel „Anhang~A“. Alles andere bleibt gleich:
+
+\begin{verbatim}
+\appendix
+\chapter{Alle Termine}
+\end{verbatim}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Die meisten Wörter brauchen keinen Befehl. Dieses Kapitel zeigt, was du tust, wenn
+  ein Wort auffallen soll, aus einer anderen Sprache stammt oder nicht umbrechen darf.}]{Text
+  schreiben}
+\label{ch:text}
+
+\section{Hervorheben}
+
+Hebe nur wenige Wörter hervor, sonst fällt keines mehr auf.
+
+\begin{verbatim}
+Der Antrag muss \textbf{bis zum 1.~März} da sein.
+Das steht im \textit{Ratgeber Leichte Sprache}.
+\marker{Die Beratung kostet nichts.}
+\end{verbatim}
+
+\command{textbf} setzt ein wichtiges Wort in Semibold, einer kräftigeren Schrift. \command{textit}
+setzt Titel von Werken kursiv. \command{marker} unterlegt eine wichtige Aussage gelb wie ein
+Textmarker, höchstens einmal pro Absatz.
+
+Screenreader sagen meist nicht, dass ein Wort hervorgehoben ist. Der Satz muss also auch ohne
+Hervorhebung verständlich sein. Unterstrichen sind bei uns nur Links.
+
+\section{Andere Sprachen}
+\label{sec:foreign}
+
+Ein Screenreader spricht ein englisches Wort nur richtig aus, wenn es gekennzeichnet ist. Für
+Englisch gibt es \command{en}, für alle anderen Sprachen \command{foreign} mit dem Kürzel der
+Sprache.
+
+\begin{verbatim}
+Den Bericht gibt es auch in \en{Plain Language}.
+„\foreign{fr}{Liberté}“ heißt auf Deutsch „Freiheit“.
+\end{verbatim}
+
+Kürzel sind zum Beispiel \code{fr} für Französisch, \code{tr} für Türkisch und \code{uk} für
+Ukrainisch. Namen von Menschen und Firmen kennzeichnest du nicht, ebenso wenig Wörter, die im Duden
+stehen. In einem englischen Dokument nimmst du für deutsche Wörter \verb|\foreign{de}{…}|.
+
+Unsere Schriften haben lateinische, griechische und kyrillische Buchstaben, aber zum Beispiel keine
+arabischen. Ein PDF, in dem Zeichen fehlen, besteht die Prüfung nicht.
+
+\section{Abkürzungen}
+
+Erkläre eine Abkürzung, wenn sie zum ersten Mal vorkommt: „das Behindertengleichstellungsgesetz
+(BGG)“. Danach reicht die Abkürzung. Mit \command{abbr} gibst du ihr die Langform unsichtbar mit.
+Manche Screenreader lesen sie vor.
+
+\begin{verbatim}
+\abbr{BGG}{Behindertengleichstellungsgesetz}
+\end{verbatim}
+
+\section{Nummern zum Abtippen}
+
+Manche Nummern tippt jemand ab, etwa eine Telefon- oder Kontonummer. \command{identifier} setzt sie
+in einer Schrift, in der man Null und~O gut unterscheiden kann, ebenso Eins und kleines~l:
+
+\begin{verbatim}
+\identifier{DE00 1234 5678 9012 3456 78}
+\end{verbatim}
+
+So sieht das aus (erfundene Nummer): \identifier{DE00 1234 5678 9012 3456 78}.
+
+\section{Leerzeichen, Striche und Anführungszeichen}
+\label{sec:typing}
+
+\autoref{tab:typing} zeigt die Zeichen, auf die es beim Tippen ankommt. Das schmale Leerzeichen und
+das Zeichen \code{\textasciitilde} verhindern, dass die Zeile an dieser Stelle umbricht. Bei Angaben
+wie „§\,4“, „50\,\%“, „28.~Juni“ und „z.\,B.“ sorgt die Vorlage auch von selbst dafür.
+
+\begin{datatable}[
+  caption = {Leerzeichen, Striche und Anführungszeichen},
+  label   = tab:typing
+]{Xll}
+  Was & Im Code & Im PDF \\
+  Zahl und Einheit & \code{16\textbackslash,\textbackslash\%} & 16\,\% \\
+  Abkürzung & \code{z.\textbackslash,B.} & z.\,B. \\
+  Verhältnis & \code{4,5\textbackslash,:\textbackslash,1} & 4,5\,:\,1 \\
+  Was zusammenbleiben soll & \code{Halle\textasciitilde 5} & Halle~5 \\
+  Gedankenstrich & \code{Wort – Wort} & Wort – Wort \\
+  Bereich & \code{10–12 Uhr} & 10–12 Uhr \\
+  Anführungszeichen & \code{„Wort“} & „Wort“ \\
+  Anführungszeichen innen & \code{‚Wort‘} & ‚Wort‘ \\
+\end{datatable}
+
+Hat deine Tastatur keinen Gedankenstrich, tippst du im Text zwei Bindestriche: Aus \code{--} wird
+ein „–“. Fehlen dir auch die Anführungszeichen, schreibst du
+\code{\textbackslash glqq Wort\textbackslash grqq\{\}}.
+
+Nimm keine geraden Anführungszeichen wie auf einer Schreibmaschine. Aus \code{"Ja"} wird im PDF
+”Ja”, und beide Zeichen sind falsch. LaTeX meldet das nicht. Such deshalb vor der Abgabe nach ihnen.
+
+\section{Trennung}
+
+Der Text läuft rechts frei aus. Die Vorlage trennt nur, wo es nötig ist, und nur Wörter ab sieben
+Buchstaben. In Leichter Sprache trennt sie nie.
+
+Kennt LaTeX ein Wort nicht, trennt es manchmal falsch. Mit \command{-} zeigst du, wo ein einzelnes
+Wort umbrechen darf. Für das ganze Dokument schreibst du die Wörter vor \verb|\begin{document}|:
+
+\begin{verbatim}
+\babelhyphenation[ngerman]{Vereins-register}
+…
+Beim Grund\-buchamt liegt der Eintrag.
+\end{verbatim}
+
+Diese Wörter trennt LaTeX dann nur noch an den gezeigten Stellen. Ein Wort mit Bindestrich bricht
+nur nach dem Bindestrich um. Schreibst du stattdessen \command{babelhyphen}\code{\{hard\}}, dürfen
+auch die Teile getrennt werden.
+
+\section{Code}
+\label{sec:code}
+
+Namen von Dateien, Befehle und anderen Code setzt du im Satz mit \command{code}. Ein längeres Stück
+steht in der Umgebung \code{verbatim}. Darin zählt jedes Zeichen, wie es da steht.
+
+\begin{verbatim}
+Öffne die Datei \code{bericht.tex}.
+Der Schalter heißt \verb|--self|.
+\end{verbatim}
+
+In \command{code} schreibst du die Zeichen aus \autoref{tab:characters} wie im Text. \command{verb}
+nimmt alles, was zwischen den beiden Strichen steht, unverändert. Es funktioniert aber nicht in
+Tabellen und nicht in den Klammern eines anderen Befehls, etwa in einer Überschrift, Fußnote oder
+Bildunterschrift. Nimm dort \command{code}.
+
+In eine Zeile von \code{verbatim} passen 54~Zeichen, in den Ausgaben \code{large} und \code{easy}
+etwa~40. Eine längere Zeile bricht an einem Leerzeichen um, und eine feine Linie am Rand zeigt das.
+Ein Block steht immer ganz auf einer Seite.
+
+\section{Formeln}
+\label{sec:formulas}
+
+Eine Formel im Satz steht zwischen \command{(} und \command{)}. Eine eigene Zeile bekommt sie
+zwischen \command{[} und \command{]}. Mit \command{mathalt} schreibst du dazu, was ein Screenreader
+vorlesen soll:
+
+\begin{verbatim}
+Die Fläche ist \mathalt{a mal b}{\(a \cdot b\)}.
+\mathalt{K gleich L 1 geteilt durch L 2}
+  {\[ K = \frac{L_1}{L_2} \]}
+\end{verbatim}
+
+Formeln nur aus Buchstaben, Ziffern und Zeichen wie + oder = brauchen das nicht, zum Beispiel
+\(2 + 3 = 5\). Bei allen anderen warnt dich die Vorlage, wenn die Worte fehlen. Ein Screenreader
+liest dann den LaTeX-Code vor.
+
+Ein Komma zwischen zwei Ziffern setzt du in einer Formel in geschweifte Klammern: \verb|\(4{,}5\)|.
+Sonst steht dahinter ein Leerzeichen. Soll die Formel eine Nummer haben, nimmst du statt der eckigen
+Klammern die Umgebung \code{equation}.
+
+\section{Symbole und Farben}
+\label{sec:icons}
+
+Die Symbole unseres Design-Systems rufst du mit ihrem Namen auf. Ein Symbol steht nie allein, denn
+Screenreader überspringen es. Dahinter folgen \code{\textasciitilde} und das Wort:
+\icon{mail}~E-Mail.
+
+\begin{verbatim}
+\icon{mail}~E-Mail
+\icon{phone}~Telefon
+\end{verbatim}
+
+Alle Namen stehen in \autoref{sec:ref-icons}, dazu die Farben. Mit \verb|\textcolor{Farbe}{Text}|
+färbst du einzelne Wörter, aber das brauchst du selten. Farbe allein darf nie etwas bedeuten. Fällt
+ein Termin aus, genügt es also nicht, ihn rot zu schreiben. Die Worte „fällt aus“ müssen
+dabeistehen.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[short={Listen, Kästen und Zitate}, lead={Manches versteht man schneller, wenn es nicht im
+  Absatz steht. Wie die Elemente aussehen, zeigt das Musterdokument in Kapitel~2.}]{Listen, Kästen
+    und Zitate}
+\label{ch:lists}
+
+\section{Listen}
+
+Eine Liste fasst gleichartige Dinge zusammen. Der Satz davor sagt, worum es geht. Mit \code{itemize}
+bekommt sie Punkte, mit \code{enumerate} Nummern. Nummern nimmst du, wenn die Reihenfolge zählt.
+
+\begin{verbatim}
+Bring bitte mit:
+\begin{itemize}
+  \item deinen Ausweis
+  \item Unterlagen:
+    \begin{itemize}
+      \item den Antrag
+      \item den letzten Bescheid
+    \end{itemize}
+\end{itemize}
+\end{verbatim}
+
+Tipp Striche und Nummern nie von Hand. Sonst weiß ein Screenreader nicht, dass eine Liste beginnt
+und wie viele Punkte sie hat.
+
+Mit \verb|\begin{enumerate}[start=4]| beginnt die Zählung bei~4. Mit \verb|[resume=true]| zählt eine
+Liste dort weiter, wo die letzte aufgehört hat. Auch eine Anleitung mit \code{steps} zählt dabei als
+Liste.
+
+Zu einem Punkt dürfen auch ein Bild, eine Tabelle, ein Hinweis oder ein Stück Code gehören. Sie
+rücken mit ihm ein. Gib Bildern und Tabellen dafür \code{here} (\autoref{sec:floats}).
+
+\section{Schritte}
+
+Für eine Anleitung gibt es \code{steps}. Jeder Schritt hat einen Titel und eine große Nummer. Darin
+sind auch mehrere Absätze, Listen und Bilder möglich. Nimm diese Form nur für echte Abläufe.
+
+\begin{verbatim}
+\begin{steps}
+  \step{Antrag ausfüllen}
+    Trag deinen Namen und deine Adresse ein.
+  \step{Antrag abschicken}
+    Schick ihn mit der Post oder als E-Mail.
+\end{steps}
+\end{verbatim}
+
+\section{Begriffe und Angaben}
+
+Ein Glossar, Öffnungszeiten oder Kontakte setzt du mit \code{entries}. Links steht der Begriff,
+rechts die Erklärung. Feine Linien trennen die Einträge.
+
+\begin{verbatim}
+\begin{entries}
+  \entry{Beratung}{Dienstag, 16 bis 18 Uhr}
+  \entry{Offener Treff}{Jeden ersten Freitag im Monat}
+\end{entries}
+\end{verbatim}
+
+Brauchen die Begriffe mehr Platz, gibst du die Breite an: \verb|\begin{entries}[.4\linewidth]| macht
+die linke Spalte 40\,\% breit. Ohne Linien geht es mit \code{description}. Dort steht der Begriff in
+eckigen Klammern: \verb|\item[Beratung]|.
+
+\section{Hinweise}
+\label{sec:notices}
+
+Ein Hinweis unterbricht den Text und fällt auf. Nimm deshalb höchstens einen pro Seite.
+
+\begin{verbatim}
+\begin{notice}[type=warning]
+Der Aufzug ist bis Freitag außer Betrieb.
+\end{notice}
+\end{verbatim}
+
+Die fünf Arten unterscheiden sich in Farbe, Symbol und Wort (\autoref{tab:notices}).
+
+\begin{datatable}[
+  caption = {Die Arten von Hinweisen},
+  label   = tab:notices
+]{llX}
+  Art & Beschriftung & Gedacht für \\
+  \code{info} & Hinweis & Ergänzungen, die man überspringen kann. Das ist die Vorgabe. \\
+  \code{warning} & Achtung & Dinge, die schiefgehen können \\
+  \code{error} & Fehler & Etwas, das nicht funktioniert hat \\
+  \code{success} & Erledigt & Etwas, das geklappt hat \\
+  \code{important} & Wichtig & Beschlüsse und Aussagen des Vereins \\
+\end{datatable}
+
+Mit \code{title} bekommt der Hinweis eine Überschrift. Ein Hinweis steht immer ganz auf einer Seite,
+und Fußnoten sind darin nicht möglich.
+
+\section{Kennzahlen}
+
+Große Zahlen fallen auf. Bis zu vier davon passen in \code{keyfigures}. Zwei oder drei stehen
+nebeneinander, vier in zwei Reihen. Bei größerer Schrift stehen drei untereinander. Jede hat drei
+Teile: die Zahl, einen kurzen Text und die Quelle mit Jahr. Ohne Quelle meldet die Vorlage einen
+Fehler.
+
+\begin{verbatim}
+\begin{keyfigures}
+  \keyfigure{7,8 Mio.}
+    {schwerbehinderte Menschen lebten Ende 2025
+     in Deutschland.}
+    {Statistisches Bundesamt, 2026}
+\end{keyfigures}
+\end{verbatim}
+
+\section{Zitate}
+
+Ein kurzes Zitat steht in Anführungszeichen im Satz. Ein längeres bekommt mit \code{quote} einen
+eigenen Absatz. Auch dort setzt du die Anführungszeichen selbst.
+
+Für einen einzelnen starken Satz gibt es \code{pullquote}. Er steht in großer Schrift ohne
+Anführungszeichen. In den geschweiften Klammern steht, wer ihn gesagt hat oder woher er stammt:
+
+\begin{verbatim}
+\begin{pullquote}{Startseite unserer Website, 2026}
+Teilhabe darf nicht an einem Bildschirm scheitern.
+\end{pullquote}
+\end{verbatim}
+
+Zitiere nur, was jemand wirklich gesagt oder geschrieben hat.
+
+\section{Unterschriften}
+
+\code{signatures} lässt Platz, um auf Papier zu unterschreiben. Zwei Unterschriften stehen
+nebeneinander.
+
+\begin{verbatim}
+\begin{signatures}
+  \signature{Vorname Nachname}{Vorsitz}
+  \signature[picture=pictures/unterschrift]
+    {Vorname Nachname}{Stellvertretung}
+\end{signatures}
+\end{verbatim}
+
+Mit \code{picture} setzt du ein Bild der Unterschrift ein. Den Alternativtext „Unterschrift von …“
+schreibt die Vorlage selbst.
+
+\section{Leichte Sprache}
+
+Leichte Sprache ist eine stark vereinfachte Form des Deutschen mit eigenen Regeln. Ist nur ein Teil
+des Dokuments in Leichter Sprache, setzt du ihn in \code{easylanguage}. Die Schrift ist dort größer,
+und nichts wird getrennt. Jeder Satz beginnt in einer neuen Zeile. Dafür schreibst du
+\code{\textbackslash\textbackslash} an das Ende der Zeile.
+
+\begin{verbatim}
+\begin{easylanguage}
+Du kannst uns anrufen.\\
+Wir beraten dich.\\
+Die Beratung kostet nichts.
+\end{easylanguage}
+\end{verbatim}
+
+Ist das ganze Dokument in Leichter Sprache, nimmst du die Option \code{edition=easy}. Fertig ist ein
+Text in Leichter Sprache erst, wenn Menschen mit Lernschwierigkeiten ihn gelesen und verstanden
+haben.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Tabellen sind zum Nachschlagen und Vergleichen da. Für zwei Zahlen reicht ein
+  Satz.}]{Tabellen}
+\label{ch:tables}
+
+\section{Eine Tabelle schreiben}
+
+Tabellen setzt du mit \code{datatable}. In eckigen Klammern stehen die Angaben, in geschweiften die
+Spalten.
+
+\begin{verbatim}
+\begin{datatable}[
+  caption = {Beratungen (erfundene Zahlen)},
+  label   = tab:beratungen
+]{Xrr}
+  Monat & 2025 & 2026 \\
+  Januar & 8 & 11 \\
+  Februar & 10 & 9 \\
+\end{datatable}
+\end{verbatim}
+
+\begin{datatable}[
+  here,
+  caption = {Beratungen (erfundene Zahlen)},
+  label   = tab:example
+]{Xrr}
+  Monat & 2025 & 2026 \\
+  Januar & 8 & 11 \\
+  Februar & 10 & 9 \\
+\end{datatable}
+
+Der Titel aus \code{caption} sagt, was die Tabelle zeigt. Zellen trennst du mit \code{\&}, und jede
+Zeile endet mit \code{\textbackslash\textbackslash}. Mit \code{source} nennst du unter der Tabelle
+die Quelle der Daten. Linien und Abstände setzt die Vorlage. Befehle wie \command{hline}
+überspringt sie.
+
+\section{Die Spalten}
+\label{sec:columns}
+
+Jeder Buchstabe in den geschweiften Klammern steht für eine Spalte:
+
+\begin{entries}[.2\linewidth]
+  \entry{\code{l}}{Linksbündig, so breit wie der längste Eintrag. Der Text bricht nicht um.}
+  \entry{\code{r}}{Rechtsbündig mit gleich breiten Ziffern, für Zahlen}
+  \entry{\code{c}}{In der Mitte, für kurze Zeichen}
+  \entry{\code{X}}{Nimmt den Platz, der übrig bleibt. Der Text bricht um. Mehrere solche Spalten
+    teilen sich den Platz.}
+  \entry{\code{p\{30mm\}}}{So breit, wie du angibst. Der Text bricht um.}
+  \entry{\code{M}}{So breit wie der linke Rand, für die erste Spalte einer Tabelle mit \code{wide}}
+\end{entries}
+
+Ohne \code{wide} ist eine Tabelle so breit wie der Text. Meist passt eine Spalte \code{X} für den
+Text und \code{r} für jede Zahl.
+
+\section{Überschriften in Tabellen}
+
+Zu jeder Zelle kann ein Screenreader die Überschrift ihrer Zeile und ihrer Spalte nennen. Dafür muss
+er wissen, wo sie stehen. Von sich aus nimmt die Vorlage die erste Zeile und die erste Spalte. Passt
+das nicht, änderst du \code{header-rows} oder \code{header-columns}.
+
+\begin{verbatim}
+\begin{datatable}[header-rows=2,
+  caption={Mitglieder (erfundene Zahlen)}]{Xrrrr}
+  & \multicolumn{2}{c}{2025}
+  & \multicolumn{2}{c}{2026} \\
+  Ort & Frauen & Männer & Frauen & Männer \\
+  Nürnberg & 12 & 9 & 14 & 11 \\
+\end{datatable}
+\end{verbatim}
+
+Hier gehören zwei Zeilen zur Überschrift. Mit \command{multicolumn} reicht eine Zelle über mehrere
+Spalten. Ist die erste Spalte keine Überschrift, schreibst du \code{header-columns=0}. Ganz ohne
+Überschriften geht es nicht.
+
+\section{Gruppen und Summen}
+
+\command{groupheading} setzt eine Zwischenüberschrift über die ganze Breite. Eine Zeile mit
+\command{total} steht in Semibold unter einer kräftigen Linie.
+
+\begin{verbatim}
+  \groupheading{Einnahmen} \\
+  Spenden & 640,00 & 815,50 \\
+  \total Summe & 640,00 & 815,50 \\
+\end{verbatim}
+
+\section{Breite und lange Tabellen}
+
+Mit \code{wide} reicht eine Tabelle bis in den linken Rand. Das hilft bei vielen Spalten. Nimm für
+die erste Spalte \code{M}: Dann beginnt die zweite genau dort, wo der Text beginnt. Nur ein sehr
+langes Wort macht \code{M} breiter.
+
+\begin{verbatim}
+\begin{datatable}[wide,
+  caption={Angebote (erfundenes Beispiel)}]{MXXr}
+  Angebot & Für wen & Wann & Plätze \\
+  Beratung & Schulen & Dienstag, 16 Uhr & 4 \\
+  Treff & Alle & Freitag, 18 Uhr & 20 \\
+\end{datatable}
+\end{verbatim}
+
+Ist eine Tabelle höher als eine Seite, geht sie von selbst auf der nächsten weiter. Ihre
+Überschriften stehen dort noch einmal, bei einer geteilten Gruppe auch die Zwischenüberschrift mit
+dem Zusatz „Fortsetzung“.
+
+Mit \code{long} darf auch eine kurze Tabelle geteilt werden. Sie beginnt dann genau dort, wo du sie
+schreibst. Zusammen mit \code{wide} geht das nur, wenn linke und rechte Seiten nicht gespiegelt sind
+(\autoref{sec:print}).
+
+\subsection{Eine Seite im Querformat}
+
+Noch mehr Platz hat eine Seite im Querformat. Dafür brauchst du das Paket \code{pdflscape} und die
+Umgebung \code{landscape}:
+
+\begin{verbatim}
+\usepackage{pdflscape}  % vor \begin{document}
+\begin{landscape}
+\begin{datatable}[here, caption={…}]{Xrrrrrrrrr}
+  …
+\end{datatable}
+\end{landscape}
+\end{verbatim}
+
+Am Bildschirm steht diese Seite richtig herum. Setz keine Überschrift darauf: Ihre Nummer stößt dort
+an die Fußzeile.
+
+\section{Der Platz von Tabellen und Bildern}
+\label{sec:floats}
+
+Bilder und kurze Tabellen werden nicht geteilt. Was nicht mehr auf die Seite passt, setzt LaTeX
+dorthin, wo Platz ist: oben oder unten auf eine Seite oder auf eine eigene. So entstehen im Text
+keine großen Lücken.
+
+Verweise darum im Text mit \command{autoref} auf die Tabelle oder das Bild, und schreib nicht „die
+folgende Tabelle“. Soll etwas genau an seiner Stelle bleiben, gibst du \code{here} an. Dann bleibt
+unten manchmal Platz. Steht kurz davor eine andere Tabelle, nimm \code{here} auch für sie. Sonst
+kommt vielleicht Tabelle~2 vor Tabelle~1. Für Bilder und Diagramme gilt dasselbe.
+
+Mit \command{newpage} beginnt eine neue Seite. Mach das erst ganz am Schluss.
+
+\section{Worauf du achten solltest}
+
+\begin{itemize}
+  \item Die Einheit steht oben in der Spalte, etwa „Betrag in Euro“.
+  \item In den Daten bleibt keine Zelle leer. Schreib „keine Angabe“ oder „0“.
+  \item Tabellen sind für Daten da, nicht für Text in mehreren Spalten.
+  \item Zellen über mehrere Zeilen gibt es nicht. Wiederhole den Wert.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Jedes Bild braucht einen Alternativtext. Er ersetzt das Bild für Menschen, die es
+  nicht sehen.}]{Bilder und Diagramme}
+\label{ch:pictures}
+
+\section{Ein Bild einsetzen}
+
+Leg die Datei in einen Ordner \code{pictures} neben deinem Dokument. Den Rest erledigt
+\command{image}:
+
+\begin{verbatim}
+\image[
+  alt     = {Vier Menschen sitzen an einem Tisch},
+  caption = {Unser erster offener Treff im Mai 2026},
+  source  = {Foto: Vorname Nachname},
+  label   = fig:treff
+]{pictures/treff}
+\end{verbatim}
+
+Die Endung der Datei lässt du weg. LaTeX versteht PDF, PNG und JPG. Nimm für Zeichnungen und Logos
+PDF, für Fotos JPG und für Bildschirmfotos PNG. Bilder im Format SVG wandelst du vorher in PDF um.
+
+Ein PDF aus einem anderen Programm muss seine Schriften enthalten. Fast alle Programme sorgen selbst
+dafür, sonst warnt dich die Vorlage. Hat das PDF eigene Tags, entfernt die Vorlage sie beim
+Einsetzen: Ein Screenreader liest nur deinen Alternativtext vor, nicht die Wörter im Bild.
+
+Für den Druck braucht ein Foto genug Bildpunkte. Üblich sind 300 pro Zoll. Ein Bild in der Breite
+des Textes, das sind 130\,mm, sollte also gut 1.500 Bildpunkte breit sein.
+
+Fotos vom iPhone haben oft das Farbprofil Display~P3. LaTeX beachtet es nicht, und die Farben wirken
+blass. Speichere solche Fotos vorher in einem Bildprogramm mit dem Profil sRGB.
+
+\section{Der Alternativtext}
+\label{sec:alt}
+
+Der Alternativtext sagt in höchstens 80 Zeichen, was das Bild an dieser Stelle mitteilt. Beschreibe
+nicht jede Einzelheit. So findest du die richtigen Worte:
+
+\begin{itemize}
+  \item Stell dir vor, du liest den Text am Telefon vor. Was würdest du zu dem Bild sagen?
+  \item Fang nicht mit „Bild von“ oder „Foto von“ an. Der Screenreader sagt schon, dass ein Bild
+    kommt.
+  \item Schreib bei einem Diagramm die Aussage hin. Die Werte stehen im Text oder in einer Tabelle.
+  \item Nenne Menschen nur dann mit Namen, wenn sie einverstanden sind. Eine Einschränkung erwähnst
+    du nur, wenn sie für das Bild wichtig ist.
+\end{itemize}
+
+Reichen 80 Zeichen nicht aus, erklärst du das Bild im Text daneben.
+
+Manche Bilder schmücken nur. Bei ihnen schreibst du \code{decorative} statt \code{alt}. Der
+Screenreader überspringt sie dann. Fehlt beides, meldet die Vorlage einen Fehler.
+
+\section{Größe und Platz}
+
+Ohne weitere Angaben ist ein Bild so breit wie der Text. Nur ein sehr hohes Bild wird schmaler,
+damit es mit seiner Bildunterschrift auf die Seite passt. Diese Schlüssel ändern Größe und Platz:
+
+\begin{entries}
+  \entry{\code{width}}{Eine eigene Breite, zum Beispiel \code{width=60mm} oder
+    \code{width=.5\textbackslash linewidth} für die halbe Breite des Textes}
+  \entry{\code{wide}}{Das Bild reicht bis in den Rand und ist 163\,mm breit.}
+  \entry{\code{beside}}{Die Bildunterschrift steht neben dem Bild. Das hilft bei Bildern im
+    Hochformat.}
+  \entry{\code{frame}}{Eine feine graue Linie um das Bild, etwa für Bildschirmfotos mit weißem Rand}
+  \entry{\code{here}}{Das Bild bleibt genau an dieser Stelle.}
+\end{entries}
+
+Ein schmales Bildschirmfoto sieht dann im Code so aus:
+
+\begin{verbatim}
+\image[
+  beside, frame, width=.4\linewidth,
+  alt     = {Formular mit einer Fehlermeldung},
+  caption = {Das Formular nennt den Fehler.}
+]{pictures/formular}
+\end{verbatim}
+
+Warum Bilder manchmal weiter hinten erscheinen, erklärt \autoref{sec:floats}.
+
+\section{Die Bildunterschrift}
+
+Die Bildunterschrift lesen alle. Sie sagt in höchstens 150 Zeichen, worum es geht, und wiederholt
+nicht den Alternativtext. Ist sie lang, gibst du mit \code{short} eine kurze Fassung für das
+Abbildungsverzeichnis an. In \code{source} steht, von wem das Bild stammt.
+
+\section{Balkendiagramme}
+
+Wenige Werte vergleicht man am schnellsten mit Balken. Jeder Balken steht in \command{chartbar},
+erst der Name, dann der Wert. Die beiden Klammern hinter den Angaben sind die Überschriften der
+Spalten.
+
+\begin{verbatim}
+\begin{barchart}[
+  caption = {Im Mai kamen die meisten Fragen
+             (erfundene Zahlen)},
+  source  = {Quelle: Statistik der Beratung, 2026}
+]{Monat}{Fragen}
+  \chartbar{April}{18}
+  \chartbar{Mai}{42}
+  \chartbar{Juni}{25}
+\end{barchart}
+\end{verbatim}
+
+Der Titel steht über dem Diagramm und nennt die Aussage. Gezählt wird es bei den Abbildungen,
+\command{autoref} schreibt also „Abbildung“. Name und Wert stehen als Text neben dem Balken. Für
+Screenreader ist das Diagramm deshalb eine Tabelle und braucht keinen Alternativtext.
+
+Der längste Balken füllt die Spalte. Bei Anteilen gibst du \code{max=100} an, dann stimmt die Länge
+im Verhältnis zum Ganzen. Werte schreibst du wie im Text, zum Beispiel
+\code{42\textbackslash,\textbackslash\%} oder \code{1.465,54}. Negative Werte gehen nicht, dafür
+nimmst du eine Tabelle. Passen die Balken nicht auf eine Seite, geht das Diagramm auf der nächsten
+weiter.
+
+Andere Diagramme erstellst du mit einem eigenen Programm und setzt sie als Bild ein. Schreib die
+Werte dann zusätzlich in eine Tabelle.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Folien zeigen, worüber du sprichst. Du schreibst, was darauf steht, und die Vorlage
+  ordnet es an.}]{Vorträge}
+\label{ch:talks}
+
+\section{PowerPoint oder LaTeX}
+
+Folien entstehen in unserem Verein normalerweise in PowerPoint. LaTeX lohnt sich, wenn du dich damit
+auskennst und zum Beispiel Formeln oder Code zeigst. Beides sieht gleich aus. LaTeX erzeugt aber ein
+PDF, und das hat Folgen:
+
+\begin{itemize}
+  \item Ein PDF-Programm zeigt keine Untertitel. Schreibt niemand mit, was du sagst, brauchst du
+    dafür ein anderes Programm.
+  \item Im Videogespräch teilst du deinen Bildschirm. Für einen Screenreader ist das nur ein Bild.
+    Schick das PDF deshalb spätestens am Tag davor an alle.
+  \item Schrift und Farben lassen sich in einem PDF kaum ändern. Gib nach dem Vortrag auch einen
+    Text weiter, den man anpassen kann, etwa eine Webseite oder ein Word-Dokument.
+  \item Notizen, die nur du siehst, gibt es nicht. Schreib sie in ein eigenes Dokument.
+\end{itemize}
+
+Was auf eine Folie gehört und warum, steht im Design-System unter
+\href{https://design.digitale-barrierefreiheit.org/digital/praesentationen}{Präsentationen}. Wie du
+den Vortrag vorbereitest und hältst, steht dort unter
+\href{https://design.digitale-barrierefreiheit.org/digital/vortraege}{Vorträge}. Hier erfährst du,
+wie du die Folien schreibst.
+
+\section{Dein erster Vortrag}
+
+Für Vorträge gibt es die Klasse \code{dbftalk}. Deine TeX~Live muss dafür auf dem Stand von
+Dezember 2026 oder neuer sein. Bring sie also zuerst auf den neuesten Stand (\autoref{sec:texlive}).
+
+Kopiere den Ordner \code{starter}, und öffne darin die Datei \code{vortrag.tex}. Die Datei
+\code{bericht.tex} brauchst du für einen Vortrag nicht. Dieser kleine Vortrag ist vollständig:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbftalk}
+\documentinfo{
+  title  = {Inklusion beginnt online},
+  author = {Vorname Nachname},
+  slides = {https://example.org/vortrag}}
+\begin{document}
+\maketitle
+\begin{frame}{Zwei Fehler sind besonders häufig}
+  \begin{itemize}
+    \item zu blasse Schrift
+    \item Bilder ohne Alternativtext
+  \end{itemize}
+\end{frame}
+\closing{Teilhabe beginnt auf deiner Website}
+\end{document}
+\end{verbatim}
+
+Fast jede Folie steht in der Umgebung \code{frame}. In den geschweiften Klammern dahinter steht ihr
+Titel. Die erste Folie setzt \command{maketitle}, die letzte \command{closing}.
+
+Ein Layout wählst du nicht aus. Es ergibt sich daraus, was auf der Folie steht: Mit einem Bild rückt
+der Text zum Beispiel nach links. \autoref{fig:slides} zeigt, welche Folie aus welchem Befehl
+entsteht. In voller Größe stehen diese Folien im Mustervortrag \code{sample/mustervortrag.pdf}.
+Seinen Code findest du daneben.
+
+\image[
+  wide,
+  alt     = {Zwölf kleine Folien, unter jeder steht der Befehl oder die Umgebung dafür},
+  caption = {Folien des Mustervortrags und die Befehle, aus denen sie entstehen},
+  short   = {Folien und ihre Befehle},
+  label   = fig:slides
+]{pictures/slides}
+
+\section{Titelfolie, Teile und Schlussfolie}
+
+\subsection{Titelfolie}
+
+\command{maketitle} setzt die erste Folie. Die Angaben dafür stehen in \command{documentinfo}. Von
+den Schlüsseln aus \autoref{sec:info} kennt ein Vortrag \code{title}, \code{subtitle},
+\code{author}, \code{date}, \code{description} und \code{keywords}. In \code{author} steht hier, wer
+spricht. Dazu kommen vier eigene Schlüssel:
+
+\begin{entries}
+  \entry{\code{occasion}}{Der Anlass, zum Beispiel der Name einer Tagung}
+  \entry{\code{slides}}{Die Adresse, unter der deine Folien liegen. Sie steht auf der ersten und auf
+    der letzten Folie. So können alle von Anfang an auf dem eigenen Gerät mitlesen.}
+  \entry{\code{website}, \code{email}}{Die Adressen auf der letzten Folie. Vorgabe sind die des
+    Vereins.}
+\end{entries}
+
+Nimm für \code{slides} eine kurze Adresse, denn viele tippen sie ab. Gibt es keine, schreibst du
+\verb|slides = {}|. Sonst warnt dich die Vorlage.
+
+\subsection{Teile}
+
+\command{section} beginnt einen neuen Teil und setzt dafür eine eigene Folie. Ein Ring darauf zeigt,
+wie weit der Vortrag ist. Danach steht der Name des Teils über jedem Titel. Ist er dafür zu lang,
+gibst du in eckigen Klammern eine kurze Fassung an:
+
+\begin{verbatim}
+\section{Wo Barrieren stehen}
+\section[Was hilft]{Was gegen Barrieren hilft}
+\end{verbatim}
+
+Nimm zwei bis vier Teile. Bei mehr als vier zeigt nur noch die Zahl im Ring, wo du bist. Ein kurzer
+Vortrag braucht keine Teile.
+
+\subsection{Schlussfolie}
+
+Die letzte Folie bleibt stehen, während Menschen Fragen stellen. In \command{closing} schreibst du
+deshalb den Satz, der in Erinnerung bleiben soll. „Vielen Dank“ sagst du, es steht nicht auf der
+Folie. Die Adressen ergänzt die Vorlage.
+
+Nach \command{closing} dürfen weitere Folien kommen. Du zeigst sie nicht im Vortrag, sie sind zum
+Nachlesen da. Weil sie zu keinem Teil gehören, sagst du mit \code{part}, was über dem Titel steht:
+
+\begin{verbatim}
+\begin{frame}[part={Zum Nachlesen}]{…}
+\end{verbatim}
+
+\section{Folien mit Inhalt}
+
+\subsection{Der Titel}
+
+Der Titel ist ein ganzer Satz und sagt, was die Folie zeigt. Schreib also nicht „Häufige Fehler“,
+sondern „Zu wenig Kontrast ist der häufigste Fehler auf Startseiten“. Er hat höchstens zwei Zeilen,
+neben einem Bild drei.
+
+Kein Titel kommt zweimal vor. Ein Screenreader liest ihn vor, wenn jemand zu einer anderen Folie
+wechselt, und so weiß man, wo man ist. Ist ein Titel zu lang oder doppelt, warnt dich die Vorlage.
+
+\subsection{Text und Listen}
+
+Unter dem Titel stehen Stichwörter statt ganzer Sätze. Listen schreibst du wie in einem Dokument
+(\autoref{ch:lists}). Für Begriffe mit einer Erklärung nimmst du \code{description}. Den Doppelpunkt
+hinter jedem Begriff setzt die Vorlage.
+
+\begin{verbatim}
+\begin{frame}{Zwei Dinge tun wir gegen Barrieren}
+  \begin{description}
+    \item[Aufklären] Barrieren sichtbar machen
+    \item[Beraten] unabhängig und gemeinnützig
+  \end{description}
+\end{frame}
+\end{verbatim}
+
+Die Befehle aus \autoref{ch:text} gelten auch auf Folien, zum Beispiel \command{en}, \command{abbr}
+und \command{mathalt}. Zum Hervorheben nimmst du \command{textbf}.
+
+\subsection{Bilder}
+
+Ein Bild füllt die rechte Hälfte der Folie, der Text steht links. Auf jede Folie passt eines. Der
+Befehl heißt \command{image}, wie in einem Dokument:
+
+\begin{verbatim}
+\begin{frame}{Viele können blasse Schrift nicht lesen}
+  \image[
+    alt    = {Smartphone mit einer blassen Meldung},
+    source = {Foto: Vorname Nachname}
+  ]{pictures/smartphone}
+  Links: zu wenig Kontrast
+\end{frame}
+\end{verbatim}
+
+Damit das Bild die Hälfte füllt, schneidet die Vorlage an zwei Seiten etwas ab. Mit \code{whole}
+bleibt es ganz und steht auf einer dunkelblauen Fläche. Das passt zu Zeichnungen und Logos. Zeig im
+unteren Achtel nichts Wichtiges, denn dort können Untertitel liegen.
+
+Auf Folien darf der Alternativtext bis zu 120~Zeichen haben. Was in \code{caption} und \code{source}
+steht, erscheint klein unter dem Text. Bilder, die nur schmücken, gehören nicht auf eine Folie.
+
+\subsection{Diagramme}
+\label{sec:talk-charts}
+
+Ein Diagramm belegt den Titel der Folie mit Zahlen. Der Stern hinter \command{chartbar} hebt den
+Balken hervor, von dem der Titel spricht:
+
+\begin{verbatim}
+\begin{frame}{Der häufigste Fehler ist wenig Kontrast}
+  \begin{barchart}[
+    alt = {83,9\,\% der Startseiten haben zu wenig
+           Kontrast, 46,3\,\% leere Links.},
+    measured = {Anteil der Startseiten},
+    source = {Quelle: WebAIM Million 2026},
+    max = 100
+  ]{Fehler}{Anteil}
+    \chartbar*{Zu wenig Kontrast}{83,9\,\%}
+    \chartbar{Leerer Link}{46,3\,\%}
+  \end{barchart}
+\end{frame}
+\end{verbatim}
+
+Anders als in einem Dokument ist das Diagramm für Screenreader ein Bild. In \code{alt} schreibst du
+deshalb, was es zeigt, in höchstens 100~Zeichen. Alle Werte stehen in einer Tabelle auf einer
+eigenen Folie. Die Vorlage hängt sie an den Vortrag an und nennt ihre Nummer im Alternativtext. Du
+zeigst sie nicht. Sie ist für alle, die auf dem eigenen Gerät mitlesen.
+
+\begin{entries}
+  \entry{\code{measured}}{Was gemessen wurde. Das steht unter dem Diagramm vor der Quelle.}
+  \entry{\code{max}}{Der Wert, bei dem ein Balken bis an den rechten Rand reicht, bei Anteilen 100}
+  \entry{\code{values-title}}{Der Titel der Folie mit allen Werten}
+  \entry{\code{values=false}}{Lässt diese Folie weg. Nenn dann alle Werte in \code{alt}.}
+\end{entries}
+
+\subsection{Tabellen, Vergleiche und Code}
+
+Eine Tabelle schreibst du wie in \autoref{ch:tables} mit \code{datatable}. Sie hat keinen eigenen
+Titel, denn den hat schon die Folie. Unter der Tabelle ist Platz für \code{source}.
+
+Zwei Dinge stellst du mit \code{comparison} nebeneinander. Jede Seite bekommt eine Überschrift und
+ein Beispiel. \command{samplelink} sieht aus wie ein Link, führt aber nirgendwohin.
+
+\begin{verbatim}
+\begin{frame}{Ein guter Link sagt, wohin er führt}
+  \begin{comparison}
+    \side{Unklar}{\samplelink{Hier klicken}}
+    \side{Klar}{\samplelink{Fahrplan der Linie 45}}
+  \end{comparison}
+\end{frame}
+\end{verbatim}
+
+Zeigst du Code mit \code{verbatim}, nimmst du statt \code{frame} die Umgebung \code{frame*}, mit dem
+Stern am Anfang und am Ende.
+
+\subsection{Platz für Gebärdensprache}
+
+Mit \code{interpreter} bleibt rechts eine dunkelblaue Fläche frei. Dort erscheint das Bild der
+Person, die in Gebärdensprache dolmetscht, zum Beispiel in einer Aufzeichnung.
+
+\begin{verbatim}
+\begin{frame}[interpreter]{Vier Regeln helfen immer}
+\end{verbatim}
+
+\subsection{Verweise auf andere Folien}
+
+Mit \command{autoref} verweist du auf eine Folie, zum Beispiel „Folie~5“. Den Namen gibst du ihr mit
+\code{label}, bei \command{section} mit \command{label} dahinter:
+
+\begin{verbatim}
+\begin{frame}[label=links]{Ein guter Link …}
+\section{Was dagegen hilft}\label{hilfe}
+\end{verbatim}
+
+\section{Kennzahlen und Zitate}
+
+Eine Kennzahl und ein Zitat sind jeweils eine eigene Folie. Du schreibst sie deshalb zwischen zwei
+Folien, nicht in \code{frame}:
+
+\begin{verbatim}
+\keyfigure{6,2 Millionen}
+  {Erwachsene in Deutschland können nur
+   eingeschränkt lesen und schreiben}
+  {Quelle: LEO-Studie 2018}
+
+\begin{pullquote}{Grundsatz der Behindertenbewegung}
+  „Nichts über uns \\ ohne uns“
+\end{pullquote}
+\end{verbatim}
+
+Bei der Kennzahl kommt zuerst die Zahl, dann der Satz dazu und zuletzt die Quelle mit Jahr. Beim
+Zitat steht in der ersten Klammer, von wem es stammt. Die Anführungszeichen tippst du auf Folien
+selbst. Mit \code{\textbackslash\textbackslash} legst du fest, wo die Zeile umbricht.
+
+\section{Wie viel auf eine Folie passt}
+
+Die Schrift auf einer Folie ist groß genug für die letzte Reihe. Deshalb verkleinert die Vorlage sie
+nicht, wenn etwas nicht passt, sondern warnt dich. Kürze dann den Text, oder nimm eine zweite Folie.
+Nur Titelfolie, Zitat und Vergleich haben für längere Texte eine zweite, kleinere Größe.
+\autoref{tab:room} hilft dir beim Schreiben. Es sind Richtwerte, denn ein M ist breiter als ein i.
+
+\begin{datatable}[
+  caption = {So viel Platz ist auf einer Folie},
+  label   = tab:room
+]{lX}
+  Folie & Platz \\
+  Titelfolie & 2~Zeilen mit 15 Zeichen, in kleinerer Schrift 3~Zeilen mit 23 \\
+  Neuer Teil & 2~Zeilen mit 17 Zeichen \\
+  Titel einer Folie & 2~Zeilen, zusammen etwa 75 Zeichen \\
+  Text oder Liste & 5~Zeilen mit 55 Zeichen \\
+  Begriffe & 4~Begriffe mit 12 und Erklärungen mit 38 Zeichen \\
+  Mit Bild & Titel: 3~Zeilen mit 16 Zeichen, Text: 4~Zeilen mit 25 \\
+  Mit Gebärdensprache & Titel: 2~Zeilen mit 25 Zeichen, dazu 4~Begriffe und Erklärungen mit
+    20 \\
+  Diagramm & 6~Balken, Namen mit 24 Zeichen \\
+  Kennzahl & Zahl: 5~Zeichen und ein Wort, Satz: 2~Zeilen mit 37 Zeichen \\
+  Zitat & 2~Zeilen mit 13 Zeichen, in kleinerer Schrift 3~Zeilen mit 20 \\
+  Vergleich & Auf jeder Seite 3~Zeilen mit 13 Zeichen, in kleinerer Schrift mit 18 \\
+  Schlussfolie & 3~Zeilen mit 17 Zeichen \\
+  Quelle & Eine Zeile mit 80 Zeichen, neben einem Bild mit 35 \\
+\end{datatable}
+
+\section{Helle und dunkle Folien}
+
+Normalerweise sind Folien hell. Mit \verb|\documentclass[dark]{dbftalk}| werden alle dunkel. Nimm
+das, wenn jemand im Publikum dunkle Folien braucht oder wenn Weiß in einem dunklen Raum blendet.
+Beides mischen kannst du nicht, denn schon eine einzige weiße Folie stört dann.
+
+\section{Vorführen, prüfen und weitergeben}
+
+Zeig das PDF im Vollbild. In Acrobat Reader geht das mit Strg+L, am Mac mit Cmd+L. Mit den
+Pfeiltasten blätterst du, Esc beendet es.
+
+Prüfe das PDF vorher wie jedes andere (\autoref{ch:check}). Für Vorträge kommen drei Fragen dazu:
+
+\begin{itemize}
+  \item Lies nur die Titel. Erzählen sie deinen Vortrag?
+  \item Kannst du in der letzten Reihe alles lesen?
+  \item Sagst du alles, was auf den Folien zu sehen ist?
+\end{itemize}
+
+\section{Wenn du beamer kennst}
+
+Viele Folien in LaTeX entstehen mit \code{beamer}. Mit \en{Tags} arbeitet dieses Paket nicht
+zusammen. Das LaTeX-Projekt empfiehlt stattdessen \code{ltx-talk}~\cite{status}, und darauf baut
+unsere Vorlage auf. Vieles schreibst du wie gewohnt. Das ist anders:
+
+\begin{itemize}
+  \item Der Titel steht immer in den Klammern hinter \verb|\begin{frame}|. \command{frametitle} hat
+    keine Wirkung.
+  \item Alles auf einer Folie erscheint sofort, auch mit \command{pause} oder \code{<2->}.
+    Animationen gibt es nicht, weil Bewegung vom Inhalt ablenkt.
+  \item Designs wie bei \command{usetheme} gibt es nicht.
+  \item \code{block}, \code{columns} und \code{figure} funktionieren, passen aber nicht zu unserem
+    Design. Nimm \command{image}, \code{comparison} oder \code{description}.
+\end{itemize}
+
+\code{ltx-talk} ist neu und ändert sich noch oft. Bewahre deshalb auch das fertige PDF auf. Erzeugst
+du es nach einem Update von TeX~Live neu, sieh dir jede Folie an.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Die Vorlage sorgt für die Technik. Ob ein Dokument verständlich ist und ob die
+  Alternativtexte stimmen, hängt von dir ab.}]{Barrierefrei schreiben und prüfen}
+\label{ch:check}
+
+\section{Was die Vorlage übernimmt}
+
+Um diese Dinge musst du dich nicht kümmern:
+
+\begin{itemize}
+  \item Überschriften, Absätze, Listen, Tabellen, Bilder, Links und Fußnoten bekommen ihre
+    \en{Tags}.
+  \item Ein Screenreader liest alles in der Reihenfolge vor, in der es im Code steht.
+  \item Seitenzahlen, Kopfzeilen, Linien und Symbole überspringt er.
+  \item Titel und Sprache des Dokuments stehen in der PDF-Datei.
+  \item Aus den Überschriften entstehen Lesezeichen, mit denen man durch das PDF springt.
+  \item Schriftgröße, Zeilenlänge und Kontraste folgen dem Design-System.
+\end{itemize}
+
+\section{Worauf nur du achten kannst}
+\label{sec:author}
+
+Geh diese Fragen durch, bevor du ein Dokument weitergibst:
+
+\begin{itemize}
+  \item Sagt jede Überschrift, worum es in ihrem Abschnitt geht?
+  \item Ergeben die Überschriften allein schon einen Sinn, wenn du nur das Inhaltsverzeichnis liest?
+  \item Teilt jeder Alternativtext mit, was das Bild an dieser Stelle sagen soll?
+  \item Nennt jeder Link sein Ziel?
+  \item Sind Wörter in anderen Sprachen gekennzeichnet?
+  \item Sind Abkürzungen und Fachwörter erklärt, wenn sie zum ersten Mal vorkommen?
+  \item Haben Tabellen passende Überschriften, und ist in den Daten keine Zelle leer?
+  \item Versteht man alles auch ohne Farbe?
+  \item Sind die Sätze kurz und die Wörter bekannt?
+\end{itemize}
+
+Zum letzten Punkt: Rund 6,2~Millionen Deutsch sprechende Erwachsene von 18 bis 64~Jahren können nur
+eingeschränkt lesen und schreiben. Das ergab die LEO-Studie 2018~\cite{leo}. Unsere Texte sollen
+auch für sie verständlich sein. Sätze haben bei uns im Schnitt höchstens 20~Wörter. Mehr dazu steht
+im Design-System unter \href{https://design.digitale-barrierefreiheit.org/marke/sprache}{Sprache und
+Ton}.
+
+\section{Prüfen mit veraPDF}
+\label{sec:verapdf}
+
+Das Programm veraPDF prüft, ob eine PDF-Datei die Norm PDF/UA-1 einhält. Es ist kostenlos und läuft
+unter Windows, macOS und Linux. Du bekommst es auf der
+\href{https://docs.verapdf.org/install/}{Seite von veraPDF (englisch)}. Vorher brauchst du Java.
+
+\begin{steps}
+  \step{Programm starten}
+    Öffne \code{verapdf-gui}, unter Windows \code{verapdf-gui.bat}.
+  \step{PDF auswählen}
+    Klick auf „\en{Choose PDF}“, und wähle deine Datei. Stell die Liste daneben auf „PDF/UA-1“.
+  \step{Prüfen}
+    Klick auf „\en{Execute}“. Danach zeigt dir „\en{View HTML}“ den Bericht.
+\end{steps}
+
+Auf der Kommandozeile geht es schneller, auch für mehrere Dateien:
+
+\begin{verbatim}
+verapdf -f ua1 --format text bericht.pdf
+\end{verbatim}
+
+Die Antwort beginnt mit \screentext{PASS}, wenn alles stimmt, und sonst mit \screentext{FAIL}.
+Meldet veraPDF einen Fehler, liegt es oft an einem zusätzlichen Paket oder an einer ausgelassenen
+Ebene der Überschriften. Sieh dir dann die Meldungen von LaTeX an (\autoref{ch:trouble}).
+
+\section{Ansehen mit PAC}
+
+PAC zeigt dir, was ein Screenreader von deinem PDF erfährt. Das Programm ist kostenlos und läuft nur
+unter Windows. Du bekommst es auf der
+\href{https://pac.pdf-accessibility.org/de/herunterladen}{Website von PAC}.
+
+Klick auf „Dokument öffnen“, und wähle dein PDF. Unter „Screenreader-Vorschau“ siehst du den Inhalt
+Teil für Teil mit seinen \en{Tags}. Prüfe dort, ob Überschriften, Listen und Alternativtexte
+stimmen. „Logische Struktur“ zeigt alle \en{Tags} als Baum.
+
+\section{Anhören mit einem Screenreader}
+
+Am meisten lernst du, wenn du dein Dokument anhörst. Öffne das PDF in einem Programm, das \en{Tags}
+lesen kann, unter Windows zum Beispiel im \en{Adobe Acrobat Reader}. Dann startest du einen
+Screenreader.
+
+Am Mac gehört VoiceOver zum System. Mit Cmd+F5 schaltest du es ein und aus, wie
+\href{https://support.apple.com/de-de/guide/voiceover/vo2682/mac}{Apples Anleitung zu VoiceOver}
+zeigt.
+
+NVDA für Windows ist kostenlos. Mit einzelnen Tasten springst du durch das Dokument.
+\autoref{tab:nvda} nennt die wichtigsten, alle anderen stehen im
+\href{https://download.nvaccess.org/releases/stable/documentation/de/userGuide.html}{Handbuch von
+NVDA}.
+
+\begin{datatable}[
+  here,
+  caption = {Tasten in NVDA},
+  source  = {Mit der Umschalttaste geht es zurück. Die NVDA-Taste ist meist die Taste Einfügen.
+    Quelle: Handbuch von NVDA~\cite{nvda}},
+  label   = tab:nvda
+]{lX}
+  Taste & Springt \\
+  H & zur nächsten Überschrift \\
+  1 bis 9 & zur nächsten Überschrift dieser Ebene \\
+  K & zum nächsten Link \\
+  L & zur nächsten Liste \\
+  T & zur nächsten Tabelle \\
+  G & zum nächsten Bild \\
+  NVDA-Taste + F7 & zur Liste aller Überschriften und Links \\
+\end{datatable}
+
+Achte beim Zuhören auf diese Fragen:
+
+\begin{itemize}
+  \item Hörst du alle Teile in einer sinnvollen Reihenfolge?
+  \item Kommst du mit den Überschriften schnell an jede Stelle?
+  \item Verstehst du die Bilder, wenn du nicht hinsiehst?
+  \item Werden englische Wörter richtig ausgesprochen?
+\end{itemize}
+
+\section{Was kein Programm merkt}
+
+Ein bestandener Test heißt nicht, dass ein Dokument barrierefrei ist. Wir haben zum Vergleich ein
+PDF mit den sieben Fehlern aus \autoref{tab:unnoticed} gebaut. veraPDF hat keinen davon gemeldet.
+
+\begin{datatable}[
+  here,
+  caption = {Sieben Fehler, die veraPDF nicht meldet},
+  source  = {Quelle: eigener Versuch mit veraPDF~1.30, Dezember 2026},
+  label   = tab:unnoticed
+]{XX}
+  Fehler & So ist es richtig \\
+  Eine Zeile mit \command{textbf} dient als Überschrift. & \command{section} oder
+    \command{subsection} \\
+  Ein englischer Satz ist nicht gekennzeichnet. & \command{en} \\
+  Ein Link heißt „hier“. & Der Link nennt sein Ziel. \\
+  Nur die Farbe sagt, dass ein Termin ausfällt. & Die Worte „fällt aus“ stehen dabei. \\
+  Der Alternativtext lautet „Bild“. & Er sagt, was das Bild mitteilt. \\
+  Ein wichtiges Bild gilt als Schmuck (\code{decorative}). & Es hat einen Alternativtext. \\
+  Eine Liste ist mit Strichen getippt. & \code{itemize} \\
+\end{datatable}
+
+Am besten prüfen Menschen ein Dokument, die selbst mit einem Screenreader, mit Vergrößerung oder mit
+einer Braillezeile arbeiten. Frag sie, wo sie nicht weiterkommen.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Leser:innen bekommen das normale PDF. Für die Druckerei erzeugst du aus demselben
+  Text eine eigene Datei.}]{Weitergeben und drucken}
+\label{ch:sharing}
+
+\section{Das PDF weitergeben}
+
+Alle, die am Bildschirm lesen, bekommen die normale Fassung. Prüfe sie vorher, wie es in
+\autoref{ch:check} steht. Gib der Datei einen Namen, der sagt, was darin steht, etwa
+\code{jahresbericht-2026.pdf}.
+
+Wer sie auf eine Website stellt, nennt im Link Format und Größe: „Jahresbericht 2026 (PDF,
+1,2\,MB)“. Drucke das PDF nicht noch einmal „als PDF“, und führ es nicht mit anderen Dateien
+zusammen. Dabei gehen die \en{Tags} leicht verloren. Prüfe die Datei neu, wenn ein anderes Programm
+sie verändert hat.
+
+\section{Die Datei für die Druckerei}
+\label{sec:print}
+
+Für die Druckerei schaltest du die Option \code{print} ein:
+
+\begin{verbatim}
+\documentclass[print]{dbfdoc}
+\end{verbatim}
+
+Das ändert sich dadurch:
+
+\begin{itemize}
+  \item Jede Seite ist an allen Kanten 3\,mm größer als A4, also 216\,×\,303\,mm. Farbige Flächen
+    und Bilder am Rand der Seite füllen auch diese 3\,mm. So bleibt beim Schneiden kein weißer Rand.
+  \item Im PDF steht, wo die Druckerei schneidet. A4 nennt sie das Endformat, die 3\,mm an jeder
+    Kante den Beschnitt.
+  \item Linke und rechte Seiten sind gespiegelt: Der breite Rand liegt immer außen.
+  \item Links haben die Farbe des Textes.
+\end{itemize}
+
+Soll jedes Kapitel rechts beginnen wie in einem Buch, kommt \code{openright} dazu. Dadurch entstehen
+leere Seiten. Willst du nur die gespiegelten Ränder, zum Beispiel für den eigenen Drucker, reicht
+\code{twoside}.
+
+Die normale Fassung und die für die Druckerei können aus demselben Text entstehen. Wie das geht,
+zeigt \autoref{sec:several-editions}.
+
+Kläre vor dem Auftrag mit der Druckerei:
+
+\begin{itemize}
+  \item Die Farben sind für Bildschirme gemischt (RGB). Rechnet die Druckerei diese Farben selbst
+    um? Oder verlangt sie CMYK oder PDF/X-4? Beides erklärt \autoref{sec:cmyk}.
+  \item Passt die Zahl der Seiten? Ein geheftetes Heft braucht eine Zahl, die durch vier teilbar
+    ist.
+  \item Welches Papier bietet die Druckerei an? Auf mattem Papier spiegelt nichts. Nimm mindestens
+    100\,g/m² (Gramm pro Quadratmeter), damit der Text der Rückseite nicht durchscheint.
+  \item Welches Farbprofil gehört zu diesem Papier? Das brauchst du nur für CMYK und PDF/X-4.
+\end{itemize}
+
+Bestell einen Probedruck auf demselben Papier, und sieh ihn dir Seite für Seite an.
+
+\section{Farben in CMYK}
+\label{sec:cmyk}
+
+Ein Bildschirm mischt Farben aus rotem, grünem und blauem Licht, kurz RGB. Eine Druckmaschine mischt
+sie aus vier Druckfarben: Cyan (ein helles Blau), Magenta (ein kräftiges Rosa), Gelb und Schwarz,
+kurz CMYK. Manche Druckereien rechnen die Farben selbst um. Andere verlangen CMYK oder PDF/X-4. So
+heißt eine Norm für PDF-Dateien, die an eine Druckerei gehen. Für CMYK und PDF/X-4 schreibst du:
+
+\begin{verbatim}
+\documentclass[print=cmyk]{dbfdoc}
+\end{verbatim}
+
+Damit ändert sich alles, was auch \code{print} ändert. Außerdem berechnet die Vorlage für jede Farbe
+vier Druckwerte: die Anteile von Cyan, Magenta, Gelb und Schwarz in Prozent. Das gilt auch für
+Zeichnungen, die du als PDF einsetzt. Dazu kommt:
+
+\begin{itemize}
+  \item Schwarzer und grauer Text wird nur mit Schwarz gedruckt. So bleiben auch kleine Buchstaben
+    scharf.
+  \item Links funktionieren nicht, denn PDF/X-4 verbietet sie. Auch Lesezeichen fehlen. Gib die
+    Datei deshalb nur der Druckerei.
+  \item Fotos, Bildschirmfotos und Farbverläufe bleiben in RGB. PDF/X-4 erlaubt das, und die
+    Druckerei rechnet sie um. Will die Druckerei auch Fotos in CMYK, wandelst du die Dateien vorher
+    in einem Bildprogramm um und speicherst sie als JPG.
+\end{itemize}
+
+Bitte die Druckerei, die Datei zu prüfen. veraPDF kann das nicht, denn es kennt PDF/X-4 nicht.
+Verlangt die Druckerei eine andere Fassung der Norm, etwa PDF/X-1a oder PDF/X-3? Dann frag, ob auch
+PDF/X-4 geht. Andere Fassungen erzeugt die Vorlage nicht.
+
+\subsection{Das Farbprofil}
+
+Dieselbe Mischung der vier Farben sieht auf jedem Papier anders aus. Ein Farbprofil (ICC-Profil)
+beschreibt, wie. Ohne weitere Angabe nimmt die Vorlage \code{FOGRA39L\_coated.icc}. Dieses Profil
+ist für gestrichenes Papier. Solches Papier hat eine dünne Schicht, die es glatt macht. Es kann
+glänzend oder matt sein.
+
+Nennt die Druckerei „FOGRA39“ oder „ISO Coated v2“, passt dieses Profil. Nennt sie ein anderes,
+legst du dessen Datei neben dein Dokument und trägst den Namen der Datei ein:
+
+\begin{verbatim}
+\documentclass[print=cmyk,
+  print-profile=PSOuncoated_v3_FOGRA52.icc]{dbfdoc}
+\end{verbatim}
+
+Dieses Beispiel ist für ungestrichenes Papier, also Papier mit rauer Oberfläche wie im Kopierer.
+Kräftige und dunkle Farben wirken darauf blasser, auch Überschriften und Text.
+
+Profile findest du auf der \href{https://www.eci.org/doku.php?id=de:downloads}{Download-Seite der
+\en{European Color Initiative}}. Du bekommst dort ein ZIP-Archiv. Entpacke es, und nimm die Datei
+mit der Endung \code{.icc}.
+
+\subsection{Eigene Druckwerte}
+
+Für die Farben des Logos und das Marineblau der Überschriften nennt das Design-System Druckwerte.
+Sie stehen dort im Abschnitt
+\href{https://design.digitale-barrierefreiheit.org/marke/farben\#druckfarben}{„Druckfarben“}. Die
+Vorlage nimmt diese Werte bei jedem Profil für FOGRA39. Bei anderen Profilen und für alle anderen
+Farben rechnet sie selbst.
+
+Die Werte des Design-Systems sind noch vorläufig. Achte deshalb im Probedruck auf die Farben. Hat
+die Druckerei bessere Werte, schreibst du sie vor \verb|\begin{document}|:
+
+\begin{verbatim}
+\dbfdocprintcolor{dbf-ornament}{88,50,0,0}
+\end{verbatim}
+
+In der ersten Klammer steht der Name der Farbe (\autoref{tab:ref-colours}). In der zweiten stehen
+die Prozentwerte für Cyan, Magenta, Gelb und Schwarz. Das Beispiel zeigt das Blau des Logos mit den
+Werten des Design-Systems.
+
+Die Druckwerte aller Farben deines Dokuments stehen in der Datei mit der Endung \code{.log}. Such
+darin nach \screentext{The inks for the colours}. Für jede Farbe gibt es eine Zeile wie diese:
+
+\begin{verbatim}
+C100 M60  Y0   K50   difference 0.5  dbf-heading
+\end{verbatim}
+
+Y ist Gelb, K ist Schwarz. Die Zahl hinter \code{difference} sagt, wie stark die gedruckte Farbe
+von der Farbe am Bildschirm abweicht. Bis~2 fällt das kaum jemandem auf. Ist die Zahl höher, sieh
+dir diese Farbe im Probedruck genau an. Bei Schwarz und Grau steht dort \screentext{black ink only},
+also „nur Schwarz“.
+
+\section{Rechte an Schriften, Logo und Bildern}
+
+Ein PDF, in dem die Schrift Facit steckt, darfst du weitergeben. Die Dateien der Schrift selbst
+gibst du nie weiter (\autoref{sec:facit}). Inter, Literata und \en{JetBrains Mono} haben freie
+Lizenzen.
+
+Den Code der Vorlage darfst du unter der MIT-Lizenz verwenden, Musterdokument und Handbuch unter
+\en{CC~BY}~4.0. Davon ausgenommen sind Name, Logo und Motive: Du darfst sie nur für Dokumente des
+Vereins verwenden. Schreibst du mit der Vorlage etwas für andere, brauchst du eigene Titelseiten
+ohne Logo.
+
+Bei jedem Bild musst du wissen, von wem es ist und was du damit tun darfst. Nenne die Person in
+\code{source} oder \code{credit}. Sind Menschen zu erkennen, frag sie vorher, ob du das Bild
+veröffentlichen darfst.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Fast jeder Fehler hat eine einfache Ursache. Dieses Kapitel erklärt, was die
+  Meldungen bedeuten und was du dann tust.}]{Wenn etwas nicht klappt}
+\label{ch:trouble}
+
+\section{Eine Meldung lesen}
+
+LaTeX meldet Fehler auf Englisch. Zwei Zeilen genügen dir meistens:
+
+\begin{verbatim}
+! Undefined control sequence.
+l.38 Hier steht \textbg
+                       {das} Vorwort.
+\end{verbatim}
+
+Hinter dem Ausrufezeichen steht, was los ist: Diesen Befehl gibt es nicht. Hinter \code{l.} steht
+die Nummer der Zeile, hier 38. Die Zeile bricht genau dort ab, wo LaTeX nicht weiterwusste. Gemeint
+war \command{textbf}.
+
+Auf der Kommandozeile hält LaTeX bei einem Fehler an und zeigt ein Fragezeichen. Tipp \code{x} und
+die Eingabetaste, dann hört es auf. Behebe immer zuerst den ersten Fehler. Die nächsten sind oft nur
+seine Folgen.
+
+Zeigt LaTeX nur einen Stern, fehlt am Ende der Datei \verb|\end{document}|. Tipp es ein und drück
+die Eingabetaste, dann läuft LaTeX zu Ende. Ergänze die Zeile danach in der Datei.
+
+Findest du die Stelle nicht, schreib \verb|\end{document}| weiter oben in den Text. Alles dahinter
+überspringt LaTeX. Kommt die Meldung dann nicht mehr, steht der Fehler weiter unten.
+
+\section{Meldungen der Vorlage}
+
+Diese Meldungen stammen von der Vorlage. Meist erkennst du sie an dem Wort \code{dbfdoc}, bei
+Vorträgen an \code{dbftalk}. Wo in \autoref{tab:messages} drei Punkte stehen, nennt die Meldung
+etwas aus deinem Dokument, zum Beispiel eine Überschrift.
+
+\begin{datatable}[
+  long,
+  caption = {Meldungen der Vorlage},
+  label   = tab:messages
+]{p{56mm}X}
+  Meldung & Ursache und Lösung \\
+  \groupheading{Einrichtung} \\
+  \screentext{This class needs LuaLaTeX.} & Dein Editor startet ein anderes Programm. Stell ihn um
+    (\autoref{sec:editor}). \\
+  \screentext{The document does not ask for an accessible PDF.} & \command{DocumentMetadata} fehlt,
+    steht nicht ganz oben oder enthält kein \code{tagging=on} (\autoref{sec:metadata}). \\
+  \screentext{This class speaks German and English only, not "…".} & Trag bei \code{lang} zum
+    Beispiel \code{de-DE} oder \code{en-GB} ein (\autoref{sec:language}). \\
+  \screentext{The document has no title.} & Trag \code{title} in \command{documentinfo} ein. \\
+  \screentext{The typeface Facit was not found, so the document is set in Inter.} & Das ist kein
+    Fehler. Hast du Facit, leg die Dateien an den richtigen Ort (\autoref{sec:facit}). \\
+  \screentext{Literata is not for large type and Leichte Sprache; the edition "…" is set without
+    serifs.} & Das ist nur eine Warnung. Nimm \code{font=literata} nur in der normalen Ausgabe. \\
+  \groupheading{Überschriften} \\
+  \screentext{The heading "…" leaves out a level.} & Ein solches PDF verletzt die Norm. Nimm die
+    nächsthöhere Ebene, zum Beispiel \command{section} statt \command{subsection}. \\
+  \screentext{The first heading is a section, so there cannot be the chapter "…".} & Beginn schon am
+    Anfang mit einem Kapitel, oder nimm im ganzen Dokument nur Abschnitte. \\
+  \screentext{This class has no parts. Divide the document with \textbackslash chapter.} &
+    \command{part} gibt es nicht. Gliedere mit Kapiteln. \\
+  \groupheading{Bilder und Formeln} \\
+  \screentext{The picture "…" has no alternative text.} & Ergänze \code{alt}. Schmückt
+    das Bild nur, nimm \code{decorative}, bei \command{includegraphics} \code{artifact}
+    (\autoref{sec:alt}). \\
+  \screentext{The label "…" needs a caption.} & Ergänze \code{caption}, auch bei Tabellen und
+    Diagrammen. Ohne sie gibt es keine Nummer, auf die du verweisen kannst. \\
+  \screentext{The chapter "…" needs a picture and its alternative text.} & Der Kapitelanfang
+    \code{picture} braucht \code{picture} und \code{alt}. \\
+  \screentext{This title page needs a picture and its alternative text.} & Trag \code{picture} und
+    \code{alt} in \command{documentinfo} ein. \\
+  \screentext{The picture "…" does not contain its font ….} & Das ist nur eine Warnung, aber die
+    Datei erfüllt PDF/UA so nicht. Speichere das PDF in seinem Programm noch einmal, und bette dabei
+    die Schriften ein. \\
+  \screentext{The formula "…" has no words.} & Das ist nur eine Warnung. Schreib mit
+    \command{mathalt} dazu, was ein Screenreader vorlesen soll (\autoref{sec:formulas}). \\
+  \groupheading{Tabellen, Zahlen und Zitate} \\
+  \screentext{The table "…" has no header cells.} & \code{header-rows} oder \code{header-columns}
+    muss mindestens~1 sein. \\
+  \screentext{This table has no header cells.} & Du hast \code{tabular} benutzt. Nimm
+    \code{datatable}. \\
+  \screentext{A table with the option long cannot be wide if the document is printed on both sides
+    on line ….} & Das ist nur eine Warnung. Die Tabelle wird so breit wie der Text. \\
+  \screentext{The chart cannot show the value "…".} & Ein Balken braucht eine Zahl, die nicht
+    negativ ist. Nimm sonst eine Tabelle. \\
+  \screentext{The key figure "…" needs its source and year.} & Schreib die Quelle in die dritte
+    Klammer von \command{keyfigure}. \\
+  \screentext{Up to four key figures belong together, not …. Take a table for more.} & Lass einige
+    Zahlen weg, oder nimm eine Tabelle. \\
+  \screentext{A large quotation needs its source.} & Schreib in die Klammern hinter
+    \code{\textbackslash begin\{pullquote\}}, wer das gesagt hat oder woher es stammt. \\
+  \groupheading{Fußnoten, Begriffe und Kästen} \\
+  \screentext{A footnote cannot stand here.} & Schreib ihren Text bei Bildern, Diagrammen und
+    Tabellen in \code{source}, sonst in den Absatz (\autoref{sec:footnotes}). \\
+  \screentext{A footnote cannot stand in the header of a table.} & Nimm \code{source}, oder setz die
+    Fußnote in eine Zeile darunter. \\
+  \screentext{The environment entries contains text outside the braces of \textbackslash entry.} &
+    Schreib den Begriff in die erste Klammer von \command{entry} und die Erklärung in die zweite. \\
+  \screentext{A box is taller than the page.} & Ein Hinweis, ein Stück Code oder ein Bild mit seiner
+    Bildunterschrift ist höher als eine Seite. Teile es auf, oder kürze den Text. \\
+  \screentext{There is no room for notes in the margin.} & \command{marginpar} gibt es nicht. Nimm
+    eine Fußnote oder einen Hinweis. \\
+  \groupheading{Dateien für die Druckerei} \\
+  \screentext{The colour profile "…" was not found.} & Leg die Datei des Profils neben dein
+    Dokument. Bei \code{print-profile} muss genau ihr Name stehen (\autoref{sec:cmyk}). \\
+  \screentext{This class cannot read the colour profile "…".} & Das Profil ist nicht für CMYK, oder
+    es hat das falsche Format. Frag die Druckerei nach einem ICC-Profil der Version~2 für CMYK. \\
+  \screentext{The option print=cmyk does not work with PDF 2.0.} & Schreib in
+    \command{DocumentMetadata} \code{pdfversion=1.7} und \code{pdfstandard=ua-1}. \\
+  \screentext{The option print-profile needs print=cmyk.} & Das ist nur eine Warnung. Ein Farbprofil
+    wirkt nur mit \code{print=cmyk}. Trag diese Option ein, oder lösch \code{print-profile}. \\
+  \screentext{"…" does not name four inks.} & \command{dbfdocprintcolor} braucht vier Zahlen von 0
+    bis 100, getrennt durch Kommas. \\
+  \screentext{The picture "…" stays red, green and blue. So the file does not follow PDF/X-4.} &
+    Die Vorlage kann das PDF dieses Bildes nicht lesen. Vielleicht hat es ein Passwort. Speichere
+    das Bild in seinem Programm noch einmal als PDF, ohne Passwort. \\
+\end{datatable}
+
+\section{Meldungen bei Vorträgen}
+
+Fehlen ein Alternativtext, eine Quelle oder der Titel des Vortrags, meldet die Vorlage das wie bei
+einem Dokument. \autoref{tab:talk-messages} nennt, was es nur bei Vorträgen gibt.
+
+\begin{datatable}[
+  long,
+  caption = {Meldungen bei Vorträgen},
+  label   = tab:talk-messages
+]{p{56mm}X}
+  Meldung & Ursache und Lösung \\
+  \groupheading{Einrichtung und Angaben} \\
+  \screentext{This class needs LaTeX of June 2026 or newer.} & Bring deine TeX~Live auf den neuesten
+    Stand (\autoref{sec:texlive}). \\
+  \screentext{The talk does not say where its slides are.} & Das ist nur eine Warnung. Trag die
+    Adresse bei \code{slides} in \command{documentinfo} ein. Gibt es keine, schreib
+    \code{slides=\{\}}. \\
+  \groupheading{Aufbau} \\
+  \screentext{The talk has no title slide.} & Schreib \command{maketitle} vor die erste Folie. \\
+  \screentext{There is text between two slides.} & Alles, was man sehen soll, steht in einer Folie,
+    also meist in \code{frame}. \\
+  \screentext{There is a slide inside the slide ….} & \command{section}, \command{keyfigure},
+    \command{closing} und \code{pullquote} sind eigene Folien. Schreib sie hinter
+    \code{\textbackslash end\{frame\}}. \\
+  \screentext{The talk has only one part.} & Das ist nur eine Warnung. Nimm zwei bis vier Teile,
+    oder lösch \command{section}. \\
+  \screentext{Every part of a talk has a number, so \textbackslash section* does not exist.} & Lösch
+    den Stern. \\
+  \screentext{A talk has parts and slides, but no ….} & Ebenen unter dem Teil gibt es in Vorträgen
+    nicht. Nimm stattdessen eine eigene Folie. \\
+  \groupheading{Titel} \\
+  \screentext{The slide … has no title.} & Schreib ihn in die geschweiften Klammern hinter
+    \code{\textbackslash begin\{frame\}}. \\
+  \screentext{The slides … and … have the same title, "…".} & Gib jeder Folie einen eigenen Titel.
+    \\
+  \screentext{The title "…" has … lines. There is room for ….} & Kürze den Titel
+    (\autoref{tab:room}). \\
+  \screentext{The words "…" above the title need more than one line.} & Gib dem Teil eine kurze
+    Fassung: \code{\textbackslash section[kurz]\{lang\}} \\
+  \groupheading{Text} \\
+  \screentext{The slide "…" is too full, by … points.} & Kürze den Text, oder mach zwei Folien
+    daraus. \\
+  \screentext{The words "…" need more than … lines.} & Kürze sie. Kleiner darf die Schrift hier
+    nicht werden. \\
+  \screentext{The number "…" is wider than the slide, so it has become smaller.} & Runde die Zahl.
+    Schreib zum Beispiel „6,2 Millionen“. \\
+  \screentext{Code needs a frame with a star.} & Nimm für Folien mit \code{verbatim} die Umgebung
+    \code{frame*}. \\
+  \screentext{\textbackslash pause has no effect: the class shows every slide at once.} & Lösch den
+    Befehl, oder mach zwei Folien daraus. \\
+  \screentext{There are no footnotes on slides.} & Nenn die Quelle mit \command{source}. \\
+  \groupheading{Bilder, Diagramme und Vergleiche} \\
+  \screentext{The alternative text "…" has … characters.} & Kürze ihn auf höchstens 120~Zeichen. \\
+  \screentext{The picture "…" cannot stand here.} & Auf eine Folie passt nur ein Bild. Es steht
+    direkt in \code{frame}, nicht in einer Liste. \\
+  \screentext{A picture and the room for sign language do not fit on one slide.} & Lass das Bild
+    oder \code{interpreter} weg. \\
+  \screentext{The chart has no alternative text.} & Ergänze \code{alt} (\autoref{sec:talk-charts}).
+    \\
+  \screentext{There is no room for a chart here.} & Ein Diagramm braucht eine Folie ohne Bild. Es
+    steht direkt in \code{frame}, nicht in einer Liste. \\
+  \screentext{The chart has … bars. There is room for six.} & Fass kleine Werte zusammen, oder zeig
+    einige auf einer anderen Folie. \\
+  \screentext{The name "…" is too long for the chart.} & Kürze ihn auf etwa 24~Zeichen. \\
+  \screentext{A comparison has two sides, not ….} & Für mehr als zwei Dinge nimmst du eine Tabelle
+    oder ein Diagramm. \\
+\end{datatable}
+
+\section{Meldungen von LaTeX}
+
+Diese Meldungen von LaTeX kommen häufig vor. \autoref{tab:latex-messages} nennt jeweils die
+wahrscheinlichste Ursache.
+
+\begin{datatable}[
+  long,
+  caption = {Häufige Meldungen von LaTeX},
+  label   = tab:latex-messages
+]{p{56mm}X}
+  Meldung & Ursache und Lösung \\
+  \groupheading{Tippfehler im Text} \\
+  \screentext{Undefined control sequence.} & Ein Befehl ist falsch geschrieben oder gehört zu einem
+    Paket, das nicht geladen ist. \\
+  \screentext{Environment … undefined.} & Der Name hinter \command{begin} ist falsch geschrieben. \\
+  \screentext{Command … already defined.} & Diesen Befehl gibt es schon. Gib deinem eigenen einen
+    anderen Namen. \\
+  \screentext{Missing \$ inserted.} & Im Text steht \code{\_} oder \code{\textasciicircum}. Schreib
+    \code{\textbackslash\_} (\autoref{tab:characters}). \\
+  \screentext{Misplaced alignment tab character \&.} & Im Text steht \code{\&}. Schreib
+    \code{\textbackslash\&}. \\
+  \screentext{You can't use `macro parameter character \#' in horizontal mode.} & Im Text steht
+    \code{\#}. Schreib \code{\textbackslash\#}. \\
+  \screentext{Paragraph ended before … was complete.} oder\newline
+    \screentext{File ended while scanning use of …} & Eine geschweifte Klammer ist nicht
+    geschlossen. Steht \code{dollar} in der Meldung, fehlt im Text der Backslash vor einem
+    \code{\$}. \\
+  \screentext{Too many \}'s.} & Eine schließende geschweifte Klammer ist zu viel. \\
+  \screentext{\textbackslash begin\{…\} on input line … ended by \textbackslash end\{…\}.} & Einer
+    Umgebung fehlt das \command{end}, oder zwei überschneiden sich. \\
+  \screentext{Something's wrong--perhaps a missing \textbackslash item.} & In einer Liste steht Text
+    vor dem ersten \command{item}. \\
+  \screentext{There's no line here to end.} & Vor \code{\textbackslash\textbackslash} steht kein
+    Text. Lösch es. Für einen neuen Absatz genügt eine leere Zeile. \\
+  \screentext{\textbackslash verb illegal in argument.} oder\newline
+    \screentext{TeX capacity exceeded, sorry} & \command{verb} steht in den Klammern eines anderen
+    Befehls, oft in einer Überschrift. Nimm \command{code}. \\
+  \screentext{Missing character: There is no … in font …!} & Dieses Zeichen gibt es in den Schriften
+    nicht. Nimm ein anderes oder ein Symbol mit \command{icon}. \\
+  \groupheading{Tabellen} \\
+  \screentext{Extra alignment tab has been changed to \textbackslash cr.} & Eine Zeile hat mehr
+    Zellen, als die Tabelle Spalten hat, oder das \code{\textbackslash\textbackslash} davor fehlt.
+    \\
+  \screentext{Illegal pream-token} & Bei den Spalten steht ein Buchstabe, den es dort nicht gibt
+    (\autoref{sec:columns}). \\
+  \screentext{Misplaced \textbackslash noalign.} & Lösch \command{cline} und ähnliche Befehle. Die
+    Linien zieht die Vorlage. \\
+  \screentext{X Columns too narrow (table too wide)} & Für die Spalten \code{X} bleibt kein Platz.
+    Nimm \code{X} auch für andere Spalten mit langem Text. \\
+  \groupheading{Schlüssel und Optionen} \\
+  \screentext{The key '…' is unknown and is being ignored.} & Der Schlüssel ist falsch geschrieben.
+    Alle stehen in \autoref{ch:reference}. \\
+  \screentext{Key '…' accepts only a fixed set of choices.} & Der Wert ist falsch geschrieben. \\
+  \screentext{Illegal unit of measure (pt inserted).} & Bei einem Maß fehlt die Einheit. Schreib zum
+    Beispiel \code{60mm}. \\
+  \screentext{Unused global option(s):} & Eine Option bei \command{documentclass} ist falsch
+    geschrieben, oder nur ihr Wert steht da. \\
+  \screentext{Option clash for package …} & Die Vorlage lädt dieses Paket schon. Lösch deine Zeile
+    mit \command{usepackage}. \\
+  \groupheading{Dateien und Verweise} \\
+  \screentext{File `dbfdoc.cls' not found.} & LaTeX findet die Vorlage nicht (\autoref{sec:place}).
+    \\
+  \screentext{File `…' not found.} & Vergleiche Name und Ordner, auch Groß- und Kleinschreibung. \\
+  \screentext{Unknown graphics extension: …} & Dieses Format kann LaTeX nicht lesen. Wandle das Bild
+    in PDF, PNG oder JPG um. \\
+  \screentext{String contains an invalid utf-8 sequence.} & Speichere die Datei in deinem Editor in
+    der Kodierung UTF-8. \\
+  \screentext{Reference `…' on page … undefined} & Kein \command{label} hat diesen Namen, oder
+    LaTeX muss noch einmal laufen. \\
+  \screentext{Label `…' multiply defined.} & Zwei Stellen haben denselben Namen. Gib einer davon
+    einen anderen. \\
+  \screentext{You have requested release `…' of LaTeX, …} & Deine TeX~Live ist zu alt
+    (\autoref{sec:texlive}). \\
+  \groupheading{Aufbau und Seiten} \\
+  \screentext{Missing \textbackslash begin\{document\}.} & Diese Zeile fehlt, oder vor ihr steht
+    Text. \\
+  \screentext{job aborted, no legal \textbackslash end found} & Am Ende der Datei fehlt
+    \code{\textbackslash end\{document\}}. \\
+  \screentext{Parent-Child ':Document' --> ':Caption'.} & Das Dokument hat keine Überschrift. Es
+    braucht mindestens eine. \\
+  \screentext{Overfull \textbackslash hbox} & Ein Wort ist zu lang. Formuliere um, oder zeig mit
+    \command{-} eine Trennstelle. \\
+  \screentext{Overfull \textbackslash vbox} oder\newline
+    \screentext{Float too large for page by …} & Etwas ist höher als die Seite, zum Beispiel eine
+    Zeile einer Tabelle mit sehr viel Text. Kürze ihn, oder teile ihn auf. \\
+\end{datatable}
+
+\section{Wenn das PDF anders aussieht als gedacht}
+
+Nicht zu jedem Problem gibt es eine Meldung:
+
+\begin{entries}[.36\linewidth]
+  \entry{In einer Zeile fehlt das Ende.}{Dort steht ein Prozentzeichen ohne Backslash. LaTeX hat den
+    Rest der Zeile übersprungen.}
+  \entry{In einem Satz fehlen die Leerzeichen.}{Dort stehen zwei Dollarzeichen ohne Backslash. LaTeX
+    hält den Text dazwischen für eine Formel. Schreib \code{\textbackslash\$}.}
+  \entry{Ein Bild steht weiter hinten.}{Das ist Absicht: So entstehen im Text keine großen Lücken.
+    Mit \code{here} bleibt das Bild an seiner Stelle (\autoref{sec:floats}).}
+  \entry{Unten auf der Seite bleibt Platz.}{Der nächste Kasten, die nächste Tabelle oder Überschrift
+    passte nicht mehr darauf.}
+  \entry{Statt einer Nummer steht „??“.}{Lass LaTeX noch einmal laufen. Bleiben die Zeichen, ist der
+    Name im Verweis falsch.}
+  \entry{Das Inhaltsverzeichnis ist leer oder alt.}{Lass LaTeX noch einmal laufen. \code{latexmk}
+    macht das von selbst.}
+  \entry{Einzelne Buchstaben sehen fremd aus.}{Lösch Zeilen mit \code{fontenc} oder mit Paketen für
+    Schriften.}
+\end{entries}
+
+\section{Hilfsdateien aufräumen}
+
+Nach einem Fehler steckt manchmal etwas Falsches in den Hilfsdateien. LaTeX meldet dann Fehler, die
+du schon behoben hast. Lösch die Hilfsdateien, und erzeuge das PDF neu:
+
+\begin{verbatim}
+latexmk -C bericht
+latexmk bericht
+\end{verbatim}
+
+Nach einem Fehler sagt \code{latexmk} auch: \screentext{Nothing to do for 'bericht.tex'.} Das
+passiert, wenn du den Fehler außerhalb der Datei behoben hast, zum Beispiel indem du die Vorlage
+installiert hast. Mit \code{latexmk -g bericht} startest du trotzdem einen neuen Lauf.
+
+\section{Pakete, die nicht passen}
+\label{sec:packages}
+
+\en{Tags} sind in LaTeX neu, und viele Pakete sind noch nicht dafür bereit. Das LaTeX-Team führt
+eine \href{https://latex3.github.io/tagging-project/tagging-status/}{Liste mit dem Stand aller
+Pakete (englisch)}. \autoref{tab:packages} nennt einige, die im Dezember 2026 unverträglich waren,
+und was du stattdessen nimmst.
+
+\begin{datatable}[
+  caption = {Pakete, auf die du verzichten solltest},
+  source  = {Quelle: LaTeX-Projekt~\cite{status}},
+  label   = tab:packages
+]{p{54mm}X}
+  Paket & Nimm stattdessen \\
+  \code{beamer} & Die Klasse \code{dbftalk} (\autoref{ch:talks}) \\
+  \code{caption}, \code{subcaption} & \command{image} und \code{datatable} mit \code{caption} \\
+  \code{wrapfig}, \code{sidecap} & \command{image} mit \code{beside} \\
+  \code{multirow}, \code{tabularray} & \code{datatable}, auch mit \code{long} \\
+  \code{framed}, \code{fancybox}, \code{mdframed} & \code{notice} \\
+  \code{soul}, \code{ulem} & \command{marker} oder \command{textbf} \\
+  \code{minted} & \code{verbatim} \\
+  \code{paralist} & \code{itemize} und \code{enumerate} \\
+  \code{pgfplots} & \code{barchart}, sonst das Diagramm als Bild \\
+  \code{pdfpages} & Die andere Datei getrennt weitergeben \\
+  \code{todonotes} & Notizen hinter einem Prozentzeichen \\
+\end{datatable}
+
+Oft lädt LaTeX ein Paket ohne Fehler, und auch veraPDF meldet nichts. Trotzdem können die \en{Tags}
+falsch sein. Sieh sie dir nach jedem neuen Paket mit PAC an.
+
+Diese Pakete lädt die Vorlage selbst: \code{amsmath}, \code{array}, \code{babel}, \code{fontspec},
+\code{geometry}, \code{graphicx}, \code{hyperref}, \code{longtable}, \code{microtype},
+\code{tabularx}, \code{unicode-math} und \code{xcolor}. Für sie brauchst du keine eigene Zeile.
+
+Das Paket \code{amssymb} meldet mit der Vorlage einen Fehler. Die meisten seiner Zeichen gibt es
+auch ohne das Paket.
+
+Viele Anleitungen aus dem Internet sind für pdfLaTeX geschrieben. Lass die Zeilen mit
+\code{inputenc}, \code{fontenc} und \code{babel} weg. Sonst fehlen Zeichen, oder LaTeX meldet einen
+Fehler.
+
+\section{Einen Fehler der Vorlage melden}
+
+Liegt es an der Vorlage, schreib uns auf Deutsch oder Englisch. Das geht auf
+\href{https://github.com/digitale-barrierefreiheit/tex/issues}{GitHub} oder an
+\href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}. Nenn die
+Meldung, und schick ein kleines Dokument mit, in dem der Fehler auftritt.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Dieses Kapitel ist für alle, die an der Vorlage selbst arbeiten. Zum Schreiben von
+  Dokumenten brauchst du es nicht.}]{Die Vorlage pflegen}
+\label{ch:maintenance}
+
+\section{Welche Datei wofür da ist}
+
+\autoref{tab:files} zeigt die Dateien und Ordner der Vorlage. Der Code ist in Abschnitte gegliedert
+und auf Englisch kommentiert. Farben und Maße des Design-Systems stehen nie direkt darin, sondern
+kommen aus den Dateien, deren Name auf \code{-tokens.tex} endet.
+
+\begin{datatable}[
+  caption = {Die Dateien der Vorlage},
+  label   = tab:files
+]{p{52mm}X}
+  Datei oder Ordner & Inhalt \\
+  \groupheading{Im Ordner \code{dbf}} \\
+  \code{dbfdoc.cls} & Die Klasse für Dokumente \\
+  \code{dbftalk.cls} & Die Klasse für Vorträge \\
+  \code{dbfcommon.sty} & Was beide Klassen gemeinsam haben \\
+  \code{dbfstart.sty} & Prüft vorab, ob ein barrierefreies PDF entstehen kann. \\
+  \code{dbfcommon-tokens.tex} & Farben und Größen, auch die Druckfarben \\
+  \code{dbftalk-tokens.tex} & Maße und Farben der Folien \\
+  \code{dbfcommon-pictures.lua} & Entfernt die Tags aus PDF-Bildern. \\
+  \code{dbfdoc-cmyk.lua} & Rechnet Farben in CMYK um. \\
+  \code{dbfcommon.lua}, \code{dbfdoc.lua}, \code{dbftalk.lua} & Weitere Hilfsprogramme \\
+  \code{assets} & Logo, Motive und Symbole als PDF \\
+  \code{literata} & Die Schrift Literata mit ihrer Lizenz \\
+  \groupheading{Daneben} \\
+  \code{scripts} & Programme, die das Design-System übernehmen \\
+  \code{starter} & Der Anfang für neue Dokumente und Vorträge \\
+  \code{sample}, \code{manual} & Quelltexte, Zeichnungen und PDFs \\
+\end{datatable}
+
+\section{Änderungen aus dem Design-System übernehmen}
+
+Ändert das Design-System eine Farbe, eine Größe, das Logo oder ein Symbol, erzeugst du die Dateien
+neu. Von Hand änderst du sie nie.
+
+\begin{steps}
+  \step{Ordner nebeneinanderlegen}
+    Der Ordner \code{design-system} liegt neben dem Ordner der Vorlage und ist auf dem neuesten
+    Stand.
+  \step{Skript starten}
+    Wechsle in den Hauptordner der Vorlage, und ruf \code{texlua scripts/build-assets.lua} auf.
+    Liegt das Design-System woanders, schreibst du seinen Ort dahinter. Das Skript braucht auch das
+    Programm Node.js.
+  \step{Änderungen ansehen}
+    Aus denselben Daten entstehen dieselben Dateien. Git zeigt dir also nur, was sich wirklich
+    geändert hat.
+  \step{Alles prüfen}
+    Erzeuge Dokumente und Vorträge neu, und prüfe sie (\autoref{sec:tests}).
+\end{steps}
+
+\section{Nach jeder Änderung prüfen}
+\label{sec:tests}
+
+Eine kleine Änderung kann an einer ganz anderen Stelle wirken. Prüfe deshalb jedes Mal:
+
+\begin{enumerate}
+  \item Erzeuge Musterdokument, Mustervortrag, beide Dateien im Ordner \code{starter} und beide
+    Handbücher. LaTeX meldet keine Fehler und keine Warnungen.
+  \item Sieh dir jede Seite an, auch in den Ausgaben \code{clear}, \code{large} und \code{easy}, und
+    jede Folie auch mit \code{dark}.
+  \item Prüfe jedes PDF mit veraPDF (\autoref{sec:verapdf}).
+  \item Hast du etwas an der Datei für die Druckerei geändert, lass ein PDF mit \code{print=cmyk}
+    von einer Druckerei prüfen. veraPDF kennt PDF/X-4 nicht.
+  \item Sieh dir die \en{Tags} mit PAC an, wenn du etwas am Aufbau geändert hast.
+  \item Wiederhole das mit der ältesten TeX~Live, die noch in Gebrauch ist. Vorträge brauchen
+    mindestens den Stand von Dezember 2026.
+\end{enumerate}
+
+\begin{verbatim}
+cd sample
+latexmk musterdokument mustervortrag
+cd ../starter
+latexmk bericht vortrag
+cd ../manual
+latexmk handbuch manual
+verapdf -f ua1 --format text handbuch.pdf manual.pdf
+\end{verbatim}
+
+\section{Eine neue TeX Live}
+
+Jedes Jahr erscheint eine neue TeX~Live, und das LaTeX-Team arbeitet noch an den \en{Tags}. Dabei
+kann sich etwas ändern, worauf die Vorlage aufbaut. Besonders oft betrifft das \code{ltx-talk}, die
+Grundlage von \code{dbftalk}. Prüfe die Vorlage deshalb auch nach jedem Update. Neuigkeiten stehen
+auf der \href{https://latex3.github.io/tagging-project/}{Website des Projekts
+\en{LaTeX Tagged PDF} (englisch)}.
+
+\section{Handbuch und Muster ändern}
+
+Ein neuer Befehl oder Schlüssel gehört an drei Stellen: ins Musterdokument oder in den
+Mustervortrag, in \autoref{ch:reference} und in die englische Fassung \code{manual.tex}. Beide
+Fassungen haben denselben Aufbau. Die Zeichnungen liegen in \code{manual/pictures}. Mit
+\code{latexmk} erzeugst du sie dort neu.
+
+\section{Eine neue Fassung veröffentlichen}
+
+Erst eine Veröffentlichung auf GitHub bringt eine Änderung zu allen. Das Design-System verlinkt
+immer auf die neueste. Behalte deshalb die Namen der Dateien bei.
+
+\begin{steps}
+  \step{Nummer eintragen}
+    Nummer und Datum stehen am Anfang jeder Klasse und jedes Pakets, die Nummer außerdem im
+    Impressum beider Handbücher.
+  \step{PDFs erzeugen}
+    Erzeuge alle PDFs mit der Schrift Facit neu, und prüfe sie (\autoref{sec:tests}).
+  \step{Fassung markieren}
+    Übertrage alles zu GitHub, und gib dem Stand seine Nummer, zum Beispiel \code{v0.2.0}. Pack
+    daraus die ZIP-Datei.
+  \step{Veröffentlichen}
+    Leg auf GitHub eine Veröffentlichung mit dieser Nummer an. Häng fünf Dateien an: die ZIP-Datei,
+    beide Handbücher, das Musterdokument und den Mustervortrag.
+\end{steps}
+
+\begin{verbatim}
+git tag v0.2.0
+git push origin main v0.2.0
+git archive --prefix=dbf-latex/ \
+  --output=dbf-latex.zip v0.2.0
+gh release create v0.2.0 dbf-latex.zip \
+  manual/handbuch.pdf manual/manual.pdf \
+  sample/musterdokument.pdf sample/mustervortrag.pdf
+\end{verbatim}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\appendix
+
+\chapter{Alle Befehle, Optionen und Schlüssel}
+\label{ch:reference}
+
+Befehle beginnen mit einem Backslash, Umgebungen nicht. Der Name einer Umgebung steht in
+\verb|\begin{…}| und \verb|\end{…}|, der Inhalt dazwischen. Ein Schlüssel ohne Wert ist ein
+Schalter: Nennst du ihn, ist er an.
+
+\section{Optionen}
+\label{sec:ref-options}
+
+Optionen stehen in eckigen Klammern bei \command{documentclass}. In der zweiten Spalte steht die
+Vorgabe zuerst.
+
+\begin{datatable}[
+  here,
+  caption = {Optionen der Vorlage},
+  label   = tab:ref-options
+]{lp{58mm}X}
+  Option & Werte & Wirkung \\
+  \code{edition} & \code{normal}, \code{clear}, \code{large}, \code{easy} & Schriftgröße \\
+  \code{font} & \code{facit}, \code{inter}, \code{literata} & Schrift \\
+  \code{facit-path} & leer oder ein Ordner & Ort von Facit \\
+  \code{title} & \code{white}, \code{navy}, \code{picture}, \code{official}, \code{compact} &
+    Titelseite \\
+  \code{chapter} & \code{plain}, \code{ring}, \code{band}, \code{navy}, \code{picture} &
+    Kapitelanfang \\
+  \code{print} & aus, an oder \code{cmyk} & Datei für die Druckerei \\
+  \code{print-profile} & \code{FOGRA39L\_coated.icc} oder eine andere Datei & Farbprofil für
+    \code{print=cmyk} \\
+  \code{twoside} & aus oder an & Gespiegelte Seiten \\
+  \code{openright} & aus oder an & Kapitel beginnen rechts. \\
+\end{datatable}
+
+\code{print} und \code{openright} schalten \code{twoside} mit ein. \code{title} und \code{chapter}
+kannst du auch später ändern, zum Beispiel mit \verb|\dbfdocsetup{chapter=band}|. Was in Vorträgen
+gilt, steht in \autoref{sec:ref-talks}.
+
+\section{Das Dokument}
+
+\command{documentinfo} steht vor \verb|\begin{document}|. Pflicht ist nur der Titel, für die
+Titelseite \code{picture} auch \code{picture} und \code{alt}.
+
+\begin{datatable}[
+  here,
+  caption = {Schlüssel von \code{\textbackslash documentinfo}},
+  short   = {Schlüssel von \command{documentinfo}},
+  label   = tab:ref-info
+]{lX}
+  Schlüssel & Bedeutung \\
+  \code{title} & Titel. Er ist Pflicht. \\
+  \code{subtitle} & Untertitel \\
+  \code{kicker} & Kleine Zeile über dem Titel, höchstens drei Wörter \\
+  \code{author} & Wer das Dokument herausgibt. Vorgabe: Digitale Barrierefreiheit e.V. \\
+  \code{date} & Datum \\
+  \code{short-title} & Titel in der Fußzeile. Vorgabe: \code{title} \\
+  \code{description} & Kurze Beschreibung in den Eigenschaften der Datei \\
+  \code{keywords} & Stichwörter in den Eigenschaften der Datei \\
+  \code{picture} & Bild für die Titelseite \code{picture} \\
+  \code{alt} & Alternativtext dieses Bildes \\
+  \code{credit} & Von wem das Bild ist \\
+  \code{details} & Liste für die Titelseite \code{official}: \code{Name = Wert, …} \\
+\end{datatable}
+
+Titel, Herausgeber und Datum kannst du auch mit den gewohnten Befehlen \command{title},
+\command{author} und \command{date} setzen.
+
+\begin{datatable}[
+  here,
+  caption = {Befehle und Umgebungen für das Dokument},
+  label   = tab:ref-document
+]{lX}
+  Name & Wirkung \\
+  \command{maketitle}\code{[style=…]} & Titelseite; \code{style} wählt nur hier eine andere Form. \\
+  \code{imprint} & Impressum; jede Angabe beginnt mit \command{item}\code{[…]}. \\
+  \command{tableofcontents} & Inhaltsverzeichnis \\
+  \command{listoffigures} & Verzeichnis der Bilder und Diagramme \\
+  \command{listoftables} & Verzeichnis der Tabellen \\
+  \command{frontmatter} & Danach haben Kapitel keine Nummern. \\
+  \command{mainmatter} & Danach haben Kapitel wieder Nummern. \\
+  \command{backmatter} & Wie \command{frontmatter}, für das Ende \\
+  \command{appendix} & Danach haben Kapitel Buchstaben. \\
+  \command{newpage} & Beginnt eine neue Seite. \\
+  \code{thebibliography} & Quellen; jede beginnt mit \command{bibitem}\code{\{Name\}}. \\
+\end{datatable}
+
+\section{Überschriften}
+
+Von oben nach unten gibt es sechs Ebenen. Lass keine aus.
+
+\begin{datatable}[
+  here,
+  caption = {Befehle für Überschriften},
+  label   = tab:ref-headings
+]{lX}
+  Name & Wirkung \\
+  \command{chapter} & Kapitel \\
+  \command{section} & Abschnitt \\
+  \command{subsection} & Unterabschnitt \\
+  \command{subsubsection} & Überschrift ohne Nummer \\
+  \command{paragraph} & Überschrift in der ersten Zeile eines Absatzes \\
+  \command{subparagraph} & Noch eine Ebene darunter \\
+  \code{lead} & Vorspann in größerer Schrift \\
+\end{datatable}
+
+Alle Überschriften gibt es auch mit einem Stern, zum Beispiel \command{chapter*}. Dann haben sie
+keine Nummer und stehen nicht im Inhaltsverzeichnis. In eckigen Klammern steht eine kurze Fassung:
+\verb|\section[kurz]{lang}|.
+
+Ein Kapitel kennt noch mehr Schlüssel:
+
+\begin{datatable}[
+  here,
+  caption = {Schlüssel von \code{\textbackslash chapter}},
+  short   = {Schlüssel von \command{chapter}},
+  label   = tab:ref-chapter
+]{lX}
+  Schlüssel & Bedeutung \\
+  \code{style} & Kapitelanfang nur für dieses Kapitel. Vorgabe: der Wert der Option \code{chapter}
+    \\
+  \code{short} & Kurze Fassung für Inhaltsverzeichnis und Kopfzeile \\
+  \code{lead} & Vorspann unter dem Titel \\
+  \code{picture} & Bild für den Kapitelanfang \code{picture} \\
+  \code{alt} & Alternativtext dieses Bildes \\
+  \code{credit} & Von wem das Bild ist \\
+\end{datatable}
+
+\section{Text}
+
+In geschweiften Klammern steht, was du einsetzt. Mehr dazu erklären \autoref{ch:text} und
+\autoref{sec:references}.
+
+\begin{datatable}[
+  long,
+  caption = {Befehle für den Text},
+  label   = tab:ref-text
+]{p{56mm}X}
+  Name & Wirkung \\
+  \groupheading{Hervorheben und kennzeichnen} \\
+  \command{textbf}\code{\{…\}} & Semibold, für wichtige Wörter \\
+  \command{textit}\code{\{…\}} & Kursiv, für Titel von Werken \\
+  \command{marker}\code{\{…\}} & Gelb unterlegt \\
+  \command{textcolor}\code{\{Farbe\}\{…\}} & Farbige Wörter \\
+  \command{en}\code{\{…\}} & Englische Wörter \\
+  \command{foreign}\code{\{Kürzel\}\{…\}} & Wörter in einer anderen Sprache \\
+  \command{abbr}\code{\{kurz\}\{lang\}} & Abkürzung mit unsichtbarer Langform \\
+  \command{identifier}\code{\{…\}} & Nummern zum Abtippen \\
+  \command{icon}\code{\{Name\}} & Symbol vor einem Wort \\
+  \groupheading{Verweisen} \\
+  \command{label}\code{\{Name\}} & Gibt einer Stelle einen Namen. \\
+  \command{autoref}\code{\{Name\}} & Verweis mit Wort und Nummer \\
+  \command{ref}\code{\{Name\}} & Verweis nur mit der Nummer \\
+  \command{pageref}\code{\{Name\}} & Verweis mit der Seitenzahl \\
+  \command{nameref}\code{\{Name\}} & Verweis mit dem Text der Überschrift \\
+  \command{href}\code{\{Adresse\}\{…\}} & Link \\
+  \command{url}\code{\{Adresse\}} & Link, der seine Adresse zeigt \\
+  \command{footnote}\code{\{…\}} & Fußnote \\
+  \command{cite}\code{[S.~5]\{Name\}} & Verweis auf eine Quelle \\
+  \groupheading{Code, Formeln und Zitate} \\
+  \command{code}\code{\{…\}} & Code im Satz \\
+  \code{verbatim} & Code in einem eigenen Block \\
+  \command{mathalt}\code{\{Worte\}\{Formel\}} & Formel mit einem Text für Screenreader \\
+  \code{quote} & Längeres Zitat \\
+  \code{pullquote}\code{\{Quelle\}} & Großes Zitat mit seiner Quelle \\
+\end{datatable}
+
+\section{Listen und Kästen}
+
+Wann du welches Element nimmst, steht in \autoref{ch:lists}.
+
+\begin{datatable}[
+  long,
+  caption = {Umgebungen für Listen und Kästen},
+  label   = tab:ref-lists
+]{p{56mm}X}
+  Name & Wirkung \\
+  \code{itemize} & Liste mit Punkten, jeder mit \command{item} \\
+  \code{enumerate} & Liste mit Nummern; möglich sind \code{start} und \code{resume}. \\
+  \code{description} & Begriffe mit Erklärung: \command{item}\code{[Begriff]} \\
+  \code{steps} & Schritte einer Anleitung \\
+  \command{step}\code{\{Titel\}} & Beginnt einen Schritt. \\
+  \code{entries}\code{[Breite]} & Begriffe und Erklärungen in zwei Spalten. Vorgabe für die Breite
+    der Begriffe: \code{.3\textbackslash linewidth}, in den größeren Ausgaben \code{.36} \\
+  \command{entry}\code{\{Begriff\}\{Text\}} & Ein Eintrag darin \\
+  \code{notice} & Hinweis mit \code{type}: \code{info} (Vorgabe), \code{warning}, \code{error},
+    \code{success} oder \code{important}. \code{title} setzt eine Überschrift. \\
+  \code{keyfigures} & Bis zu vier Kennzahlen \\
+  \command{keyfigure}\code{\{…\}\{…\}\{…\}} & Eine davon: Zahl, Text und Quelle \\
+  \code{signatures} & Unterschriften, je zwei nebeneinander \\
+  \command{signature}\code{\{…\}\{…\}} & Eine Unterschrift: Name und Funktion, mit \code{picture}
+    als Bild \\
+  \code{easylanguage} & Text in Leichter Sprache \\
+\end{datatable}
+
+\section{Tabellen}
+
+Die Spalten stehen hinter den Schlüsseln in geschweiften Klammern: \verb|\begin{datatable}[…]{lXr}|.
+Möglich sind \code{l}, \code{r}, \code{c}, \code{X}, \code{M} und \code{p\{Breite\}}.
+
+\begin{datatable}[
+  here,
+  caption = {Schlüssel von \code{datatable}},
+  label   = tab:ref-table
+]{lX}
+  Schlüssel & Bedeutung \\
+  \code{caption} & Titel über der Tabelle \\
+  \code{short} & Kurze Fassung für das Verzeichnis. Vorgabe: \code{caption} \\
+  \code{source} & Quelle unter der Tabelle \\
+  \code{label} & Name für Verweise \\
+  \code{header-rows} & Zahl der Zeilen mit Überschriften. Vorgabe: 1 \\
+  \code{header-columns} & Zahl der Spalten mit Überschriften. Vorgabe: 1 \\
+  \code{long} & Die Tabelle beginnt hier und darf auf der nächsten Seite weitergehen. \\
+  \code{wide} & Die Tabelle reicht bis in den Rand. \\
+  \code{here} & Die Tabelle bleibt an ihrer Stelle. \\
+  \code{place} & Erlaubte Plätze: \code{h} hier, \code{t} oben, \code{b} unten, \code{p} eigene
+    Seite. Vorgabe: \code{htbp} \\
+\end{datatable}
+
+In den Zeilen setzt \command{groupheading}\code{\{…\}} eine Zwischenüberschrift. \command{total}
+hebt eine Zeile als Summe hervor. Die Summe rechnest du selbst aus.
+
+\section{Bilder}
+
+Ein Bild setzt du mit \command{image}\code{[…]\{Datei\}}. In den eckigen Klammern stehen die
+Schlüssel:
+
+\begin{datatable}[
+  here,
+  caption = {Schlüssel von \code{\textbackslash image}},
+  short   = {Schlüssel von \command{image}},
+  label   = tab:ref-image
+]{lX}
+  Schlüssel & Bedeutung \\
+  \code{alt} & Alternativtext. Er ist Pflicht, außer bei \code{decorative}. \\
+  \code{decorative} & Das Bild schmückt nur. Screenreader überspringen es. \\
+  \code{caption} & Bildunterschrift \\
+  \code{short} & Kurze Fassung für das Verzeichnis. Vorgabe: \code{caption} \\
+  \code{source} & Quelle oder Urheber:in \\
+  \code{label} & Name für Verweise \\
+  \code{width} & Breite. Vorgabe: \code{\textbackslash linewidth}, mit \code{beside} die Hälfte \\
+  \code{wide} & Das Bild reicht bis in den Rand. \\
+  \code{beside} & Die Bildunterschrift steht neben dem Bild. \\
+  \code{frame} & Feine Linie um das Bild \\
+  \code{here} & Das Bild bleibt an seiner Stelle. \\
+  \code{place} & Erlaubte Plätze wie bei Tabellen. Vorgabe: \code{htbp} \\
+\end{datatable}
+
+\section{Balkendiagramme}
+
+Ein Diagramm beginnt mit \verb|\begin{barchart}[…]{Namen}{Werte}|. Jeder Balken steht in
+\command{chartbar}\code{[Farbe]\{Name\}\{Wert\}}. Ohne Angabe hat er die Farbe \code{dbf-chart-1}.
+
+\begin{datatable}[
+  here,
+  caption = {Schlüssel von \code{barchart}},
+  label   = tab:ref-chart
+]{lX}
+  Schlüssel & Bedeutung \\
+  \code{caption} & Titel mit der Aussage \\
+  \code{short} & Kurze Fassung für das Verzeichnis. Vorgabe: \code{caption} \\
+  \code{source} & Quelle der Daten \\
+  \code{label} & Name für Verweise \\
+  \code{max} & Wert, bei dem ein Balken die ganze Spalte füllt. Vorgabe: der größte Wert \\
+  \code{here} & Das Diagramm bleibt an seiner Stelle. \\
+  \code{place} & Erlaubte Plätze wie bei Tabellen. Vorgabe: \code{htbp} \\
+\end{datatable}
+
+\section{Symbole und Farben}
+\label{sec:ref-icons}
+
+Jedes Symbol hat eine feste Bedeutung. Nimm es nur dafür.
+
+\begin{datatable}[
+  long,
+  caption = {Symbole und ihre Bedeutung},
+  label   = tab:ref-icons
+]{lX}
+  Name & Bedeutung \\
+  \groupheading{Kontakt und Termine} \\
+  \icon{mail}~\code{mail} & E-Mail \\
+  \icon{phone}~\code{phone} & Telefon \\
+  \icon{location}~\code{location} & Ort \\
+  \icon{date}~\code{date} & Datum \\
+  \groupheading{Barrierefreiheit} \\
+  \icon{accessibility}~\code{accessibility} & Barrierefreiheit \\
+  \icon{braille}~\code{braille} & Brailleschrift \\
+  \icon{captions}~\code{captions} & Untertitel \\
+  \icon{audio-description}~\code{audio-description} & Audiodeskription \\
+  \icon{sign-language}~\code{sign-language} & Gebärdensprache \\
+  \icon{keyboard}~\code{keyboard} & Tastatur \\
+  \icon{text-size}~\code{text-size} & Schriftgröße \\
+  \icon{contrast}~\code{contrast} & Kontrast \\
+  \groupheading{Bedienen} \\
+  \icon{search}~\code{search} & Suchen \\
+  \icon{print}~\code{print} & Drucken \\
+  \icon{download}~\code{download} & Herunterladen \\
+  \icon{external}~\code{external} & Externer Link \\
+  \icon{protected}~\code{protected} & Geschützter Bereich \\
+  \icon{home}~\code{home} & Startseite \\
+  \icon{menu}~\code{menu} & Menü \\
+  \icon{back}~\code{back} & Zurück \\
+  \icon{forward}~\code{forward} & Weiter \\
+  \icon{expand}~\code{expand} & Aufklappen \\
+  \icon{collapse}~\code{collapse} & Zuklappen \\
+  \icon{close}~\code{close} & Schließen \\
+  \icon{color-scheme-light}~\code{color-scheme-light} & Heller Modus \\
+  \icon{color-scheme-dark}~\code{color-scheme-dark} & Dunkler Modus \\
+  \icon{color-scheme-device}~\code{color-scheme-device} & Modus wie am Gerät \\
+  \groupheading{Stand und Hinweise} \\
+  \icon{check-mark}~\code{check-mark} & Häkchen \\
+  \icon{status-info}~\code{status-info} & Hinweis \\
+  \icon{status-warning}~\code{status-warning} & Achtung \\
+  \icon{status-error}~\code{status-error} & Fehler \\
+  \icon{status-success}~\code{status-success} & Erledigt \\
+  \icon{status-important}~\code{status-important} & Wichtig \\
+\end{datatable}
+
+Für Farben nimmst du die Namen aus \autoref{tab:ref-colours}. Alle Farben des Design-Systems stehen
+in der Datei \code{dbf/dbfcommon-tokens.tex}.
+
+\begin{datatable}[
+  here,
+  caption = {Die wichtigsten Farben},
+  source  = {Quelle: Design-System des Vereins~\cite{design}},
+  label   = tab:ref-colours
+]{lrX}
+  Name & Kontrast zu Weiß & Gedacht für \\
+  \code{dbf-text} & 13,2\,:\,1 & Text \\
+  \code{dbf-heading} & 10,8\,:\,1 & Überschriften \\
+  \code{dbf-link} & 7,7\,:\,1 & Links \\
+  \code{dbf-ornament} & 5,1\,:\,1 & Linien und große Schrift \\
+  \code{dbf-accent} & 1,2\,:\,1 & Kleine Flächen, nie für Schrift \\
+\end{datatable}
+
+Für die Balken in Diagrammen gibt es \code{dbf-chart-1} bis \code{dbf-chart-7}. Mit
+\command{dbfdocprintcolor}\code{\{Farbe\}\{C,M,Y,K\}} legst du die Druckwerte einer Farbe für
+\code{print=cmyk} fest (\autoref{sec:cmyk}).
+
+\section{Vorträge}
+\label{sec:ref-talks}
+
+Die Klasse \code{dbftalk} hat eine einzige Option: \code{dark} macht alle Folien dunkel. Auf Folien
+gelten auch die Befehle aus \autoref{tab:ref-text}, außer \command{footnote}. Von den Listen kannst
+du \code{itemize}, \code{enumerate} und \code{description} verwenden. \autoref{tab:ref-talk} zeigt,
+was in Vorträgen dazukommt oder anders ist, \autoref{tab:ref-talk-keys} die Schlüssel dafür.
+
+\begin{datatable}[
+  long,
+  caption = {Befehle und Umgebungen für Vorträge},
+  label   = tab:ref-talk
+]{p{56mm}X}
+  Name & Wirkung \\
+  \groupheading{Folien} \\
+  \command{maketitle} & Titelfolie \\
+  \command{section}\code{[kurz]\{lang\}} & Folie für einen neuen Teil \\
+  \code{frame}\code{\{Titel\}} & Folie mit Inhalt \\
+  \code{frame*}\code{\{Titel\}} & Folie, auf der auch \code{verbatim} steht \\
+  \command{keyfigure}\code{\{…\}\{…\}\{…\}} & Folie mit einer Kennzahl: Zahl, Satz und Quelle \\
+  \code{pullquote}\code{\{Quelle\}} & Folie mit einem Zitat \\
+  \command{closing}\code{\{…\}} & Schlussfolie mit einem Satz und den Adressen \\
+  \groupheading{Inhalt einer Folie} \\
+  \command{image}\code{\{Datei\}} & Bild in der rechten Hälfte \\
+  \code{barchart}\code{\{Namen\}\{Werte\}} & Balkendiagramm \\
+  \command{chartbar}\code{\{Name\}\{Wert\}} & Ein Balken. \command{chartbar*} hebt ihn hervor.
+    Eine andere Farbe nennst du in eckigen Klammern. \\
+  \code{datatable}\code{\{Spalten\}} & Tabelle, auch mit \command{total} und \command{groupheading}
+    \\
+  \code{comparison} & Zwei Dinge nebeneinander \\
+  \command{side}\code{\{Name\}\{Beispiel\}} & Eine Seite davon \\
+  \command{samplelink}\code{\{…\}} & Sieht aus wie ein Link, führt aber nirgendwohin. \\
+  \command{source}\code{\{…\}} & Quelle am unteren Rand \\
+  \command{tableofcontents} & Die Teile des Vortrags mit Links \\
+\end{datatable}
+
+\begin{datatable}[
+  long,
+  caption = {Schlüssel für Vorträge},
+  label   = tab:ref-talk-keys
+]{p{56mm}X}
+  Schlüssel & Bedeutung \\
+  \groupheading{\command{documentinfo}} \\
+  \code{title}, \code{subtitle}, \code{author}, \code{date}, \code{description},
+    \code{keywords} & Wie in \autoref{tab:ref-info}. In \code{author} steht, wer spricht. \\
+  \code{occasion} & Anlass des Vortrags \\
+  \code{slides} & Adresse, unter der die Folien liegen \\
+  \code{website}, \code{email} & Adressen auf der Schlussfolie. Vorgabe: die des Vereins \\
+  \groupheading{\code{frame} und \command{keyfigure}} \\
+  \code{part} & Zeile über dem Titel. Vorgabe: der Name des Teils \\
+  \code{label} & Name für Verweise, auch bei \code{pullquote} \\
+  \code{interpreter} & Hält Platz für Gebärdensprache frei, nur bei \code{frame}. \\
+  \groupheading{\command{image}} \\
+  \code{alt} & Alternativtext. Er ist Pflicht. \\
+  \code{caption}, \code{source} & Bildunterschrift und Quelle \\
+  \code{whole} & Zeigt das ganze Bild auf einer dunkelblauen Fläche. \\
+  \groupheading{\code{barchart}} \\
+  \code{alt} & Alternativtext. Er ist Pflicht. \\
+  \code{measured} & Was gemessen wurde. Vorgabe: die Überschrift der Werte \\
+  \code{source} & Quelle der Daten \\
+  \code{max} & Wert, bei dem ein Balken bis zum rechten Rand reicht. Vorgabe: der größte Wert \\
+  \code{values-title} & Titel der Folie mit allen Werten \\
+  \code{values} & Mit \code{values=false} entfällt diese Folie. \\
+  \groupheading{\code{datatable}} \\
+  \code{source}, \code{header-rows}, \code{header-columns} & Wie in \autoref{tab:ref-table} \\
+\end{datatable}
+
+\begin{thebibliography}{99}
+  \bibitem{design} Digitale Barrierefreiheit e.V. (2026): Design-System.
+    \url{https://design.digitale-barrierefreiheit.org/}
+  \bibitem{leo} Grotlüschen und andere (2019): LEO~2018 – Leben mit geringer Literalität.
+    Pressebroschüre (PDF, 2,6\,MB), Universität Hamburg.
+    \url{https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf}
+  \bibitem{workshop} \en{LaTeX Workshop}: \en{Compile}, Wiki, englisch.
+    \url{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile}
+  \bibitem{status} LaTeX-Projekt (2026): \en{Tagging Status of LaTeX Packages and Classes},
+    englisch. \url{https://latex3.github.io/tagging-project/tagging-status/}
+  \bibitem{nvda} NV Access (2026): NVDA Benutzerhandbuch.
+    \url{https://download.nvaccess.org/releases/stable/documentation/de/userGuide.html}
+  \bibitem{pac} PAC: Download und Anleitung. \url{https://pac.pdf-accessibility.org/de/}
+  \bibitem{mactex} TeX Users Group (2026): MacTeX, englisch. \url{https://www.tug.org/mactex/}
+  \bibitem{texlive} TeX Users Group (2026): TeX Live, englisch. \url{https://www.tug.org/texlive/}
+  \bibitem{verapdf} veraPDF: \en{Documentation}, englisch. \url{https://docs.verapdf.org/}
+\end{thebibliography}
+
+\end{document}

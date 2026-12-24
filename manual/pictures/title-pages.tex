@@ -1,0 +1,67 @@
+% title-pages.tex – the five title pages, 1 : 8
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass{article}
+\usepackage{pages}
+
+\newcommand\name[2]{\node[dbf-text, anchor=base] at (#1+13,50.6) {\ttfamily\letters{9.5}#2};}
+
+\begin{document}
+\begin{drawing}{162.8}{56}
+  \fill[dbf-surface-calm] (-5,-5) rectangle (170,61);
+
+  \begin{page}{5.6}{6}{.1238}{white}
+    \logo{27}{25}
+    \kicker{dbf-ornament}{dbf-text}{27}{132}{34}
+    \bars{dbf-heading}{27}{12}{146/132, 164/88}
+    \bars{dbf-blue-muted-300}{27}{4}{188/104, 196/72}
+    \bars{dbf-text}{27}{3.2}{262/40}
+  \end{page}
+  \name{5.6}{white}
+
+  \begin{page}{37}{6}{.1238}{dbf-surface-emphasis}
+    \navyring
+    \kicker{dbf-emphasis-ornament}{white}{27}{174}{34}
+    \bars{white}{27}{12}{188/132, 206/88}
+    \bars{dbf-blue-300}{27}{4}{230/104}
+    \bars{white}{27}{3.2}{262/40}
+  \end{page}
+  \name{37}{navy}
+
+  \begin{page}{68.4}{6}{.1238}{white}
+    \landscape{150}
+    \kicker{dbf-ornament}{dbf-text}{27}{168}{34}
+    \bars{dbf-heading}{27}{12}{182/132, 200/88}
+    \bars{dbf-blue-muted-300}{27}{4}{224/104}
+    \bars{dbf-text}{27}{3.2}{264/40}
+    \logo{121}{251}
+  \end{page}
+  \name{68.4}{picture}
+
+  \begin{page}{99.8}{6}{.1238}{white}
+    \logo{53}{27}
+    \bars{dbf-heading}{53}{10}{99/120, 114/76}
+    \foreach \y/\width in {141/58, 154/40, 167/64, 180/48} {
+      \fill[dbf-border] (53,\y) rectangle +(130,.8);
+      \fill[dbf-text] (53,\y+5) rectangle +(28,3.2);
+      \fill[dbf-blue-muted-300] (100,\y+5) rectangle +(\width,3.2);
+    }
+    \fill[dbf-border] (53,193) rectangle +(130,.8);
+  \end{page}
+  \name{99.8}{official}
+
+  \begin{page}{131.2}{6}{.1238}{white}
+    \logo[.74]{53}{33}
+    \bars{dbf-heading}{53}{10}{63/120, 78/76}
+    \bars{dbf-blue-muted-300}{53}{4}{96/104}
+    \bars{dbf-text}{53}{3.2}{111/40}
+    \bars{dbf-heading}{53}{5}{129/52}
+    \bars{dbf-blue-muted-200}{53}{3}{141/127, 148/122, 155/129, 162/70,
+      174/126, 181/129, 188/120, 195/52}
+    \bars{dbf-heading}{53}{5}{216/68}
+    \bars{dbf-blue-muted-200}{53}{3}{228/129, 235/124, 242/98}
+    \bars{dbf-text}{41}{3.2}{272/4}
+    \bars{dbf-blue-muted-200}{53}{3}{272/46}
+  \end{page}
+  \name{131.2}{compact}
+\end{drawing}
+\end{document}

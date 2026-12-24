@@ -1,0 +1,46 @@
+% title-keys.tex – where the keys of \documentinfo appear: a title page and a page of text, 1 : 4
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass{article}
+\usepackage{pages}
+
+% The name of a key on the left and a line to its place: y, name
+\newcommand\key[2]{%
+  \node[dbf-text, anchor=base east] at (19.6,#1+1.1) {\ttfamily\letters{9.5}#2};
+  \draw[dbf-text, line width=.25mm] (21.4,#1) -- (33.5,#1);
+  \fill[dbf-text] (33.5,#1) circle[radius=.6];
+}
+
+\begin{document}
+\begin{drawing}{162.8}{86}
+  \fill[dbf-surface-calm] (-5,-5) rectangle (170,91);
+
+  \begin{page}{27}{7}{.2424}{white}
+    \logo{27}{25}
+    \kicker{dbf-ornament}{dbf-text}{27}{132}{34}
+    \bars{dbf-heading}{27}{12}{146/132, 164/88}
+    \bars{dbf-blue-muted-300}{27}{4}{188/104, 196/72}
+    \bars{dbf-text}{27}{3.2}{245/62}
+    \bars{dbf-blue-muted-300}{27}{3.2}{263/40}
+  \end{page}
+  \key{39.4}{kicker}
+  \key{46}{title}
+  \key{54}{subtitle}
+  \key{66.8}{author}
+  \key{71.1}{date}
+
+  \begin{page}{83}{7}{.2424}{white}
+    \bars{dbf-blue-muted-200}{53}{3}{14/40}
+    \bars{dbf-blue-muted-200}{53}{3}{33/127, 40/122, 47/129, 54/70,
+      66/126, 73/129, 80/120, 87/128, 94/52}
+    \bars{dbf-heading}{53}{5}{113/60}
+    \bars{dbf-blue-muted-200}{53}{3}{125/127, 132/122, 139/129, 146/70,
+      158/126, 165/129, 172/120, 179/128, 186/52,
+      198/129, 205/124, 212/127, 219/126, 226/98}
+    \bars{dbf-text}{41}{3.2}{272/4}
+    \bars{dbf-text}{53}{3.2}{272/62}
+  \end{page}
+  \node[dbf-text, anchor=base west] at (138.6,74.4) {\ttfamily\letters{9.5}short-title};
+  \draw[dbf-text, line width=.25mm] (136.8,73.3) -- (110.9,73.3);
+  \fill[dbf-text] (110.9,73.3) circle[radius=.6];
+\end{drawing}
+\end{document}

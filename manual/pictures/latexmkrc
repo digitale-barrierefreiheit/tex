@@ -1,0 +1,5 @@
+# Builds the drawings of the manual: run latexmk in this folder. drawing.sty belongs to the sample, and
+# so does the talk that the drawing slides.tex shows.
+ensure_path('TEXINPUTS', '../../dbf//', '../../sample', '../../sample/pictures//', '.');
+$pdf_mode = 4;   # LuaLaTeX
+@default_files = ('*.tex');

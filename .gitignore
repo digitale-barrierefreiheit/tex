@@ -1,0 +1,28 @@
+# Facit comes from Adobe Fonts: never commit or publish the font files (D-058 of the design system)
+fonts/
+*.otf
+*.ttf
+# Literata has a free licence and belongs to the class
+!dbf/literata/*.ttf
+
+# What LuaLaTeX and latexmk write
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*-luamml-mathml.html
+
+# Only steps on the way to manual/pictures/slides.pdf and sample/pictures/preview.png
+manual/pictures/sample-talk.pdf
+sample/pictures/preview.pdf
+
+.DS_Store

@@ -1,0 +1,38 @@
+% slides.tex – twelve slides of the sample talk, each with the command that makes it
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% The slides are pages of sample-talk.pdf. In this folder, latexmk builds that file first.
+\documentclass{article}
+\usepackage[outlines]{drawing}
+
+% \slide{x}{y}{page}{command}
+\newcommand\slide[4]{%
+  \fill[white] (#1,#2) rectangle +(46.6,26.2125);
+  \node[anchor=north west] at (#1,#2)
+    {\includegraphics[page=#3, width=46.6mm]{sample-talk.pdf}};
+  \draw[dbf-blue-300, line width=.2mm] (#1,#2) rectangle +(46.6,26.2125);
+  \node[dbf-text, anchor=base] at (#1+23.3,#2+31) {\ttfamily\letters{9.5}#4};%
+}
+\newcommand\command[1]{\char`\\#1}
+
+\begin{document}
+\begin{drawing}{162.8}{148.6}
+  \fill[dbf-surface-calm] (-5,-5) rectangle (170,155);
+
+  \slide{5.6}{5.6}{1}{\command{maketitle}}
+  \slide{58.1}{5.6}{2}{\command{section}}
+  \slide{110.6}{5.6}{3}{barchart}
+
+  \slide{5.6}{41.2}{4}{\command{image}}
+  \slide{58.1}{41.2}{5}{comparison}
+  \slide{110.6}{41.2}{7}{\command{keyfigure}}
+
+  \slide{5.6}{76.8}{8}{pullquote}
+  \slide{58.1}{76.8}{10}{description}
+  \slide{110.6}{76.8}{11}{interpreter}
+
+  \slide{5.6}{112.4}{12}{\command{closing}}
+  \slide{58.1}{112.4}{13}{enumerate}
+  \slide{110.6}{112.4}{14}{datatable}
+\end{drawing}
+\end{document}

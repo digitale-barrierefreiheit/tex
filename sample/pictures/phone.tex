@@ -1,0 +1,43 @@
+% phone.tex – a message on a phone, too pale on the left half
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass{article}
+\usepackage[outlines]{drawing}
+
+\newfontfamily\words{Inter-Regular}[Extension=.otf, BoldFont=Inter-Bold,
+  Ligatures={CommonOff,TeXOff}, RawFeature={+cv05;+cv08}]
+\newfontfamily\headline{Inter-Bold}[Extension=.otf, LetterSpace=-2.2, WordSpace={.9,0,0},
+  Ligatures={CommonOff,TeXOff}, RawFeature={+cv05;+cv08}]
+
+% What the phone shows: colour of the letters. The numbers are y and words of each line.
+\newcommand\screen[1]{%
+  \begin{scope}[every node/.append style={anchor=base west, text=#1}]
+    \node at (208,325) {\letters{30}\words\bfseries Linie 45};
+    \foreach \y/\line in {467/Der Bus, 581/fällt heute, 695/aus.}
+      {\node at (208,\y) {\letters{54}\headline\line};}
+    \foreach \y/\line in {810/Nächster Bus:, 888/{morgen, 6:20 Uhr}}
+      {\node at (208,\y) {\letters{30}\words\line};}
+  \end{scope}%
+}
+
+\begin{document}
+% Half a slide: 480 by 540 points. Two units are a point, as in the design system.
+\begin{drawing}{169.333}{190.5}
+\begin{scope}[x=.5bp, y=-.5bp]
+  \fill[dbf-surface-emphasis] (-10,-10) rectangle (970,1090);
+  \foreach \x/\ratio in {305/{1,9\,:\,1}, 655/{13,2\,:\,1}}
+    {\node[anchor=base, text=white] at (\x,112) {\letters{24}\words\bfseries\ratio};}
+
+  \fill[dbf-blue-400, rounded corners=46bp] (130,150) rectangle (830,1350);
+  \fill[white, rounded corners=37bp] (148,168) rectangle (812,1332);
+  \begin{scope}
+    \clip (148,168) rectangle (480,1090);
+    \screen{dbf-neutral-300}
+  \end{scope}
+  \begin{scope}
+    \clip (480,168) rectangle (812,1090);
+    \screen{dbf-text}
+  \end{scope}
+  \fill[dbf-blue-400] (477,160) rectangle (483,1090);
+\end{scope}
+\end{drawing}
+\end{document}

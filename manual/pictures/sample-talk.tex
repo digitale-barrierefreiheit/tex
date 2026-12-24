@@ -1,0 +1,7 @@
+% sample-talk.tex – the sample talk with shapes instead of letters, for the drawing slides.tex
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Programs that read a PDF aloud would say the words of all slides. As shapes, they are silent.
+\AddToHook{shipout}
+  {\directlua{dofile(kpse.find_file("outlines.lua", "tex"))(\the\ShipoutBox)}}
+\input{mustervortrag}

@@ -1,0 +1,774 @@
+% musterdokument.tex – the sample document of the LaTeX class dbfdoc
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% It shows every element of the template and explains in German how to use it. README.md says how to
+% build it.
+
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbfdoc}
+
+\documentinfo{
+  title       = {Berichte, die alle lesen können},
+  subtitle    = {So arbeitest du mit der LaTeX-Vorlage unseres Vereins},
+  kicker      = {Musterdokument},
+  date        = {Dezember 2026},
+  description = {Alle Elemente der LaTeX-Vorlage von Digitale Barrierefreiheit e.V. mit Code und
+    Beispielen},
+  keywords    = {LaTeX, Vorlage, barrierefreies PDF, PDF/UA},
+  % For the title page with a picture, which chapter 5 shows
+  picture     = pictures/editions,
+  alt         = {Ein Text in drei Fassungen: auf Papier, in Großdruck und auf dem Smartphone},
+}
+
+% The name of a command as it is typed, and a small area in one of our colours
+\newcommand\command[1]{\code{\textbackslash#1}}
+\newcommand\swatch[1]{{\color{#1}\rule[-.12em]{1.2em}{.9em}}\kern.4em}
+
+\begin{document}
+
+\maketitle
+
+\begin{imprint}
+  \item[Herausgeber] Digitale Barrierefreiheit e.V., Hintere Cramergasse~3, 90478~Nürnberg,
+    \href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}
+  \item[Register] Amtsgericht Nürnberg, \identifier{VR 203143}
+  \item[Stand] Dezember 2026, Klasse dbfdoc~0.1
+  \item[Schriften] Facit aus Adobe Fonts, Inter, \en{JetBrains Mono} und
+    \en{New Computer Modern}
+  \item[Lizenz] Texte und Bilder stehen unter der Lizenz \en{Creative Commons}
+    Namensnennung~4.0 International (\en{CC~BY}~4.0). Ausgenommen sind Logo, Name und Motive des
+    Vereins.
+  \item[Barrierefreiheit] Dieses PDF folgt der Norm PDF/UA-1. Stößt du trotzdem auf eine
+    Barriere, schreib uns bitte.
+\end{imprint}
+
+\chapter*{Zu diesem Dokument}
+
+Dieses Dokument zeigt, was unsere LaTeX-Vorlage kann. Sein Code steht in
+\code{sample/musterdokument.tex}. Die Kapitel~1 bis~5 beginnen verschieden, damit du die Formen
+vergleichen kannst. Such dir für dein Dokument eine davon aus. Wie du die Vorlage einrichtest, steht
+im Handbuch: \code{manual/handbuch.pdf}.
+
+Um Schriften, Farben und Abstände kümmert sich die Vorlage. Du schreibst den Text und sagst, was
+eine Überschrift, eine Liste oder eine Tabelle ist. Daraus entstehen im PDF unsichtbare
+Kennzeichen, die \en{Tags}. An ihnen erkennt ein Screenreader, woraus das Dokument besteht. Dieses
+Programm liest den Text auf dem Bildschirm vor oder gibt ihn auf einer Braillezeile aus.
+
+So sieht das kleinste Dokument aus:
+
+\begin{verbatim}
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbfdoc}
+\documentinfo{
+  title = {Jahresbericht 2026},
+  date  = {März 2027}}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter{Unser Jahr}
+Hier beginnt der Text.
+\end{document}
+\end{verbatim}
+
+Der erste Befehl schaltet die Barrierefreiheit ein. Er steht immer ganz oben in der Datei, noch vor
+\command{documentclass}.
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Überschriften und kurze Absätze führen durch den Text. Die Vorlage sorgt dafür, dass
+  sie auf jeder Seite gleich aussehen.}]{Text, der sich gut liest}
+\label{ch:text}
+
+\section{Überschriften}
+
+Überschriften gliedern dein Dokument. Viele Menschen mit Screenreader springen von einer
+Überschrift zur nächsten, statt alles von vorn zu hören. Deshalb sagt jede Überschrift, worum es in
+ihrem Abschnitt geht. Das wichtigste Wort steht möglichst am Anfang.
+
+\subsection{Kapitel, Abschnitte und Unterabschnitte}
+
+Ein Kapitel beginnt auf einer neuen Seite. Darunter folgen Abschnitte und Unterabschnitte. Diese
+drei Ebenen haben Nummern. Sie stehen links neben dem Text, damit du sie beim Blättern schnell
+findest.
+
+\begin{verbatim}
+\chapter{Unser Jahr}
+\section{Projekte}
+\subsection{Beratung für Schulen}
+\end{verbatim}
+
+\subsubsection{Noch eine Ebene tiefer}
+
+Eine Überschrift mit \command{subsubsection} hat keine Nummer. Du brauchst sie nur, wenn ein
+Unterabschnitt sehr lang wird. Ins Inhaltsverzeichnis kommen nur Kapitel und Abschnitte.
+
+\paragraph{Überschrift im Absatz}
+Mit \command{paragraph} steht die Überschrift in der ersten Zeile des Absatzes. Das passt zu kurzen
+Einträgen, zum Beispiel zu den Punkten einer Tagesordnung.
+
+\subparagraph{Die kleinste Überschrift}
+Mit \command{subparagraph} gliederst du einen solchen Punkt noch einmal.
+
+\subsection{Keine Ebene auslassen}
+
+Auf ein Kapitel folgt ein Abschnitt, nie gleich ein Unterabschnitt. Fehlt eine Ebene, klingt es im
+Screenreader so, als fehle ein Stück Text. Die Vorlage warnt dich in diesem Fall.
+
+\section{Absätze und Zeilen}
+
+Eine leere Zeile im Code beginnt einen neuen Absatz. Jeder Absatz enthält einen Gedanken.
+
+Der Text steht linksbündig und läuft rechts frei aus. So sind alle Abstände zwischen den Wörtern
+gleich groß. Eine Zeile hat etwa 70~Zeichen, damit du den Anfang der nächsten leicht findest.
+Getrennt werden nur Wörter ab sieben Buchstaben.
+
+Zwischen Zahl und Einheit steht ein schmales Leerzeichen, an dem die Zeile nicht umbricht:
+16\,\%, 11,5\,pt, 10.000\,€. Du schreibst es so: \verb|16\,\%|. Auch in Abkürzungen wie z.\,B.
+gehört es hinein.
+
+\section{Hervorhebungen}
+
+Ein wichtiges Wort setzt du mit \command{textbf} in \textbf{Semibold}. Kursiv stehen nur Titel von
+Werken, zum Beispiel \en{\textit{Web Content Accessibility Guidelines}} (WCAG). Unterstrichen sind
+nur Links, damit niemand sie verwechselt.
+
+Auf die wichtigste Stelle einer Seite weist der Marker hin: Text braucht einen Kontrast von
+\marker{mindestens 4,5\,:\,1} zum Hintergrund. Der Befehl heißt \command{marker}. Screenreader sagen
+die Farbe nicht an. Der Satz muss deshalb auch ohne sie klar sein.
+
+Manche Nummern tippt jemand ab, etwa eine Kontonummer. Dafür gibt es \command{identifier}. Unsere
+Nummer im Vereinsregister ist \identifier{VR 203143}. In dieser Schrift sehen eine Null und ein
+\identifier{O} verschieden aus, ebenso eine Eins und ein kleines~\identifier{l}.
+
+\section{Sprachen und Abkürzungen}
+
+Ein Screenreader spricht ein englisches Wort nur richtig aus, wenn es gekennzeichnet ist. Dafür
+gibt es \command{en} für Englisch und \command{foreign} für alle anderen Sprachen.
+
+\begin{verbatim}
+Die \en{Web Accessibility Initiative} macht die WCAG.
+„\foreign{fr}{Liberté}“ heißt auf Deutsch „Freiheit“.
+\end{verbatim}
+
+Die Sätze sehen dann so aus: Die \en{Web Accessibility Initiative} macht die WCAG.
+„\foreign{fr}{Liberté}“ heißt auf Deutsch „Freiheit“.
+
+Eine Abkürzung erklärst du, wenn sie zum ersten Mal vorkommt. Das
+Barrierefreiheitsstärkungsgesetz (BFSG) gilt seit dem 28.~Juni 2025. Später genügt die Abkürzung.
+Mit \command{abbr} gibst du ihr die Langform unsichtbar mit:
+\abbr{BFSG}{Barrierefreiheitsstärkungsgesetz}.
+
+\section{Links, Verweise und Fußnoten}
+
+Ein Link nennt sein Ziel, auch ohne den Satz drumherum. Die Regeln für barrierefreie Websites
+stehen zum Beispiel in den \href{https://www.w3.org/TR/WCAG22/}{WCAG~2.2 (englisch)}.
+
+\begin{verbatim}
+\href{https://www.w3.org/TR/WCAG22/}
+  {WCAG 2.2 (englisch)}
+\end{verbatim}
+
+Auf Papier kann niemand einen Link öffnen. Nenne wichtige Adressen darum auch in den
+Quellen~\cite{wcag}.
+
+Du kannst auch auf Stellen im Dokument verweisen. Gib der Stelle dafür mit \command{label} einen
+Namen. \command{autoref} macht daraus einen Link wie „\autoref{fig:reading-order}“ oder
+„\autoref{sec:check}“.
+
+Fußnoten sind für Nebensachen da.\footnote{Zum Beispiel für diesen Hinweis: Die kleine Zahl im Text
+ist ein Link. Er~führt zur Fußnote.} Was alle wissen sollen, gehört in den Text.
+
+\section{Zitate und Code}
+
+Ein kurzes Zitat steht im Satz. Ein längeres bekommt mit der Umgebung \code{quote} einen eigenen
+Absatz. Du schreibst es zwischen \verb|\begin{quote}| und \verb|\end{quote}|. Im
+Behindertengleichstellungsgesetz (BGG) steht, was barrierefrei heißt~\cite{bgg}:
+
+\begin{quote}
+  „Barrierefrei sind bauliche und sonstige Anlagen, Verkehrsmittel, technische
+  Gebrauchsgegenstände, Systeme der Informationsverarbeitung, akustische und visuelle
+  Informationsquellen und Kommunikationseinrichtungen sowie andere gestaltete Lebensbereiche, wenn
+  sie für Menschen mit Behinderungen in der allgemein üblichen Weise, ohne besondere Erschwernis
+  und grundsätzlich ohne fremde Hilfe auffindbar, zugänglich und nutzbar sind.“
+\end{quote}
+
+Code schreibst du mit \command{code} in den Satz oder mit der Umgebung \code{verbatim} in einen
+eigenen Block. In eine Zeile passen dort 54~Zeichen.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[style=ring, lead={Manches versteht man schneller, wenn es nicht im Absatz steht. Dieses
+  Kapitel zeigt, welche Form wozu passt.}]{Listen, Schritte und Hinweise}
+\label{ch:lists}
+
+\section{Listen}
+
+Eine Liste (\code{itemize}) fasst gleichartige Dinge zusammen. Der Satz davor sagt, worum es geht.
+Für die Vorlage brauchst du:
+
+\begin{itemize}
+  \item eine TeX-Installation von 2026 oder neuer:
+    \begin{itemize}
+      \item MacTeX am Mac
+      \item TeX~Live unter Windows und Linux
+    \end{itemize}
+  \item die Schrift Facit aus Adobe Fonts; ohne sie nimmt die Vorlage Inter
+  \item einen Editor für Textdateien
+\end{itemize}
+
+Kommt es auf die Reihenfolge an, nimm \code{enumerate}. So sucht die Vorlage nach Facit:
+
+\begin{enumerate}
+  \item in dem Ordner, den du mit der Option \code{facit-path} nennst
+  \item im Ordner \code{fonts} neben deinem Dokument oder eine Ebene darüber
+  \item im Ordner \code{dbf/fonts}
+  \item im Ordner \code{design-system}, wenn er neben dem Ordner dieser Vorlage liegt
+\end{enumerate}
+
+\section{Begriffe}
+
+Für ein Glossar oder eine Liste von Kontakten gibt es die Umgebung \code{entries}. Links steht der
+Begriff, rechts die Erklärung.
+
+\begin{entries}
+  \entry{\en{Tag}}{Ein unsichtbares Kennzeichen im PDF. Es sagt, was ein Teil des Dokuments ist, zum
+    Beispiel eine Überschrift.}
+  \entry{Alternativtext}{Ein kurzer Text, der ein Bild für alle ersetzt, die es nicht sehen.}
+  \entry{Lesereihenfolge}{Die Reihenfolge, in der ein Screenreader die Teile einer Seite
+    vorliest.}
+  \entry{Braillezeile}{Ein Gerät, das den Text vom Bildschirm in Punktschrift ausgibt.}
+\end{entries}
+
+\section{Schritte}
+
+Die Umgebung \code{steps} ist für echte Abläufe da, in denen ein Schritt auf den anderen folgt. So
+beginnst du einen neuen Bericht:
+
+\begin{steps}
+  \step{Vorlage kopieren}
+    Kopiere den Ordner \code{starter}, und gib der Kopie einen neuen Namen. Sie muss neben dem
+    Ordner \code{dbf} liegen.
+  \step{Angaben eintragen}
+    Trag Titel, Datum und Beschreibung in \code{bericht.tex} bei \command{documentinfo} ein. Der
+    Titel steht später im Fenster des PDF-Programms, und Screenreader sagen ihn als Erstes an.
+  \step{PDF erzeugen}
+    Gib in der Kopie auf der Kommandozeile \code{latexmk bericht} ein. LuaLaTeX läuft dann so oft,
+    bis alle Verweise stimmen.
+\end{steps}
+
+\section{Hinweise}
+
+Ein Hinweis unterbricht den Text. Nimm ihn deshalb selten, höchstens einmal pro Seite. Hier stehen
+die fünf Arten \code{info}, \code{warning}, \code{error}, \code{success} und \code{important}. Jede
+hat ein Symbol und ein Wort. So muss niemand die Farbe erkennen.
+
+\begin{notice}
+  Dieser Hinweis ergänzt den Text. Wer ihn überspringt, versteht den Rest trotzdem.
+\end{notice}
+
+\begin{notice}[type=warning]
+  Gib die Dateien der Schrift Facit nicht weiter, und lege sie nie in ein Git-Repository. Das
+  erlaubt Adobe nicht. Ein PDF mit eingebetteter Schrift darfst du weitergeben.
+\end{notice}
+
+\begin{notice}[type=error]
+  Fehlt einem Bild der Alternativtext, nennt dir LaTeX den Namen der Datei.
+\end{notice}
+
+\begin{notice}[type=success]
+  Dieses Dokument hat die Prüfung mit veraPDF bestanden: PDF/UA-1, Dezember 2026.
+\end{notice}
+
+\begin{notice}[type=important, title={Beschluss vom 17. Dezember 2026}]
+  Wir schreiben geschlechtergerecht mit dem Doppelpunkt, zum Beispiel „Nutzer:innen“.
+\end{notice}
+
+Der letzte Hinweis zeigt, wie ein Beschluss im Protokoll aussieht. Der Code dazu:
+
+\begin{verbatim}
+\begin{notice}[type=important,
+  title={Beschluss vom 17. Dezember 2026}]
+Wir schreiben geschlechtergerecht mit dem
+Doppelpunkt, zum Beispiel „Nutzer:innen“.
+\end{notice}
+\end{verbatim}
+
+\section{Große Zitate}
+
+Mit der Umgebung \code{pullquote} steht ein Satz groß da, den jemand wirklich gesagt oder
+geschrieben hat. Die Quelle gehört immer dazu.
+
+\begin{pullquote}{Startseite unserer Website, 2026}
+  Teilhabe darf nicht an einem Bildschirm scheitern.
+\end{pullquote}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[style=picture, picture=pictures/keyboard,
+  alt={Deutsche Tastatur von oben, die Tab-Taste ist gelb},
+  credit={Zeichnung aus dieser Vorlage},
+  lead={Ein Bild braucht zwei Texte. Die Bildunterschrift sagt allen, worum es geht. Der
+    Alternativtext ersetzt das Bild für Menschen, die es nicht sehen.}]{Bilder und Diagramme}
+\label{ch:pictures}
+
+\section{Alternativtexte}
+
+Den Alternativtext schreibst du bei jedem Bild in \code{alt}. Er sagt in höchstens 80 Zeichen, was
+das Bild an dieser Stelle mitteilt. Fang nicht mit „Bild von“ an, denn das sagt der Screenreader
+schon. Reichen 80 Zeichen nicht, erklärst du das Bild im Text daneben.
+
+\begin{verbatim}
+\image[
+  alt     = {Seite mit fünf Teilen und ihren Namen},
+  caption = {Die Lesereihenfolge einer Seite},
+  label   = fig:reading-order
+]{pictures/reading-order}
+\end{verbatim}
+
+\autoref{fig:reading-order} zeigt, was die Vorlage aus einer Seite macht. Jeder Teil bekommt ein
+\en{Tag}: die Überschrift \code{H1}, der Absatz \code{P}, das Bild \code{Figure}, die
+Bildunterschrift \code{Caption}, die Liste \code{L}. In dieser Reihenfolge liest ein Screenreader
+die Teile vor. Die Seitenzahl überspringt er.
+
+\image[
+  alt     = {Seite mit fünf nummerierten Teilen, rechts daneben ihre Namen und Kennzeichen},
+  caption = {Die Lesereihenfolge einer Seite: Überschrift, Absatz, Bild, Bildunterschrift und
+    Liste},
+  short   = {Die Lesereihenfolge einer Seite},
+  label   = fig:reading-order
+]{pictures/reading-order}
+
+Manche Bilder schmücken nur. Für sie schreibst du \code{decorative} statt \code{alt}, dann
+überspringt sie der Screenreader. Fehlt beides, meldet LaTeX einen Fehler.
+
+\section{Bildschirmfotos}
+
+Bildschirmfotos haben oft einen weißen Rand. Mit \code{frame} bekommen sie eine dünne Linie. Bilder
+im Hochformat stehen mit \code{beside} neben ihrer Bildunterschrift, sonst füllen sie fast die
+ganze Seite. \autoref{fig:form} ist ein Beispiel für beides.
+
+\image[
+  beside, frame, width=.58\linewidth,
+  alt     = {Fehlerkasten mit zwei Links, darunter ein Feld mit einer Fehlermeldung},
+  caption = {Ein Formular in einer iOS-App nach dem Absenden: Der Kasten oben nennt jeden Fehler
+    und führt mit einem Link zum passenden Feld.},
+  short   = {Ein Formular in einer iOS-App nach dem Absenden},
+  source  = {Quelle: Design-System des Vereins~\cite{design}},
+  label   = fig:form
+]{pictures/error-summary-form}
+
+\section{Breite Bilder}
+
+Mit \code{wide} reicht ein Bild bis in den linken Rand, in dem sonst nur Nummern stehen.
+\autoref{fig:layout} zeigt die Maße: Der Text ist 130\,mm breit, ein breites Bild 163\,mm. Neben dem
+Text bleiben 53 und 27\,mm frei, neben dem breiten Bild 20 und 27\,mm.
+
+\image[
+  wide,
+  alt     = {Zwei Seiten mit Maßen: links nur Text, rechts ein Bild bis in den Rand},
+  caption = {Die Maße der Seite in der normalen Ausgabe},
+  label   = fig:layout
+]{pictures/page-layout}
+
+\section{Symbole}
+
+Die Symbole unseres Design-Systems liegen in \code{dbf/assets/icons}. Ein Symbol steht immer
+neben seinem Wort: \icon{keyboard}~Tastatur, \icon{braille}~Braille, \icon{captions}~Untertitel. Der
+Code dafür ist \verb|\icon{keyboard}~Tastatur|. Screenreader lesen nur das Wort vor.
+
+\section{Diagramme}
+
+Willst du wenige Werte vergleichen, reicht ein Balkendiagramm wie \autoref{fig:contrast}. Jeder
+Balken trägt seinen Namen und seinen Wert. So braucht niemand eine Legende, und niemand muss Farben
+unterscheiden.
+
+In \code{caption} steht die Aussage. Das Diagramm zählt als Abbildung, für Screenreader ist es eine
+Tabelle.
+
+\begin{verbatim}
+\begin{barchart}[caption={…}, source={…}]
+  {Farbe}{Kontrast zu Weiß}
+  \chartbar{Anthrazit}{13,2\,:\,1}
+  \chartbar{Marineblau}{10,8\,:\,1}
+\end{barchart}
+\end{verbatim}
+
+\begin{barchart}[
+  caption = {Anthrazit ist auf Weiß am besten zu lesen, Gelb~fast~gar~nicht},
+  short   = {Kontrast unserer Farben zu Weiß},
+  source  = {Text braucht einen Kontrast von mindestens 4,5\,:\,1. Quelle: Design-System des
+    Vereins~\cite{design}},
+  label   = fig:contrast
+]{Farbe}{Kontrast zu Weiß}
+  \chartbar{Anthrazit}{13,2\,:\,1}
+  \chartbar{Marineblau}{10,8\,:\,1}
+  \chartbar{Blau 700}{7,7\,:\,1}
+  \chartbar{Blau 600}{5,1\,:\,1}
+  \chartbar{Gelb}{1,2\,:\,1}
+\end{barchart}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[style=band, lead={Tabellen sind zum Nachschlagen und Vergleichen da. Für zwei Zahlen reicht
+  ein Satz.}]{Tabellen und Zahlen}
+\label{ch:tables}
+
+\section{Einfache Tabellen}
+
+Die Umgebung heißt \code{datatable}. Spalten mit \code{l} sind linksbündig, mit \code{r}
+rechtsbündig. \code{X} füllt den Rest. Die erste Zeile und die erste Spalte sind Überschriften. Ein
+Screenreader kann sie zu jedem Wert nennen.
+
+\begin{datatable}[
+  caption = {Die vier Ausgaben der Vorlage},
+  label   = tab:editions
+]{lrX}
+  \code{edition} & Schrift & Gedacht für \\
+  \code{normal} & 11,5\,pt & Berichte und Leitfäden \\
+  \code{clear} & 14\,pt & Texte für Menschen, die schlecht sehen \\
+  \code{large} & 18\,pt & Großdruck \\
+  \code{easy} & 16\,pt & Texte in Leichter Sprache \\
+\end{datatable}
+
+\begin{verbatim}
+\begin{datatable}[caption={Zwei Ausgaben}]{lrX}
+  edition & Schrift & Gedacht für \\
+  normal  & 11,5\,pt & Berichte und Leitfäden \\
+  clear   & 14\,pt & Menschen, die schlecht sehen \\
+\end{datatable}
+\end{verbatim}
+
+\section{Beträge und Summen}
+
+Beträge stehen rechtsbündig, und alle Ziffern sind gleich breit. So stehen Einer unter Einern. Eine
+Zeile mit \command{groupheading} gliedert die Tabelle, eine mit \command{total} zeigt die Summe
+(\autoref{tab:money}).
+
+\begin{datatable}[
+  caption = {Einnahmen und Ausgaben in Euro (erfundene Beispielzahlen)},
+  short   = {Einnahmen und Ausgaben (Beispielzahlen)},
+  label   = tab:money
+]{Xrr}
+  Position & 2025 & 2026 \\
+  \groupheading{Einnahmen} \\
+  Mitgliedsbeiträge & 1.200,00 & 1.500,00 \\
+  Spenden & 640,00 & 815,50 \\
+  \total Summe der Einnahmen & 1.840,00 & 2.315,50 \\
+  \groupheading{Ausgaben} \\
+  Raummiete & 480,00 & 480,00 \\
+  Druck und Porto & 215,30 & 342,80 \\
+  Website & 144,00 & 168,00 \\
+  \total Summe der Ausgaben & 839,30 & 990,80 \\
+  \total Überschuss & 1.000,70 & 1.324,70 \\
+\end{datatable}
+
+\section{Breite Tabellen}
+
+Auch eine Tabelle kann mit \code{wide} bis in den Rand reichen. Das hilft bei vielen Spalten. Eine
+erste Spalte mit \code{M} füllt den Rand. Die zweite beginnt dann genau dort, wo der Text beginnt.
+\autoref{tab:colours} nennt Farben, die du mit \command{textcolor} verwenden kannst.
+
+\begin{datatable}[
+  wide,
+  caption = {Unsere wichtigsten Farben und ihr Kontrast zu Weiß},
+  source  = {Quelle: Design-System des Vereins~\cite{design}},
+  label   = tab:colours
+]{MlrX}
+  Farbe & Name im Code & Kontrast & Gedacht für \\
+  \swatch{dbf-text}Anthrazit & \code{dbf-text} & 13,2\,:\,1 & Text \\
+  \swatch{dbf-heading}Marineblau & \code{dbf-heading} & 10,8\,:\,1 & Überschriften, Flächen \\
+  \swatch{dbf-link}Blau 700 & \code{dbf-link} & 7,7\,:\,1 & Links \\
+  \swatch{dbf-ornament}Blau 600 & \code{dbf-ornament} & 5,1\,:\,1 & Linien, große Schrift \\
+  \swatch{dbf-accent}Gelb & \code{dbf-accent} & 1,2\,:\,1 & Marker, kleine Flächen \\
+\end{datatable}
+
+\section{Kennzahlen}
+
+\code{keyfigures} setzt Zahlen groß, darum nimm nur wenige. Jede braucht ihre Quelle mit Jahr. Fehlt
+sie, meldet die Vorlage einen Fehler.
+
+\begin{keyfigures}
+  \keyfigure{7,8 Mio.}{schwerbehinderte Menschen lebten Ende 2025 in Deutschland.}
+    {Statistisches Bundesamt, 2026~\cite{destatis}}
+  \keyfigure{12,1\,\%}{der Deutsch sprechenden Erwachsenen von 18 bis 64~Jahren können nur
+    eingeschränkt lesen und schreiben.}{LEO-Studie, 2018~\cite{leo}}
+\end{keyfigures}
+
+\section{Formeln}
+
+Mit \command{mathalt} gibst du Screenreadern eine Formel in Worten, sonst lesen sie den LaTeX-Code
+vor. So berechnen die WCAG den Kontrast~\(K\) aus der Helligkeit \mathalt{L 1}{\(L_1\)} der helleren
+und \mathalt{L 2}{\(L_2\)} der dunkleren Farbe~\cite{wcag}:
+\mathalt{K gleich Bruch: Zähler L 1 plus 0,05, Nenner L 2 plus 0,05}
+  {\[ K = \frac{L_1 + 0{,}05}{L_2 + 0{,}05} \]}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[style=navy, short={Titelseiten und Kapitelanfänge}, lead={Fünf Titelseiten und fünf
+  Kapitelanfänge stehen zur Wahl. Such dir für jedes Dokument eine Form aus, und wechsle
+  selten.}]{Titelseiten und Kapitelanfänge}
+\label{ch:titles}
+
+\section{Titelseiten}
+
+Die Form der Titelseite wählst du mit der Option \code{title}:
+
+\begin{verbatim}
+\documentclass[title=navy]{dbfdoc}
+\end{verbatim}
+
+Dieses Dokument beginnt mit der weißen Titelseite. Die vier anderen aus \autoref{tab:titles} folgen
+am Ende des Kapitels in voller Größe.
+
+\begin{datatable}[
+  caption = {Die fünf Titelseiten},
+  label   = tab:titles
+]{lX}
+  \code{title} & Gedacht für \\
+  \code{white} & Berichte und Leitfäden \\
+  \code{navy} & Veröffentlichungen ohne Logo auf der Titelseite \\
+  \code{picture} & Dokumente mit einem guten Bild \\
+  \code{official} & Satzungen, Protokolle und Beschlüsse \\
+  \code{compact} & Kurze Texte, die gleich unter dem Titel beginnen \\
+\end{datatable}
+
+\section{Kapitelanfänge}
+
+Für die Kapitel gibt es die Option \code{chapter}. Sie gilt für das ganze Dokument. Soll nur ein
+Kapitel anders beginnen, schreibst du zum Beispiel \verb|\chapter[style=navy]{…}|.
+\autoref{tab:chapters} zeigt alle fünf Formen. Der Ring bei \code{ring} hat neun Stücke, und eines
+davon ist dunkel. Mit jedem Kapitel wandert es weiter.
+
+\begin{datatable}[
+  caption = {Die fünf Kapitelanfänge},
+  label   = tab:chapters
+]{llX}
+  \code{chapter} & Beispiel & Gedacht für \\
+  \code{plain} & \autoref{ch:text} & Fast alle Dokumente \\
+  \code{ring} & \autoref{ch:lists} & Berichte mit bis zu neun Kapiteln \\
+  \code{picture} & \autoref{ch:pictures} & Kapitel mit einem guten Bild \\
+  \code{band} & \autoref{ch:tables} & Kapitel mit einem Vorspann (\code{lead}) \\
+  \code{navy} & \autoref{ch:titles} & Wenige große Teile eines Berichts \\
+\end{datatable}
+
+\section{Impressum}
+
+Das Impressum steht auf der Rückseite der Titelseite. Die Umgebung heißt \code{imprint}. Ein
+Jahresbericht nennt dort auch den Vorstand, die verantwortliche Person und die Druckerei.
+
+\begin{verbatim}
+\begin{imprint}
+  \item[Herausgeber] Digitale Barrierefreiheit e.V.
+  \item[Stand] März 2027
+\end{imprint}
+\end{verbatim}
+
+\section{Die anderen Titelseiten}
+
+Auf den nächsten vier Seiten stehen \code{navy}, \code{picture}, \code{official} und \code{compact}.
+Alle Titelseiten bekommen ihren Text aus \command{documentinfo}. Für \code{picture} trägst du dort
+\code{picture} und \code{alt} ein, für \code{official} die Liste \code{details}:
+
+\begin{verbatim}
+\documentinfo{details={
+  Fassung vom = 24. Dezember 2026,
+  Beschlossen von = Mitgliederversammlung}}
+\end{verbatim}
+
+\maketitle[style=navy]
+\maketitle[style=picture]
+\documentinfo{details={
+  Art = Musterdokument,
+  Fassung vom = 24. Dezember 2026,
+  Vorlage = dbfdoc 0.1,
+  Herausgeber = Digitale Barrierefreiheit e.V.}}
+\maketitle[style=official]
+\maketitle[style=compact]
+
+Hier geht der Text gleich unter dem Titel weiter. Diese Form passt zu Merkblättern, Einladungen und
+Protokollen von wenigen Seiten.
+
+Solche Dokumente brauchen keine Kapitel. Ist die erste Überschrift ein Abschnitt, zählt die Vorlage
+die Abschnitte 1, 2, 3. Für Screenreader sind sie dann die oberste Ebene. In einer Satzung heißen
+sie Paragrafen. Das schreibst du vor \verb|\begin{document}|:
+
+\begin{verbatim}
+\renewcommand\thesection{§\,\arabic{section}}
+\end{verbatim}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[lead={Ein Programm findet viele Fehler, aber nicht alle. Sieh dir jedes PDF deshalb auch
+  selbst an, bevor du es weitergibst.}]{Prüfen und weitergeben}
+\label{ch:check}
+
+\section{Das PDF prüfen}
+\label{sec:check}
+
+Das Programm \href{https://verapdf.org/}{veraPDF (englisch)} prüft dein PDF nach PDF/UA-1, der Norm
+für barrierefreie PDFs~\cite{pdfua}. Es läuft unter Windows, macOS und Linux. Unter Windows zeigt
+dir außerdem \href{https://pac.pdf-accessibility.org/de}{PAC}, welche \en{Tags} das PDF enthält.
+
+Ob ein Text auch zu seinem Bild passt, kann kein Programm beurteilen. Beantworte deshalb diese
+Fragen selbst:
+
+\begin{itemize}
+  \item Sagt jeder Alternativtext, was das Bild an dieser Stelle mitteilt?
+  \item Sind englische Wörter gekennzeichnet?
+  \item Nennt jeder Link sein Ziel?
+  \item Ergeben die Überschriften allein schon einen Sinn, wenn du nur das Inhaltsverzeichnis liest?
+\end{itemize}
+
+Am besten hörst du dir das PDF einmal mit einem Screenreader an. NVDA für Windows ist kostenlos,
+VoiceOver gehört zu macOS.
+
+\section{Andere Ausgaben}
+
+Aus demselben Text machst du mit der Option \code{edition} andere Ausgaben, etwa Großdruck.
+\autoref{tab:editions} nennt alle vier. Sieh dir jede Ausgabe ganz an, denn die Seiten brechen
+anders um.
+
+\begin{verbatim}
+\documentclass[edition=large]{dbfdoc}
+\end{verbatim}
+
+Wird das PDF nicht gedruckt, nimm \code{font=inter}. Unser Design-System sieht Facit für Papier vor
+und Inter für den Bildschirm. Für Bücher und lange Berichte gibt es auch eine Schrift mit Serifen:
+\code{font=literata}.
+
+\subsection{Leichte Sprache}
+
+Die Umgebung \code{easylanguage} gibt Leichter Sprache große Schrift und kurze Zeilen ohne Trennung.
+Die Regeln für den Text nennt unser Design-System~\cite{design}.
+
+\begin{easylanguage}
+  Dieses Dokument ist ein Muster.\\
+  Es zeigt: So sehen unsere Berichte aus.\\
+  Alle Menschen sollen die Berichte lesen können.
+\end{easylanguage}
+
+Dieses Beispiel ist noch nicht geprüft. So ein Text ist erst fertig, wenn Menschen mit
+Lernschwierigkeiten ihn gelesen und verstanden haben.
+
+\section{Dateien für die Druckerei}
+
+Mit der Option \code{print} ist jede Seite an allen Kanten 3\,mm größer, damit beim Schneiden kein
+weißer Rand bleibt.
+
+Die Farben sind für Bildschirme angelegt (RGB). Verlangt die Druckerei eine Datei in Druckfarben
+(CMYK) oder nach der Norm PDF/X-4, nimm \code{print=cmyk}. Diese Datei bekommt nur die Druckerei,
+denn Links funktionieren darin nicht.
+
+\section{Unterschriften}
+
+Unter einem Protokoll oder einer Erklärung stehen Unterschriften. Die Umgebung \code{signatures}
+lässt Platz, um auf Papier zu unterschreiben.
+
+\begin{signatures}
+  \signature{Vorname Nachname}{Vorsitz}
+  \signature{Vorname Nachname}{Protokoll}
+\end{signatures}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\appendix
+
+\chapter{Alle Befehle}
+\label{ch:commands}
+
+Diese Tabelle nennt alle Befehle und Umgebungen der Vorlage. Umgebungen stehen hier ohne Backslash.
+Ihr Name gehört in \verb|\begin{…}| und \verb|\end{…}|, ihr Inhalt dazwischen.
+
+\begin{datatable}[
+  long,
+  caption = {Befehle und Umgebungen},
+  label   = tab:commands
+]{lX}
+  Name & Wofür \\
+  \groupheading{Dokument} \\
+  \command{documentinfo} & Titel, Untertitel, Datum und andere Angaben \\
+  \command{dbfdocsetup} & Optionen \code{title} und \code{chapter} später ändern \\
+  \command{dbfdocprintcolor} & Druckwerte (CMYK) einer Farbe festlegen \\
+  \command{maketitle} & Titelseite; \code{style} wählt eine andere Form \\
+  \code{imprint} & Impressum \\
+  \command{tableofcontents} & Inhaltsverzeichnis \\
+  \command{listoffigures} & Verzeichnis der Abbildungen \\
+  \command{listoftables} & Verzeichnis der Tabellen \\
+  \command{appendix} & Anhang: Kapitel mit Buchstaben statt Nummern \\
+  \code{thebibliography} & Quellen; jede beginnt mit \command{bibitem} \\
+  \groupheading{Überschriften} \\
+  \command{chapter} & Kapitel; möglich sind \code{style}, \code{lead}, \code{short}, \code{picture},
+    \code{alt} und \code{credit} \\
+  \command{section} & Abschnitt \\
+  \command{subsection} & Unterabschnitt \\
+  \command{subsubsection} & Überschrift ohne Nummer \\
+  \command{paragraph} & Überschrift im Absatz \\
+  \command{subparagraph} & Noch kleinere Überschrift im Absatz \\
+  \groupheading{Text} \\
+  \code{lead} & Vorspann in größerer Schrift \\
+  \command{textbf} & Hervorhebung \\
+  \command{marker} & Gelber Marker für die wichtigste Stelle \\
+  \command{textit} & Titel von Werken \\
+  \command{textcolor} & Farbige Wörter; die Namen nennt \autoref{tab:colours} \\
+  \command{,} & Schmales Leerzeichen ohne Zeilenumbruch \\
+  \command{en} & Englische Wörter \\
+  \command{foreign} & Wörter in einer anderen Sprache \\
+  \command{abbr} & Abkürzung mit unsichtbarer Langform \\
+  \command{identifier} & Nummern, die jemand abtippt \\
+  \command{icon} & Symbol neben einem Wort \\
+  \command{code} & Code im Satz \\
+  \code{verbatim} & Code in einem eigenen Block \\
+  \command{mathalt} & Formel mit einer Fassung in Worten \\
+  \code{quote} & Langes Zitat \\
+  \code{pullquote} & Großes Zitat mit Quelle \\
+  \command{href} & Link \\
+  \command{label} & Name einer Stelle, für \command{autoref} \\
+  \command{autoref} & Verweis auf eine Stelle im Dokument \\
+  \command{cite} & Verweis auf eine Quelle \\
+  \command{footnote} & Fußnote \\
+  \groupheading{Listen und Kästen} \\
+  \code{itemize} & Liste mit Punkten; jeder beginnt mit \command{item} \\
+  \code{enumerate} & Liste mit Nummern \\
+  \code{entries} & Begriffe mit Erklärungen; jeder steht in \command{entry} \\
+  \code{steps} & Schritte; jeder beginnt mit \command{step} \\
+  \code{notice} & Hinweis; möglich sind \code{type} und \code{title} \\
+  \code{keyfigures} & Kennzahlen; jede steht in \command{keyfigure} \\
+  \code{signatures} & Unterschriften; jede steht in \command{signature} \\
+  \code{easylanguage} & Text in Leichter Sprache \\
+  \groupheading{Bilder und Tabellen} \\
+  \command{image} & Bild mit Alternativtext und Bildunterschrift \\
+  \code{barchart} & Balkendiagramm; jeder Balken steht in \command{chartbar} \\
+  \code{datatable} & Tabelle; möglich sind \code{long} und \code{wide} \\
+  \command{groupheading} & Zwischenüberschrift in einer Tabelle \\
+  \command{total} & Summe in einer Tabelle \\
+\end{datatable}
+
+\begin{thebibliography}{9}
+  \bibitem{wcag} W3C (2023): \en{Web Content Accessibility Guidelines (WCAG) 2.2}.
+    \url{https://www.w3.org/TR/WCAG22/}
+  \bibitem{pdfua} ISO (2014): ISO~14289-1:2014, \en{Electronic document file format enhancement for
+    accessibility, Part~1: Use of ISO~32000-1 (PDF/UA-1)}.
+    \url{https://www.iso.org/standard/64599.html}
+  \bibitem{bgg} Bundesministerium der Justiz und für Verbraucherschutz:
+    Behindertengleichstellungsgesetz, §\,4.
+    \url{https://www.gesetze-im-internet.de/bgg/}
+  \bibitem{design} Digitale Barrierefreiheit e.V. (2026): Design-System.
+    \url{https://design.digitale-barrierefreiheit.org/}
+  \bibitem{destatis} Statistisches Bundesamt (2026): 7,8~Millionen schwerbehinderte Menschen leben
+    in Deutschland. Pressemitteilung Nr.~246 vom 13.~Juli 2026.
+    \url{https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_246_227.html}
+  \bibitem{leo} Grotlüschen und andere (2019): LEO~2018 – Leben mit geringer Literalität.
+    Pressebroschüre (PDF, 2,6\,MB), Universität Hamburg.
+    \url{https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf}
+\end{thebibliography}
+
+\listoffigures
+\listoftables
+
+\end{document}

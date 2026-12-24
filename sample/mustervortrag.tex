@@ -1,0 +1,146 @@
+% mustervortrag.tex – the sample talk of the LaTeX class dbftalk
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% The first twelve slides are those of the design system, with every layout. The slides after the
+% closing slide are for reading: a list, a table, a formula and code. README.md says how to build
+% the talk.
+%
+% For dark slides, write \documentclass[dark]{dbftalk}. Nothing else changes.
+
+\DocumentMetadata{
+  lang = de-DE, pdfversion = 1.7,
+  pdfstandard = ua-1, tagging = on}
+\documentclass{dbftalk}
+
+\documentinfo{
+  title       = {Inklusion beginnt online},
+  subtitle    = {Wofür wir stehen},
+  author      = {Vorname Nachname},
+  occasion    = {Anlass},
+  date        = {Datum},
+  slides      = {https://example.org/vortrag},
+  description = {Alle Layouts der LaTeX-Vorlage für Vorträge von Digitale Barrierefreiheit e.V.},
+  keywords    = {LaTeX, Vorlage, Vortrag, Folien, barrierefreies PDF, PDF/UA},
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Wo Barrieren stehen}
+
+% The star marks the bar that the title speaks of. At the end, the class adds a slide with all
+% values.
+\begin{frame}{Zu wenig Kontrast ist der häufigste Fehler auf Startseiten}
+  \begin{barchart}[
+    alt          = {Zu wenig Kontrast ist der häufigste Fehler:
+      83,9\,\% der Startseiten haben ihn.},
+    measured     = {Anteil der Startseiten mit diesem Fehler},
+    source       = {Quelle: WebAIM Million 2026},
+    values-title = {So oft haben Startseiten diese Fehler},
+    max          = 100
+  ]{Fehler}{Anteil der Startseiten}
+    \chartbar*{Zu wenig Kontrast}{83,9\,\%}
+    \chartbar{Bild ohne Alternativtext}{53,1\,\%}
+    \chartbar{Feld ohne Beschriftung}{51,0\,\%}
+    \chartbar{Leerer Link}{46,3\,\%}
+    \chartbar{Leerer Button}{30,6\,\%}
+    \chartbar{Sprache nicht angegeben}{13,5\,\%}
+  \end{barchart}
+\end{frame}
+
+\begin{frame}{Zu blasse~Schrift können viele nicht~lesen}
+  \image[
+    alt = {Smartphone mit einer Meldung: links blass und kaum zu lesen,
+      rechts dunkel und gut zu lesen}
+  ]{pictures/phone}
+
+  Links: zu wenig Kontrast
+
+  Rechts: genug Kontrast
+\end{frame}
+
+% These two links lead nowhere: they only show what a link looks like.
+\begin{frame}{Ein guter Link sagt, wohin er führt}
+  \begin{comparison}
+    \side{Unklar}{\samplelink{Hier klicken}}
+    \side{Klar}{\samplelink{Fahrplan der Linie~45}}
+  \end{comparison}
+\end{frame}
+
+\section{Wen Barrieren treffen}
+
+\keyfigure{6,2 Millionen}
+  {Erwachsene in Deutschland können nur eingeschränkt lesen und schreiben}
+  {Deutsch sprechende Erwachsene von 18 bis 64 Jahren. Quelle: LEO-Studie 2018}
+
+\begin{pullquote}{Grundsatz der Behindertenbewegung}
+  „Nichts über uns \\ ohne uns“
+\end{pullquote}
+
+\section{Was dagegen hilft}
+
+\begin{frame}{Gegen digitale Barrieren tun wir vier Dinge}
+  \begin{description}
+    \item[Aufklären] Barrieren sichtbar machen
+    \item[Vernetzen] Menschen zusammenbringen
+    \item[Beraten] unabhängig und gemeinnützig
+    \item[Verändern] Übersehenes zum Thema machen
+  \end{description}
+\end{frame}
+
+% The right side stays free for the picture of the person who interprets.
+\begin{frame}[interpreter]{Vier Regeln helfen auf jeder Website}
+  \begin{description}
+    \item[Kontrast] Text gut lesbar
+    \item[Tastatur] alles erreichbar
+    \item[Untertitel] für jedes Video
+    \item[Sprache] kurze Sätze
+  \end{description}
+\end{frame}
+
+\closing{Teilhabe darf nicht an einem Bildschirm scheitern}
+
+% Slides for reading. They belong to no part, so each of them says what stands above its title.
+\begin{frame}[part={Zum Nachlesen}]{Fünf Fragen decken viele Barrieren auf}
+  \begin{enumerate}
+    \item Kommst du mit der Tabulatortaste überall hin?
+    \item Siehst du dabei immer, wo du gerade bist?
+    \item Hat jedes Bild einen Alternativtext?
+    \item Bleibt alles lesbar, wenn du die Schrift verdoppelst?
+    \item Sagt jeder Link, wohin er führt?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[part={Zum Nachlesen}]{Große Schrift darf etwas weniger Kontrast haben}
+  \begin{datatable}[
+    source = {Quelle: \abbr{WCAG}{Web Content Accessibility Guidelines}~2.2,
+      Kriterien 1.4.3 und~1.4.6}
+  ]{Xrr}
+    Schrift & Mindestens (AA) & Besser (AAA) \\
+    Normale Schrift & 4,5\,:\,1 & 7\,:\,1 \\
+    Ab 18 Punkt, fett ab 14 Punkt & 3\,:\,1 & 4,5\,:\,1 \\
+  \end{datatable}
+\end{frame}
+
+\begin{frame}[part={Zum Nachlesen}]{Der Kontrast vergleicht zwei Helligkeiten}
+  \mathalt{K ist gleich L 1 plus 0,05, geteilt durch L 2 plus 0,05}{%
+    \[ K = \frac{L_1 + 0{,}05}{L_2 + 0{,}05} \]}
+  \begin{itemize}
+    \item \(K\) ist der Kontrast, von 1 bis 21.
+    \item \mathalt{L 1}{\(L_1\)} ist die Helligkeit der helleren Farbe, von 0 bis 1.
+    \item \mathalt{L 2}{\(L_2\)} ist die Helligkeit der dunkleren Farbe.
+  \end{itemize}
+\end{frame}
+
+% Code needs the frame with a star.
+\begin{frame*}[part={Zum Nachlesen}]{Den Alternativtext schreibst du in den Code des Bildes}
+\begin{verbatim}
+<img src="bus.png"
+     alt="Bus der Linie 45, vorn mit Rampe">
+\end{verbatim}
+
+  Er ersetzt das Bild für alle, die es nicht sehen.
+\end{frame*}
+
+\end{document}
