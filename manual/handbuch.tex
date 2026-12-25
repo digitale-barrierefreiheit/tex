@@ -1928,13 +1928,19 @@ Nur Titelfolie, Zitat und Vergleich haben für längere Texte eine zweite, klein
 ]{lX}
   Folie & Platz \\
   \groupheading{Folien mit dem Ring} \\
-  Titelfolie & 2~Zeilen mit 15 Zeichen, in kleinerer Schrift 3~Zeilen mit 23 \\
+  Titel des Vortrags & 2~Zeilen mit 15 Zeichen, in kleinerer Schrift 3~Zeilen mit 23 \\
+  Unterzeile & Eine Zeile mit 45 Zeichen \\
+  Name, Anlass, Adresse & Zusammen 4~Zeilen mit 25 Zeichen \\
   Neuer Teil & 2~Zeilen mit 17 Zeichen \\
   Zitat & 2~Zeilen mit 13 Zeichen, in kleinerer Schrift 3~Zeilen mit 20 \\
+  Herkunft des Zitats & Eine Zeile mit 50 Zeichen \\
   \groupheading{Dieselben Folien in der Variante „Zeile für Zeile“} \\
-  Titelfolie & 2~Zeilen mit 12 Zeichen, in kleinerer Schrift 3~Zeilen mit 17 \\
+  Titel des Vortrags & 2~Zeilen mit 12 Zeichen, in kleinerer Schrift 3~Zeilen mit 17 \\
+  Unterzeile & Eine Zeile mit 40 Zeichen \\
+  Name, Anlass, Adresse & Zusammen 4~Zeilen mit 35 Zeichen \\
   Neuer Teil & Namen mit 42 Zeichen \\
   Zitat & 3~Zeilen mit 17 Zeichen, in kleinerer Schrift 4~Zeilen mit 28 \\
+  Herkunft des Zitats & 3~Zeilen mit 40 Zeichen \\
   \groupheading{Alle anderen Folien} \\
   Titel einer Folie & 2~Zeilen, zusammen etwa 75 Zeichen \\
   Text oder Liste & 5~Zeilen mit 55 Zeichen \\
@@ -2350,7 +2356,14 @@ etwas aus deinem Dokument, zum Beispiel eine Überschrift.
     Fehler. Hast du Facit, leg die Dateien an den richtigen Ort (\autoref{sec:facit}). \\
   \screentext{Literata is not for large type and Leichte Sprache; the edition "…" is set without
     serifs.} & Das ist nur eine Warnung. Nimm \code{font=literata} nur in der normalen Ausgabe. \\
-  \groupheading{Überschriften} \\
+  \groupheading{Titel und Überschriften} \\
+  \screentext{The title page is too full, by … mm.} & Das ist nur eine Warnung. Kürze den Titel, den
+    Untertitel, die Namen oder die Angaben in \code{details}. \\
+  \screentext{The title "…" is too long for the foot of the pages.} & Das ist nur eine Warnung. Der
+    Titel endet in der Fußzeile mit drei Punkten. Gib in \command{documentinfo} auch
+    \code{short-title} an. \\
+  \screentext{The title "…" is too long for the running head.} & Das ist nur eine Warnung. Gib dem
+    Kapitel mit \code{short} auch einen kurzen Titel (\autoref{sec:chapters}). \\
   \screentext{The heading "…" leaves out a level.} & Ein solches PDF verletzt die Norm. Nimm die
     nächsthöhere Ebene, zum Beispiel \command{section} statt \command{subsection}. \\
   \screentext{The first heading is a section, so there cannot be the chapter "…".} & Beginn schon am
@@ -2457,8 +2470,9 @@ einem Dokument. \autoref{tab:talk-messages} nennt, was es nur bei Vorträgen gib
     Teil eine kurze Fassung. \\
   \groupheading{Text} \\
   \screentext{The slide "…" is too full, by … points.} & Kürze den Text, oder mach zwei Folien
-    daraus. \\
-  \screentext{The words "…" need more than … lines.} & Kürze sie, oder schreib in ein sehr langes
+    daraus. Auf der Titelfolie kürzt du \code{subtitle} oder \code{occasion}, bei einem Zitat die
+    Herkunft (\autoref{tab:room}). \\
+  \screentext{The words "…" do not fit into … lines.} & Kürze sie, oder schreib in ein sehr langes
     Wort einen Bindestrich. Kleiner darf die Schrift hier nicht werden. \\
   \screentext{The number "…" is wider than the slide, so it has become smaller.} & Runde die Zahl.
     Schreib zum Beispiel „6,2 Millionen“. \\
@@ -2568,7 +2582,7 @@ wahrscheinlichste Ursache.
     \command{-} eine Trennstelle. \\
   \screentext{Overfull \textbackslash vbox} oder\newline
     \screentext{Float too large for page by …} & Etwas ist höher als die Seite, zum Beispiel eine
-    Zeile einer Tabelle mit sehr viel Text. Kürze ihn, oder teile ihn auf. \\
+    Tabellenzeile mit viel Text. Kürze ihn, oder teile ihn auf. \\
 \end{datatable}
 
 \section{Wenn das PDF anders aussieht als gedacht}
@@ -2638,21 +2652,18 @@ falsch sein. Sieh sie dir nach jedem neuen Paket mit PAC an.
 
 Diese Pakete lädt die Vorlage selbst: \code{amsmath}, \code{array}, \code{babel}, \code{fontspec},
 \code{geometry}, \code{graphicx}, \code{hyperref}, \code{longtable}, \code{microtype},
-\code{tabularx}, \code{unicode-math} und \code{xcolor}. Für sie brauchst du keine eigene Zeile.
+\code{tabularx}, \code{unicode-math} und \code{xcolor}. Für sie brauchst du keine eigene Zeile. Das
+Paket \code{amssymb} meldet einen Fehler. Die meisten seiner Zeichen gibt es auch ohne das Paket.
 
-Das Paket \code{amssymb} meldet mit der Vorlage einen Fehler. Die meisten seiner Zeichen gibt es
-auch ohne das Paket.
-
-Viele Anleitungen aus dem Internet sind für pdfLaTeX geschrieben. Lass die Zeilen mit
-\code{inputenc}, \code{fontenc} und \code{babel} weg. Sonst fehlen Zeichen, oder LaTeX meldet einen
-Fehler.
+Viele Anleitungen im Internet gelten für pdfLaTeX. Lass die Zeilen mit \code{inputenc},
+\code{fontenc} und \code{babel} weg, denn sie führen zu Fehlern.
 
 \section{Einen Fehler der Vorlage melden}
 
-Liegt es an der Vorlage, schreib uns auf Deutsch oder Englisch. Das geht auf
+Liegt es an der Vorlage, schreib uns auf Deutsch oder Englisch: auf
 \href{https://github.com/digitale-barrierefreiheit/tex/issues}{GitHub} oder an
-\href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}. Nenn die
-Meldung, und schick ein kleines Dokument mit, in dem der Fehler auftritt.
+\href{mailto:verein@digitale-barrierefreiheit.org}{verein@digitale-barrierefreiheit.org}. Schick die
+Meldung mit und ein kleines Dokument, in dem der Fehler auftritt.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -2770,6 +2781,8 @@ immer auf die neueste. Behalte deshalb die Namen der Dateien bei.
     Leg auf GitHub eine Veröffentlichung mit dieser Nummer an. Häng fünf Dateien an: die ZIP-Datei,
     beide Handbücher, das Musterdokument und den Mustervortrag.
 \end{steps}
+
+Für Schritt 3 und 4 reichen diese Befehle:
 
 \begin{verbatim}
 git tag v0.2.0

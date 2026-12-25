@@ -18,7 +18,7 @@
 %%   5  Structure and drawings          10  Characters and links
 
 \NeedsTeXFormat{LaTeX2e}[2025-11-01]
-\ProvidesExplPackage {dbfcommon} {2026-12-25} {0.2.0} {Shared code of the classes dbfdoc and dbftalk}
+\ProvidesExplPackage {dbfcommon} {2026-12-25} {0.2.1} {Shared code of the classes dbfdoc and dbftalk}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% 1  Language and packages
@@ -47,8 +47,11 @@
   { \RequirePackage [ ngerman , main=\g_dbf_english_tl ] { babel } }
   { \RequirePackage [ english , main=ngerman ] { babel } }
 % babel gives the straight quotation mark a meaning of its own in German: "und" would become "ünd".
-% So the shorthands are off. \shorthandon{"} switches them on, after \begin{document}.
-\AddToHook { begindocument/end } [ dbf/quotes ] { \shorthandoff { " } }
+% So the shorthands are off. \shorthandon{"} switches them on, after \begin{document}. In titles that come
+% back from the .aux file the mark is active all the same: until then, it prints itself there, too.
+\cs_new:Npn \dbf_straight_mark: { " }
+\AddToHook { begindocument/end } [ dbf/quotes ]
+  { \shorthandoff * { " } \char_set_active_eq:nN { `\" } \dbf_straight_mark: }
 \RequirePackage { xcolor }
 \RequirePackage { luacolor }
 \RequirePackage { graphicx }
@@ -147,6 +150,10 @@
 \int_new:N \l_dbf_stem_int   % the white on the left of a stem in the text, in scaled points
 \cs_new_protected:Npn \dbf_align_lines:
   { \l_dbf_align_attr = \l_dbf_stem_int \protrudechars = 0 \scan_stop: }
+% An opening quotation mark stands outside of these lines, on the left. Where there is no room for it,
+% another attribute keeps it inside.
+\newattribute \l_dbf_inside_attr
+\cs_new_protected:Npn \dbf_keep_marks_inside: { \l_dbf_inside_attr = 1 \protrudechars = 0 \scan_stop: }
 
 % The last line of a paragraph is as deep as a "g": so the space below it is always the same, whether
 % its letters go below the line or not. The first line of a heading or of a caption above a table
@@ -469,6 +476,9 @@
     \cs_set_eq:NN \footnote \dbf_no_footnote:w
   }
 \cs_new:Npn \dbf_no_footnote:w #1 # { \use_none:n }   % also skips a number in square brackets
+% In the running head, a link in it would return on every page, and in the contents it would lie inside
+% the link of the entry. So there it consists of words only.
+\cs_new_protected:Npn \dbf_without_links: { \stop@hyper \cs_set_eq:NN \dbf_reference:n \use:n }
 \cs_new_protected:Npn \dbf_one_line:N #1
   { \tl_if_in:NnT #1 { \\ } { \regex_replace_all:nnN { \s* \c{\\} \s* } { \  } #1 } }
 
@@ -955,12 +965,14 @@
   }
   { \text_declare_purify_equivalent:Ne #1 }
 \text_declare_purify_equivalent:Nn \href { \use_ii:nn }
+\text_declare_purify_equivalent:Nn \textcolor { \use_ii:nn }
 \text_declare_purify_equivalent:Nn \marker { \use:n }
 \text_declare_purify_equivalent:Nn \en { \use:n }
 \text_declare_purify_equivalent:Nn \code { \dbf_code_text:n }
 \text_declare_purify_equivalent:Nn \identifier { \use:n }
 \text_declare_purify_equivalent:Nn \abbr { \use_i:nn }
 \text_declare_purify_equivalent:Nn \foreign { \use_ii:nn }
+\text_declare_purify_equivalent:Nn \foreignlanguage { \use_ii:nn }
 \text_declare_purify_equivalent:Nn \mathalt { \use_i:nn }
 \text_declare_purify_equivalent:Nn \icon { \use_none:n }
 \text_declare_purify_equivalent:Nn \footnote { \dbf_no_footnote:w }
@@ -1092,8 +1104,8 @@
   }
 \AddToHook { fnmark/end } { \bool_set_true:N \l_dbf_underline_bool \tl_clear:N \l_dbf_link_text_tl }
 \AddToHook { fntext/begin } { \bool_set_true:N \l_dbf_underline_bool }
-% Addresses break after a slash or before another punctuation mark: a full stop or a hyphen at the
-% end of a line would look like one of the sentence. The name of the website, before the third
+% Addresses break after a slash or an @, or before another punctuation mark: a full stop or a hyphen at
+% the end of a line would look like one of the sentence. The name of the website, before the third
 % slash, stays in one piece, unless the line before it would be less than two thirds full. Where an
 % address begins without "https://", that is the first slash.
 \int_new:N \l_dbf_slashes_int
@@ -1118,6 +1130,7 @@
                     { \int_compare_p:nNn \l_dbf_slashes_int > 2 }
                 }
               { - } { \dbf_address_break: \dbf_hard_hyphen: }
+              { @ } { @ \lua_now:n { dbf.late_break ( 1000 ) } }
             }
             {
               \tl_if_in:onT { \tl_to_str:n { . _ ? & = + ~ \# \% } } {##1} { \dbf_address_break: }

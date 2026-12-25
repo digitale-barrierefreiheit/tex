@@ -27,6 +27,7 @@ local penalty_id = node.id("penalty")
 local hlist_id = node.id("hlist")
 local vlist_id = node.id("vlist")
 local rule_id = node.id("rule")
+local math_id = node.id("math")
 local alignment_row = 4
 
 -- Finds the places where a page may end in a long table. The class has marked them with penalties: 1
@@ -60,6 +61,27 @@ function dbf.divide_table(number, line_height)
     if n.id == hlist_id or n.id == vlist_id or n.id == rule_id then height = height + n.height + n.depth end
   end
   tex.sprint(height)
+end
+
+-- Ends a line of text after one of its words, with three dots, so that it is not wider than allowed. It
+-- never ends inside a formula. A line without a space stays as it is.
+function dbf.end_with_dots(line, dots, width)
+  local box = tex.box[line]
+  local room = width - tex.box[dots].width
+  local place
+  local in_formula = false
+  for n in node.traverse(box.head) do
+    if n.id == math_id then in_formula = n.subtype == 0 end
+    if n.id == glue_id and n.prev and not in_formula and node.dimensions(box.head, n) <= room then place = n end
+  end
+  if place then
+    local last, head = place.prev, box.head
+    node.flush_list(place)
+    last.next = node.copy_list(tex.box[dots].head)
+    last.next.prev = last
+    box.head = nil
+    tex.box[line] = node.hpack(head)
+  end
 end
 
 -- The height of the current page up to the last place where it may end, in scaled points.

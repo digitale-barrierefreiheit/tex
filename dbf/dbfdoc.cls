@@ -21,7 +21,7 @@
 %% by hand. Everything that only decorates is an artifact, which screen readers skip.
 
 \NeedsTeXFormat{LaTeX2e}[2025-11-01]
-\ProvidesExplClass {dbfdoc} {2026-12-25} {0.2.0} {Documents of Digitale Barrierefreiheit e.V.}
+\ProvidesExplClass {dbfdoc} {2026-12-25} {0.2.1} {Documents of Digitale Barrierefreiheit e.V.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% 1  Beginning
@@ -519,23 +519,58 @@
     \dim_set_eq:NN \l_dbf_base_dim \c_dbf_base_dim
     \dim_set_eq:NN \l_dbf_line_dim \c_dbf_line_dim
   }
-\cs_new_protected:Npn \dbf_running_text:n #1
+% A title that is too long for its line ends after a word, with three dots.
+\msg_new:nnnn { dbfdoc } { long-head }
+  { The~title~"#1"~is~too~long~for~the~running~head. }
+  { Give~the~chapter~a~short~title~as~well:~\token_to_str:N \chapter [short=\c_left_brace_str ...\c_right_brace_str] }
+\msg_new:nnnn { dbfdoc } { long-foot }
+  { The~title~"#1"~is~too~long~for~the~foot~of~the~pages. }
+  {
+    Give~the~document~a~short~title~as~well,~with~\token_to_str:N \documentinfo :~
+    short-title=\c_left_brace_str ...\c_right_brace_str
+  }
+\seq_new:N \g_dbf_long_titles_seq   % those that the class has warned about
+\cs_new_protected:Npn \dbf_running_text:nnn #1#2#3 % room, message, text
   {
     \normalfont \sffamily \small \color { dbf-text-muted }
     \dbf_repeated_title:
-    #1
+    \dbf_without_links:
+    \hbox_set:Nn \l_tmpa_box {#3}
+    \dim_compare:nNnT { \box_wd:N \l_tmpa_box } > {#1}
+      {
+        \protected@edef \l_tmpa_tl {#3}
+        \dbf_plain_text:n { \l_tmpa_tl }
+        \seq_if_in:NVF \g_dbf_long_titles_seq \l_dbf_plain_tl
+          {
+            \seq_gput_right:NV \g_dbf_long_titles_seq \l_dbf_plain_tl
+            \msg_warning:nnV { dbfdoc } {#2} \l_dbf_plain_tl
+          }
+        \hbox_set:Nn \l_tmpb_box { \c_space_tl … }
+        \lua_now:e
+          {
+            dbf.end_with_dots
+              ( \int_eval:n { \l_tmpa_box } , \int_eval:n { \l_tmpb_box } , \dim_to_decimal_in_sp:n {#1} )
+          }
+      }
+    \box_use_drop:N \l_tmpa_box
   }
 \cs_new_protected:Npn \dbf_folio:
   { \normalfont \normalsize \sffamily \bfseries \color { dbf-text } \thepage }
+\cs_new_protected:Npn \dbf_foot_text:
+  {
+    \hbox_set:Nn \l_tmpa_box { \bool_if:NF \l_dbf_hang_bool { \dbf_folio: \hskip 1em } }
+    \exp_args:Ne \dbf_running_text:nnn { \dim_eval:n { \textwidth - \box_wd:N \l_tmpa_box } }
+      { long-foot } { \l_dbf_foot_tl }
+  }
 \cs_new_protected:Npn \dbf_foot_left:
   {
     \bool_if:NTF \l_dbf_hang_bool
       { \dbf_hang:n { \dbf_folio: } } { \dbf_folio: \hskip 1em }
-    \dbf_running_text:n { \l_dbf_foot_tl } \hfil
+    \dbf_foot_text: \hfil
   }
 \cs_new_protected:Npn \dbf_foot_right:
   {
-    \hfil \dbf_running_text:n { \l_dbf_foot_tl }
+    \hfil \dbf_foot_text:
     \bool_if:NTF \l_dbf_hang_bool
       { \rlap { \hskip \l_dbf_base_dim \dbf_folio: } } { \hskip 1em \dbf_folio: }
   }
@@ -545,15 +580,15 @@
     \cs_set_eq:NN \@mkboth \use_none:nn   % \chapter* sets the running head already
     \cs_set:Npn \chaptermark ##1 { \markboth {##1} {##1} }
     \cs_set:Npn \sectionmark ##1 { }
-    \cs_set_nopar:Npn \@evenhead { \dbf_running_text:n { \leftmark } \hfil }
+    \cs_set_nopar:Npn \@evenhead { \dbf_running_text:nnn { \textwidth } { long-head } { \leftmark } \hfil }
     \cs_set_nopar:Npn \@evenfoot { \dbf_foot_left: }
     \bool_if:NTF \l_dbf_twoside_bool
       {
-        \cs_set_nopar:Npn \@oddhead { \hfil \dbf_running_text:n { \rightmark } }
+        \cs_set_nopar:Npn \@oddhead { \hfil \dbf_running_text:nnn { \textwidth } { long-head } { \rightmark } }
         \cs_set_nopar:Npn \@oddfoot { \dbf_foot_right: }
       }
       {
-        \cs_set_nopar:Npn \@oddhead { \dbf_running_text:n { \rightmark } \hfil }
+        \cs_set_nopar:Npn \@oddhead { \dbf_running_text:nnn { \textwidth } { long-head } { \rightmark } \hfil }
         \cs_set_nopar:Npn \@oddfoot { \dbf_foot_left: }
       }
   }
@@ -1157,6 +1192,13 @@
           { \dbf_box_paragraphs:n {#1} \hbox { } \small \color { dbf-text-muted } #2 \par }
       }
   }
+% Its height decides how high the picture can be, but in the structure it comes after the picture.
+\cs_new_protected:Npn \dbf_credit_measure:nN #1#2
+  {
+    \SuspendTagging { \dbf_credit_measure:nN }
+    \dbf_credit:nN {#1} #2
+    \ResumeTagging { \dbf_credit_measure:nN }
+  }
 
 % plain: at the head of a page, the number in the margin.
 \cs_new_protected:Npn \dbf_chapter_plain:nnn #1#2#3
@@ -1259,26 +1301,36 @@
     \clearpage
   }
 
-% picture: a picture across the upper part of the page. In the structure it follows the title.
+% picture: a picture across the upper part of the page. In the structure it follows the title. If a long
+% title needs more room, the picture gets lower.
+\dim_new:N \l_dbf_picture_end_dim
 \dim_new:N \l_dbf_picture_height_dim
 \dim_set:Nn \l_dbf_picture_height_dim
   { \dim_compare:nNnTF \l_dbf_base_dim > { 15bp } { 100mm } { 128mm } }
 \cs_new_protected:Npn \dbf_chapter_picture:nnn #1#2#3
   {
     \dbf_opening:nnnnnnn {#1} {#2} {#3} { \linewidth } { dbf-ornament } { dbf-heading } { dbf-text }
+    \dbf_credit_measure:nN { \linewidth } \l_dbf_credit_tl
+    \dim_set:Nn \l_dbf_picture_end_dim
+      {
+        \l_dbf_top_dim + \textheight - \dbf_total_height:N \g_dbf_credit_box - 13mm - \l_dbf_line_dim
+        - \dbf_total_height:N \g_dbf_heading_box - \dbf_title_gap: - \dbf_total_height:N \g_dbf_lead_box
+      }
+    \dim_set:Nn \l_dbf_picture_end_dim
+      { \dim_max:nn { 60mm } { \dim_min:nn \l_dbf_picture_height_dim \l_dbf_picture_end_dim } }
     \hbox_gset:Nn \g_dbf_picture_box
       {
         \dbf_cover_picture:nnVV
-          { \l_dbf_page_width_dim + 2\l_dbf_overrun_dim } { \l_dbf_picture_height_dim + \l_dbf_overrun_dim }
+          { \l_dbf_page_width_dim + 2\l_dbf_overrun_dim } { \l_dbf_picture_end_dim + \l_dbf_overrun_dim }
           \l_dbf_alt_tl \l_dbf_picture_tl
       }
     \dbf_credit:nN { \linewidth } \l_dbf_credit_tl
     \dbf_page_top:
     \dbf_place:nnn { -\l_dbf_overrun_dim } { -\l_dbf_overrun_dim } { \box_use_drop:N \g_dbf_picture_box }
-    \dbf_place:nnn { \dbf_text_left: } { \l_dbf_picture_height_dim } { \box_use:N \g_dbf_credit_box }
+    \dbf_place:nnn { \dbf_text_left: } { \l_dbf_picture_end_dim } { \box_use:N \g_dbf_credit_box }
     \nobreak
     \vskip \dim_eval:n
-      { \l_dbf_picture_height_dim + \dbf_total_height:N \g_dbf_credit_box + 13mm - \l_dbf_top_dim }
+      { \l_dbf_picture_end_dim + \dbf_total_height:N \g_dbf_credit_box + 13mm - \l_dbf_top_dim }
     \nointerlineskip
     \box_use_drop:N \g_dbf_heading_box
     \nobreak
@@ -1370,7 +1422,7 @@
           \leavevmode
           \tl_set:Nn \l_dbf_link_text_tl {#4}
           \UseHookWithArguments { contentsline/text/before } { 4 } {#1} {#4} {#5} { \@contentsline@destination }
-          \use:c { contentsline@text@#1@format } {#4}
+          { \dbf_without_links: \use:c { contentsline@text@#1@format } {#4} }
           \UseHookWithArguments { contentsline/text/after } { 4 } {#1} {#4} {#5} { \@contentsline@destination }
           \nobreak
           \hskip 1em
@@ -3097,6 +3149,34 @@
       }
   }
 
+% The title has its place. If it is so long that it would come too close to what stands below it, it moves up,
+% as far as there is room.
+\msg_new:nnnn { dbfdoc } { title-room }
+  { The~title~page~is~too~full,~by~#1~mm. }
+  { Shorten~the~title,~the~subtitle,~the~names~or~the~details. }
+\cs_new_protected:Npn \dbf_title_room:n #1 % what is missing
+  {
+    \dim_compare:nNnT {#1} > { .5bp }
+      { \msg_warning:nne { dbfdoc } { title-room } { \fp_eval:n { ceil ( \dim_to_decimal_in_mm:n {#1} ) } } }
+  }
+\dim_new:N \l_dbf_title_dim   % where kicker and title begin
+\cs_new_protected:Npn \dbf_title_place:nnn #1#2#3 % its place, the highest one, where it has to end
+  {
+    \dim_set:Nn \l_dbf_title_dim { \dim_min:nn {#1} { #3 - \dbf_total_height:N \g_dbf_heading_box } }
+    \dbf_title_room:n { #2 - \l_dbf_title_dim }
+    \dim_set:Nn \l_dbf_title_dim { \dim_max:nn { \l_dbf_title_dim } {#2} }
+  }
+% The names and the date end at a lower edge.
+\cs_new_protected:Npn \dbf_place_author:n #1 % lower edge
+  {
+    \dbf_place:nnn { 27mm }
+      {
+        \dim_max:nn { #1 - \dbf_total_height:N \g_dbf_lead_box }
+          { \l_dbf_title_dim + \dbf_total_height:N \g_dbf_heading_box + \dbf_title_gap: }
+      }
+      { \box_use:N \g_dbf_lead_box }
+  }
+
 % white: the logo above, the title in the lower half.
 \cs_new_protected:Npn \dbf_title_white:
   {
@@ -3106,11 +3186,13 @@
     \dbf_title_boxes:nnnnn { 156mm } { display , title , h1 , h1-small , h2 }
       { dbf-ornament } { dbf-heading } { dbf-text }
     \dbf_title_author:nn { 156mm } { dbf-text }
+    \dbf_title_place:nnn { 132mm } { 35mm + \dbf_total_height:N \g_dbf_logo_box }
+      { 266mm - \dbf_total_height:N \g_dbf_lead_box - \dbf_title_gap: }
     \dbf_page:n
       {
         \dbf_place:nnn { 27mm } { 25mm } { \box_use:N \g_dbf_logo_box }
-        \dbf_place:nnn { 27mm } { 132mm } { \box_use:N \g_dbf_heading_box }
-        \dbf_place:nnn { 27mm } { 266mm - \dbf_total_height:N \g_dbf_lead_box } { \box_use:N \g_dbf_lead_box }
+        \dbf_place:nnn { 27mm } { \l_dbf_title_dim } { \box_use:N \g_dbf_heading_box }
+        \dbf_place_author:n { 266mm }
       }
     \clearpage
   }
@@ -3127,17 +3209,17 @@
     \dbf_title_author:nn { 156mm } { dbf-emphasis-text }
     \bool_set_false:N \l_dbf_dark_bool
     \dbf_navy_page:
+    \dbf_title_place:nnn { 238mm - \dbf_total_height:N \g_dbf_heading_box } { 27mm }
+      { 266mm - \dbf_total_height:N \g_dbf_lead_box - \dbf_title_gap: }
     \dbf_page:n
       {
-        \dim_set:Nn \l_tmpa_dim
-          { 238mm - \dbf_total_height:N \g_dbf_heading_box }
-        \dbf_place:nnn { 27mm } { \l_tmpa_dim } { \box_use:N \g_dbf_heading_box }
-        \dbf_place:nnn { 27mm } { 266mm - \dbf_total_height:N \g_dbf_lead_box } { \box_use:N \g_dbf_lead_box }
+        \dbf_place:nnn { 27mm } { \l_dbf_title_dim } { \box_use:N \g_dbf_heading_box }
+        \dbf_place_author:n { 266mm }
       }
     \clearpage
   }
 
-% picture: a picture above, the title below it on white, never on the picture.
+% picture: a picture above, the title below it on white, never on the picture. The names end before the logo.
 \msg_new:nnnn { dbfdoc } { title-picture }
   { This~title~page~needs~a~picture~and~its~alternative~text. }
   { Set~picture~and~alt~with~\token_to_str:N \documentinfo . }
@@ -3152,19 +3234,29 @@
         \int_set:Nn \l_dbf_title_lines_int { 3 }
         \dbf_title_boxes:nnnnn { 156mm } { title , h1 , h1-small , h2 }
           { dbf-ornament } { dbf-heading } { dbf-text }
-        \dbf_title_author:nn { 156mm } { dbf-text }
+        \dbf_title_author:nn { 90mm } { dbf-text }
+        \dbf_credit_measure:nN { 156mm } \g_dbf_doc_credit_tl
+        \dim_set:Nn \l_tmpa_dim   % from the picture to the title
+          { \dim_max:nn { 18mm } { \dbf_total_height:N \g_dbf_credit_box + 8mm } }
+        \dbf_title_place:nnn { 168mm } { 90mm + \l_tmpa_dim }
+          {
+            \dim_min:nn { 268mm - \dbf_total_height:N \g_dbf_lead_box } { 270mm - \dbf_total_height:N \g_dbf_logo_box }
+            - \dbf_title_gap:
+          }
+        \dim_set:Nn \l_dbf_picture_end_dim { \l_dbf_title_dim - \l_tmpa_dim }
         \hbox_gset:Nn \g_dbf_picture_box
           {
-            \dbf_cover_picture:nnVV { \l_dbf_page_width_dim + 2\l_dbf_overrun_dim } { 150mm + \l_dbf_overrun_dim }
+            \dbf_cover_picture:nnVV
+              { \l_dbf_page_width_dim + 2\l_dbf_overrun_dim } { \l_dbf_picture_end_dim + \l_dbf_overrun_dim }
               \g_dbf_doc_alt_tl \g_dbf_doc_picture_tl
           }
         \dbf_credit:nN { 156mm } \g_dbf_doc_credit_tl
         \dbf_page:n
           {
             \dbf_place:nnn { -\l_dbf_overrun_dim } { -\l_dbf_overrun_dim } { \box_use:N \g_dbf_picture_box }
-            \dbf_place:nnn { 27mm } { 150mm } { \box_use:N \g_dbf_credit_box }
-            \dbf_place:nnn { 27mm } { 168mm } { \box_use:N \g_dbf_heading_box }
-            \dbf_place:nnn { 27mm } { 268mm - \dbf_total_height:N \g_dbf_lead_box } { \box_use:N \g_dbf_lead_box }
+            \dbf_place:nnn { 27mm } { \l_dbf_picture_end_dim } { \box_use:N \g_dbf_credit_box }
+            \dbf_place:nnn { 27mm } { \l_dbf_title_dim } { \box_use:N \g_dbf_heading_box }
+            \dbf_place_author:n { 268mm }
             \dbf_place:nnn { 122.7mm } { 270mm - \dbf_total_height:N \g_dbf_logo_box } { \box_use:N \g_dbf_logo_box }
           }
         \clearpage
@@ -3188,11 +3280,14 @@
             \end { entries }
           }
       }
+    \dbf_title_place:nnn { 99mm } { 37mm + \dbf_total_height:N \g_dbf_logo_box }
+      { 270mm - \dbf_total_height:N \g_dbf_lead_box - 2.25\l_dbf_line_dim }
     \dbf_page:n
       {
         \dbf_place:nnn { \dbf_text_left: } { 27mm } { \box_use:N \g_dbf_logo_box }
-        \dbf_place:nnn { \dbf_text_left: } { 99mm } { \box_use:N \g_dbf_heading_box }
-        \dbf_place:nnn { \dbf_text_left: } { 99mm + \dbf_total_height:N \g_dbf_heading_box + 2.25\l_dbf_line_dim }
+        \dbf_place:nnn { \dbf_text_left: } { \l_dbf_title_dim } { \box_use:N \g_dbf_heading_box }
+        \dbf_place:nnn { \dbf_text_left: }
+          { \l_dbf_title_dim + \dbf_total_height:N \g_dbf_heading_box + 2.25\l_dbf_line_dim }
           { \box_use:N \g_dbf_lead_box }
       }
     \clearpage
@@ -3207,6 +3302,11 @@
     \dbf_logo:nnn { 56mm } { .029 } { logo-wordmark }
     \dbf_title_boxes:nnnnn { \linewidth } { h1 , h1-small , h2 } { dbf-ornament } { dbf-heading } { dbf-text }
     \dbf_title_author:nn { \linewidth } { dbf-text }
+    \dbf_title_room:n
+      {
+        \dbf_total_height:N \g_dbf_logo_box + \dbf_total_height:N \g_dbf_heading_box
+        + \dbf_total_height:N \g_dbf_lead_box + 4.75\l_dbf_line_dim - \textheight
+      }
     \dbf_page_top:
     \nointerlineskip
     \box_use:N \g_dbf_logo_box
@@ -3218,8 +3318,7 @@
     \vskip 1.75\l_dbf_line_dim
     \nointerlineskip
     \box_use:N \g_dbf_lead_box
-    \nobreak
-    \vskip 2\l_dbf_line_dim
+    \dbf_opening_end:n { 2\l_dbf_line_dim }
   }
 
 % --- The imprint

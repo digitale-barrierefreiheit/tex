@@ -1902,13 +1902,19 @@ an i.
 ]{lX}
   Slide & Room \\
   \groupheading{Slides with the ring} \\
-  Title slide & 2~lines of 15 characters, in smaller type 3~lines of 23 \\
+  Title of the talk & 2~lines of 15 characters, in smaller type 3~lines of 23 \\
+  Subtitle & One line of 45 characters \\
+  Name, occasion, address & 4~lines of 25 characters in all \\
   New part & 2~lines of 17 characters \\
   Quotation & 2~lines of 13 characters, in smaller type 3~lines of 20 \\
+  Source of the quotation & One line of 50 characters \\
   \groupheading{The same slides in the variant “line by line”} \\
-  Title slide & 2~lines of 12 characters, in smaller type 3~lines of 17 \\
+  Title of the talk & 2~lines of 12 characters, in smaller type 3~lines of 17 \\
+  Subtitle & One line of 40 characters \\
+  Name, occasion, address & 4~lines of 35 characters in all \\
   New part & Names of 42 characters \\
   Quotation & 3~lines of 17 characters, in smaller type 4~lines of 28 \\
+  Source of the quotation & 3~lines of 40 characters \\
   \groupheading{All other slides} \\
   Title of a slide & 2~lines, about 75 characters in all \\
   Text or list & 5~lines of 55 characters \\
@@ -2314,7 +2320,14 @@ example a heading.
     an error. If you have Facit, put its files in the right place (\autoref{sec:facit}). \\
   \screentext{Literata is not for large type and Leichte Sprache; the edition "…" is set without
     serifs.} & This is only a warning. Use \code{font=literata} only in the normal edition. \\
-  \groupheading{Headings} \\
+  \groupheading{Titles and headings} \\
+  \screentext{The title page is too full, by … mm.} & This is only a warning. Shorten the title, the
+    subtitle, the names or the details in \code{details}. \\
+  \screentext{The title "…" is too long for the foot of the pages.} & This is only a warning. At the
+    foot of the pages, the title ends with three dots. Give \code{short-title} as well in
+    \command{documentinfo}. \\
+  \screentext{The title "…" is too long for the running head.} & This is only a warning. Give the
+    chapter a short title as well, with \code{short} (\autoref{sec:chapters}). \\
   \screentext{The heading "…" leaves out a level.} & Such a PDF breaks the standard. Use the next
     higher level, for example \command{section} instead of \command{subsection}. \\
   \screentext{The first heading is a section, so there cannot be the chapter "…".} & Start with a
@@ -2421,8 +2434,9 @@ in a document. \autoref{tab:talk-messages} lists the messages that appear only f
     part a short version. \\
   \groupheading{Text} \\
   \screentext{The slide "…" is too full, by … points.} & Shorten the text, or turn it into two
-    slides. \\
-  \screentext{The words "…" need more than … lines.} & Shorten them, or write a hyphen into a very
+    slides. On the title slide, shorten \code{subtitle} or \code{occasion}, with a quotation its
+    source (\autoref{tab:room}). \\
+  \screentext{The words "…" do not fit into … lines.} & Shorten them, or write a hyphen into a very
     long word. The type must not get any smaller here. \\
   \screentext{The number "…" is wider than the slide, so it has become smaller.} & Round the number.
     Write “6.2 million”, for example. \\
@@ -2725,6 +2739,8 @@ release. So keep the names of the files.
     Create a release with this number on GitHub. Attach five files: the ZIP file, both manuals, the
     sample document and the sample talk.
 \end{steps}
+
+For steps 3 and 4, these commands are enough:
 
 \begin{verbatim}
 git tag v0.2.0

@@ -235,25 +235,26 @@ end
 -- Large type: the white on the left of its letters is large, too, and differs from letter to letter.
 -- Every line starts so that the ink of its first letter stands exactly above the stems of the text.
 -- Round and pointed letters go a little further, or they would seem to stand further in, and so does
--- the J of Facit with its tail below the line. An opening quotation mark stands outside, unless a
--- number has its place there.
+-- the J of Facit with its tail below the line. An opening quotation mark stands outside, unless
+-- something else has its place there: a number in the same line, or whatever the attribute stands for.
 local quotation_marks = { [0x201E] = true, [0x201A] = true, [0x201C] = true, [0x2018] = true }
 local letter_j = 0x4A
 local further = {}
 for letter in ("CGJOQSacdeoqsAVWYvwy"):gmatch(".") do further[letter:byte()] = .012 end
-local align_attribute
+local align_attribute, inside_attribute
 local function align_lines(head)
   for line in node.traverse_id(hlist_id, head) do
-    local n, first, outside, number = line.head, nil, 0, false
+    local n, first, outside, inside = line.head, nil, 0, false
     while n do
       if n.id == glyph_id then
         first = first or n
-        if number or not quotation_marks[n.char] then break end
+        inside = inside or node.has_attribute(first, inside_attribute)
+        if inside or not quotation_marks[n.char] then break end
         outside = outside + n.width
       elseif n.id == kern_id and first then
         outside = outside + n.kern
       elseif (n.id == hlist_id or n.id == vlist_id) and (n.width == 0 or has_text(n.head)) then
-        number = number or has_text(n.head)
+        inside = inside or has_text(n.head)
       elseif n.id == hlist_id or n.id == vlist_id or n.id == disc_id or n.id == math_id or n.id == rule_id then
         n = nil   -- a symbol or a formula
         break
@@ -490,6 +491,7 @@ end
 -- Starts the work on paragraphs, before and after TeX breaks them into lines.
 function dbf.start_paragraphs()
   align_attribute = luatexbase.attributes.l_dbf_align_attr
+  inside_attribute = luatexbase.attributes.l_dbf_inside_attr
   space_attribute = luatexbase.attributes.g__tag_interwordspace_attr
   space_font_attribute = luatexbase.attributes.g__tag_interwordfont_attr
   ties_attribute = luatexbase.attributes.l_dbf_ties_attr
